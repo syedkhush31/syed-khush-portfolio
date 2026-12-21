@@ -32,9 +32,9 @@ export default function Analytics() {
           intro="Every project follows the same discipline: get the data, prove it's clean, then ask it a business question worth answering."
         />
 
-        <ol aria-label="How I work with data" className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-3 md:mt-20 lg:grid-cols-5">
+        <ol aria-label="How I work with data" className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line md:mt-20 md:grid-cols-5">
           {stages.map((s, i) => (
-            <li key={s.name} className="bg-surface p-5">
+            <li key={s.name} className="bg-surface p-5 last:col-span-2 md:p-4 md:last:col-span-1 lg:p-5">
               <p className="font-mono text-[12px] text-steel">Step {i + 1}</p>
               <p className="mt-2 font-display text-xl font-medium text-ink">{s.name}</p>
               <p className="mt-1 text-[14px] text-soft">{s.tool}</p>
@@ -80,7 +80,7 @@ export default function Analytics() {
                   <ExternalLink href={p.github}>Code on GitHub</ExternalLink>
                 </div>
               </div>
-              <div className="border-t border-line bg-bg p-6 md:p-10 lg:col-span-5 lg:border-l lg:border-t-0">
+              <div className="border-t border-line bg-bg p-5 md:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
                 <div className="flex h-full flex-col justify-center">{vizBySlug[p.slug]}</div>
               </div>
             </article>

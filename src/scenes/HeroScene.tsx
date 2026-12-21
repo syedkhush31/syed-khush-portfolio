@@ -7,7 +7,7 @@ import { Billboard, Environment, Html, Lightformer } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { heroTech } from "@/data/site";
 import { logoPaths } from "@/data/logos";
-import { COMPOSITION_RADIUS, layoutFor } from "./heroLayout";
+import { COMPOSITION_RADIUS, layoutFor, type GlobeSpin } from "./heroLayout";
 
 type Tech = (typeof heroTech)[number];
 type Props = {
@@ -15,12 +15,20 @@ type Props = {
   reduced: boolean;
   active: boolean;
   eventSource: RefObject<HTMLElement | null>;
+  spinRef: RefObject<GlobeSpin>;
   onReady: () => void;
 };
 
 const FOV = 32;
 
-export default function HeroScene({ mobile, reduced, active, eventSource, onReady }: Props) {
+export default function HeroScene({
+  mobile,
+  reduced,
+  active,
+  eventSource,
+  spinRef,
+  onReady,
+}: Props) {
   return (
     <Canvas
       dpr={mobile ? [1, 1.5] : [1, 2]}
@@ -34,10 +42,15 @@ export default function HeroScene({ mobile, reduced, active, eventSource, onRead
         onReady();
       }}
     >
-      <Scene mobile={mobile} reduced={reduced} />
+      <Scene mobile={mobile} reduced={reduced} spinRef={spinRef} />
       {!mobile && (
         <EffectComposer>
-          <Bloom mipmapBlur intensity={0.45} luminanceThreshold={0.9} luminanceSmoothing={0.2} />
+          <Bloom
+            mipmapBlur
+            intensity={0.45}
+            luminanceThreshold={0.9}
+            luminanceSmoothing={0.2}
+          />
         </EffectComposer>
       )}
     </Canvas>
@@ -55,10 +68,22 @@ function rng(seed: number) {
   };
 }
 
-function Scene({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
+function Scene({
+  mobile,
+  reduced,
+  spinRef,
+}: {
+  mobile: boolean;
+  reduced: boolean;
+  spinRef: RefObject<GlobeSpin>;
+}) {
   const { size, camera, invalidate } = useThree();
   const layout = layoutFor(size.width, size.height);
   const rig = useRef<THREE.Group>(null);
+
+  useEffect(() => {
+    spinRef.current.invalidate = invalidate;
+  }, [spinRef, invalidate]);
 
   /**
    * The composition always sits at the world origin and the camera looks straight at it, so the rings stay
@@ -66,17 +91,28 @@ function Scene({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
    */
   useEffect(() => {
     const cam = camera as THREE.PerspectiveCamera;
-    cam.setViewOffset(size.width, size.height, size.width / 2 - layout.x, size.height / 2 - layout.y, size.width, size.height);
+    cam.setViewOffset(
+      size.width,
+      size.height,
+      size.width / 2 - layout.x,
+      size.height / 2 - layout.y,
+      size.width,
+      size.height,
+    );
     cam.updateProjectionMatrix();
     invalidate();
   }, [camera, size.width, size.height, layout.x, layout.y, invalidate]);
 
-  const distance = (COMPOSITION_RADIUS * (size.height / 2)) / (Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * layout.r);
+  const distance =
+    (COMPOSITION_RADIUS * (size.height / 2)) /
+    (Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * layout.r);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     // Eased dolly-in on load, then a slow sway of the whole system for a sense of depth.
-    const intro = reduced ? 1 : 1 + 0.25 * Math.pow(1 - Math.min(1, t / 2.6), 3);
+    const intro = reduced
+      ? 1
+      : 1 + 0.25 * Math.pow(1 - Math.min(1, t / 2.6), 3);
     state.camera.position.set(0, 0, distance * intro);
     state.camera.lookAt(0, 0, 0);
     if (rig.current && !reduced) {
@@ -89,19 +125,57 @@ function Scene({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
     <>
       <ambientLight intensity={0.12} />
       <directionalLight position={[3, 4, 5]} intensity={0.6} color="#dfe8f5" />
-      <pointLight position={[-3, -1, 2.5]} intensity={10} distance={12} color="#367deb" />
+      <pointLight
+        position={[-3, -1, 2.5]}
+        intensity={10}
+        distance={12}
+        color="#367deb"
+      />
       <Environment resolution={mobile ? 64 : 256} frames={1}>
-        <Lightformer form="rect" intensity={1.5} color="#ffffff" position={[0, 5, -2]} scale={[10, 2, 1]} />
-        <Lightformer form="rect" intensity={3} color="#367deb" position={[-5, 0, 1]} rotation-y={Math.PI / 2} scale={[6, 4, 1]} />
-        <Lightformer form="rect" intensity={2.2} color="#65a5ff" position={[5, -1, -1]} rotation-y={-Math.PI / 2} scale={[4, 6, 1]} />
-        <Lightformer form="circle" intensity={2.2} color="#e88745" position={[2.5, -3, 3]} scale={0.7} />
+        <Lightformer
+          form="rect"
+          intensity={1.5}
+          color="#ffffff"
+          position={[0, 5, -2]}
+          scale={[10, 2, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={3}
+          color="#367deb"
+          position={[-5, 0, 1]}
+          rotation-y={Math.PI / 2}
+          scale={[6, 4, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={2.2}
+          color="#65a5ff"
+          position={[5, -1, -1]}
+          rotation-y={-Math.PI / 2}
+          scale={[4, 6, 1]}
+        />
+        <Lightformer
+          form="circle"
+          intensity={2.2}
+          color="#e88745"
+          position={[2.5, -3, 3]}
+          scale={0.7}
+        />
       </Environment>
 
       {/* One rig: core, rings and logos share a single origin. */}
       <group ref={rig}>
-        <Core reduced={reduced} />
+        <Core reduced={reduced} spinRef={spinRef} />
         {ORBITS.map((o, i) => (
-          <Orbit key={i} {...o} disc={layout.disc} reduced={reduced} mobile={mobile} />
+          <Orbit
+            key={i}
+            {...o}
+            disc={layout.disc}
+            reduced={reduced}
+            mobile={mobile}
+            spinRef={spinRef}
+          />
         ))}
       </group>
       <Particles count={mobile ? 380 : 1100} reduced={reduced} />
@@ -111,7 +185,14 @@ function Scene({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
 
 /* ---------- Core: faceted metal body inside two counter-rotating lattices ---------- */
 
-function Core({ reduced }: { reduced: boolean }) {
+function Core({
+  reduced,
+  spinRef,
+}: {
+  reduced: boolean;
+  spinRef: RefObject<GlobeSpin>;
+}) {
+  const globe = useRef<THREE.Group>(null);
   const body = useRef<THREE.Mesh>(null);
   const inner = useRef<THREE.LineSegments>(null);
   const outer = useRef<THREE.Group>(null);
@@ -122,18 +203,49 @@ function Core({ reduced }: { reduced: boolean }) {
     const seen = new Map<string, THREE.Vector3>();
     for (let i = 0; i < pos.count; i++) {
       const v = new THREE.Vector3().fromBufferAttribute(pos, i);
-      seen.set(v.toArray().map((n) => n.toFixed(3)).join(), v);
+      seen.set(
+        v
+          .toArray()
+          .map((n) => n.toFixed(3))
+          .join(),
+        v,
+      );
     }
     // A handful of lattice joints carry the orange signal.
     const nodes = [...seen.values()].filter((_, i) => i % 7 === 3);
     return {
-      innerEdges: new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.18, 0)),
+      innerEdges: new THREE.EdgesGeometry(
+        new THREE.IcosahedronGeometry(1.18, 0),
+      ),
       outerEdges: new THREE.EdgesGeometry(outerGeo),
       nodes,
     };
   }, []);
 
-  useFrame((_, dt) => {
+  useFrame((state, dt) => {
+    // Globe: apply the visitor's drag, then let any release momentum ease out like a spun classroom globe.
+    const s = spinRef.current;
+    const g = globe.current;
+    if (g) {
+      const k = Math.min(3, dt * 60);
+      let ax = s.pendX;
+      let ay = s.pendY;
+      s.pendX = s.pendY = 0;
+      if (!s.dragging && !reduced) {
+        ax += s.vx * k;
+        ay += s.vy * k;
+        const decay = Math.pow(0.955, k);
+        s.vx = Math.abs(s.vx) < 1e-5 ? 0 : s.vx * decay;
+        s.vy = Math.abs(s.vy) < 1e-5 ? 0 : s.vy * decay;
+      }
+      if (ax || ay) {
+        // Rotate about the viewer's axes, so the surface always follows the pointer, whatever the current orientation.
+        g.quaternion
+          .premultiply(qa.setFromAxisAngle(Y_AXIS, ay))
+          .premultiply(qa.setFromAxisAngle(X_AXIS, ax));
+        if (reduced) state.invalidate();
+      }
+    }
     if (reduced) return;
     if (body.current) {
       body.current.rotation.y += dt * 0.12;
@@ -147,28 +259,47 @@ function Core({ reduced }: { reduced: boolean }) {
   });
 
   return (
-    <group rotation={[0.35, 0.4, 0]}>
-      <mesh ref={body}>
-        <icosahedronGeometry args={[0.88, 0]} />
-        <meshPhysicalMaterial color="#c8d2df" metalness={1} roughness={0.28} clearcoat={0.6} clearcoatRoughness={0.2} flatShading envMapIntensity={0.95} />
-      </mesh>
-      <lineSegments ref={inner} geometry={innerEdges}>
-        <lineBasicMaterial color="#65a5ff" transparent opacity={0.75} toneMapped={false} />
-      </lineSegments>
-      <group ref={outer}>
-        <lineSegments geometry={outerEdges}>
-          <lineBasicMaterial color="#367deb" transparent opacity={0.28} />
+    <group ref={globe}>
+      <group rotation={[0.35, 0.4, 0]}>
+        <mesh ref={body}>
+          <icosahedronGeometry args={[0.88, 0]} />
+          <meshPhysicalMaterial
+            color="#c8d2df"
+            metalness={1}
+            roughness={0.28}
+            clearcoat={0.6}
+            clearcoatRoughness={0.2}
+            flatShading
+            envMapIntensity={0.95}
+          />
+        </mesh>
+        <lineSegments ref={inner} geometry={innerEdges}>
+          <lineBasicMaterial
+            color="#65a5ff"
+            transparent
+            opacity={0.75}
+            toneMapped={false}
+          />
         </lineSegments>
-        {nodes.map((v, i) => (
-          <mesh key={i} position={v}>
-            <sphereGeometry args={[0.032, 12, 12]} />
-            <meshBasicMaterial color="#e88745" toneMapped={false} />
-          </mesh>
-        ))}
+        <group ref={outer}>
+          <lineSegments geometry={outerEdges}>
+            <lineBasicMaterial color="#367deb" transparent opacity={0.28} />
+          </lineSegments>
+          {nodes.map((v, i) => (
+            <mesh key={i} position={v}>
+              <sphereGeometry args={[0.032, 12, 12]} />
+              <meshBasicMaterial color="#e88745" toneMapped={false} />
+            </mesh>
+          ))}
+        </group>
       </group>
     </group>
   );
 }
+
+const qa = new THREE.Quaternion();
+const X_AXIS = new THREE.Vector3(1, 0, 0);
+const Y_AXIS = new THREE.Vector3(0, 1, 0);
 
 /* ---------- Particles: a sparse shell around the composition ---------- */
 
@@ -197,23 +328,69 @@ function Particles({ count, reduced }: { count: number; reduced: boolean }) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.024} color="#65a5ff" transparent opacity={0.5} sizeAttenuation depthWrite={false} />
+      <pointsMaterial
+        size={0.024}
+        color="#65a5ff"
+        transparent
+        opacity={0.5}
+        sizeAttenuation
+        depthWrite={false}
+      />
     </points>
   );
 }
 
 /* ---------- Orbits: three concentric tilted rings, each turning at its own pace ---------- */
 
-type OrbitDef = { radius: number; tilt: [number, number, number]; speed: number; items: Tech[]; phase: number };
+type OrbitDef = {
+  radius: number;
+  tilt: [number, number, number];
+  speed: number;
+  items: Tech[];
+  phase: number;
+};
 
 // Different radii, tilts, speeds and directions; three logos per ring, 120° apart, so spacing never changes.
 const ORBITS: OrbitDef[] = [
-  { radius: 2.35, tilt: [0.5, 0, 0.12], speed: 0.16, items: [heroTech[0], heroTech[1], heroTech[2]], phase: 0 },
-  { radius: 3.0, tilt: [-0.36, 0, -0.18], speed: -0.115, items: [heroTech[3], heroTech[4], heroTech[5]], phase: Math.PI / 3 },
-  { radius: 3.55, tilt: [0.22, 0, -0.32], speed: 0.08, items: [heroTech[6], heroTech[7], heroTech[8]], phase: (2 * Math.PI) / 3 },
+  {
+    radius: 2.35,
+    tilt: [0.5, 0, 0.12],
+    speed: 0.16,
+    items: [heroTech[0], heroTech[1], heroTech[2]],
+    phase: 0,
+  },
+  {
+    radius: 3.0,
+    tilt: [-0.36, 0, -0.18],
+    speed: -0.115,
+    items: [heroTech[3], heroTech[4], heroTech[5]],
+    phase: Math.PI / 3,
+  },
+  {
+    radius: 3.55,
+    tilt: [0.22, 0, -0.32],
+    speed: 0.08,
+    items: [heroTech[6], heroTech[7], heroTech[8]],
+    phase: (2 * Math.PI) / 3,
+  },
 ];
 
-function Orbit({ radius, tilt, speed, items, phase, disc, reduced, mobile }: OrbitDef & { disc: number; reduced: boolean; mobile: boolean }) {
+function Orbit({
+  radius,
+  tilt,
+  speed,
+  items,
+  phase,
+  disc,
+  reduced,
+  mobile,
+  spinRef,
+}: OrbitDef & {
+  disc: number;
+  reduced: boolean;
+  mobile: boolean;
+  spinRef: RefObject<GlobeSpin>;
+}) {
   const plane = useRef<THREE.Group>(null);
   const spin = useRef<THREE.Group>(null);
   const signal = useRef<THREE.Mesh>(null);
@@ -228,7 +405,11 @@ function Orbit({ radius, tilt, speed, items, phase, disc, reduced, mobile }: Orb
     });
     return new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color: "#65a5ff", transparent: true, opacity: 0.16 }),
+      new THREE.LineBasicMaterial({
+        color: "#65a5ff",
+        transparent: true,
+        opacity: 0.16,
+      }),
     );
   }, [radius]);
 
@@ -236,9 +417,11 @@ function Orbit({ radius, tilt, speed, items, phase, disc, reduced, mobile }: Orb
     if (reduced) return;
     const t = state.clock.elapsedTime;
     // Ease toward a slower pace while a logo on this ring is hovered, so it can be read and clicked.
-    pace.current += ((hoveredRef.current ? 0.3 : 1) - pace.current) * Math.min(1, dt * 3);
+    pace.current +=
+      ((hoveredRef.current ? 0.3 : 1) - pace.current) * Math.min(1, dt * 3);
     // A slight, slow breathing in speed keeps the motion from feeling mechanical.
-    angle.current += dt * speed * pace.current * (1 + 0.14 * Math.sin(t * 0.23 + phase * 2));
+    angle.current +=
+      dt * speed * pace.current * (1 + 0.14 * Math.sin(t * 0.23 + phase * 2));
     if (spin.current) spin.current.rotation.y = angle.current;
     // The ring plane precesses a few degrees, adding depth without changing its character.
     if (plane.current) {
@@ -248,7 +431,11 @@ function Orbit({ radius, tilt, speed, items, phase, disc, reduced, mobile }: Orb
     // A faint data signal runs the ring the other way, a little faster than the logos.
     if (signal.current) {
       const a = -t * Math.abs(speed) * 2.4 + phase * 3;
-      signal.current.position.set(Math.cos(a) * radius, 0, Math.sin(a) * radius);
+      signal.current.position.set(
+        Math.cos(a) * radius,
+        0,
+        Math.sin(a) * radius,
+      );
     }
   });
 
@@ -265,8 +452,17 @@ function Orbit({ radius, tilt, speed, items, phase, disc, reduced, mobile }: Orb
         {items.map((t, i) => {
           const a = (i / items.length) * Math.PI * 2;
           return (
-            <group key={t.name} position={[Math.cos(a) * radius, 0, Math.sin(a) * radius]}>
-              <TechDisc tech={t} size={disc} radius={radius} hoveredRef={hoveredRef} />
+            <group
+              key={t.name}
+              position={[Math.cos(a) * radius, 0, Math.sin(a) * radius]}
+            >
+              <TechDisc
+                tech={t}
+                size={disc}
+                radius={radius}
+                hoveredRef={hoveredRef}
+                spinRef={spinRef}
+              />
             </group>
           );
         })}
@@ -277,13 +473,28 @@ function Orbit({ radius, tilt, speed, items, phase, disc, reduced, mobile }: Orb
 
 const world = new THREE.Vector3();
 
-function TechDisc({ tech, size, radius, hoveredRef }: { tech: Tech; size: number; radius: number; hoveredRef: RefObject<boolean> }) {
+function TechDisc({
+  tech,
+  size,
+  radius,
+  hoveredRef,
+  spinRef,
+}: {
+  tech: Tech;
+  size: number;
+  radius: number;
+  hoveredRef: RefObject<boolean>;
+  spinRef: RefObject<GlobeSpin>;
+}) {
   const mesh = useRef<THREE.Mesh>(null);
   const mat = useRef<THREE.MeshBasicMaterial>(null);
   const hoverScale = useRef(1);
   const [hover, setHover] = useState(false);
   const invalidate = useThree((s) => s.invalidate);
-  const texture = useMemo(() => makeTexture(tech, invalidate), [tech, invalidate]);
+  const texture = useMemo(
+    () => makeTexture(tech, invalidate),
+    [tech, invalidate],
+  );
 
   useFrame((_, dt) => {
     const m = mesh.current;
@@ -291,7 +502,8 @@ function TechDisc({ tech, size, radius, hoveredRef }: { tech: Tech; size: number
     // Depth cue: plates on the near side of their ring are a touch larger and brighter than on the far side.
     m.getWorldPosition(world);
     const near = THREE.MathUtils.clamp((world.z + radius) / (2 * radius), 0, 1);
-    hoverScale.current += ((hover ? 1.2 : 1) - hoverScale.current) * Math.min(1, dt * 8);
+    hoverScale.current +=
+      ((hover ? 1.2 : 1) - hoverScale.current) * Math.min(1, dt * 8);
     m.scale.setScalar((0.9 + 0.16 * near) * hoverScale.current);
     mat.current?.color.setScalar(hover ? 1 : 0.62 + 0.38 * near);
   });
@@ -313,6 +525,7 @@ function TechDisc({ tech, size, radius, hoveredRef }: { tech: Tech; size: number
         onPointerOut={() => set(false)}
         onClick={(e) => {
           e.stopPropagation();
+          if (spinRef.current.moved || spinRef.current.dragging) return; // that press was a globe drag
           set(false);
           window.location.hash = `skill-${tech.skill}`;
         }}
@@ -321,8 +534,15 @@ function TechDisc({ tech, size, radius, hoveredRef }: { tech: Tech; size: number
         <meshBasicMaterial ref={mat} map={texture} toneMapped={false} />
       </mesh>
       {hover && (
-        <Html center position={[0, size * 0.95, 0]} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
-          <span className="select-none whitespace-nowrap rounded-[6px] border border-line bg-bg-2 px-2 py-1 font-mono text-[11px] text-ink">{tech.name}</span>
+        <Html
+          center
+          position={[0, size * 0.95, 0]}
+          zIndexRange={[20, 0]}
+          style={{ pointerEvents: "none" }}
+        >
+          <span className="select-none whitespace-nowrap rounded-[6px] border border-line bg-bg-2 px-2 py-1 font-mono text-[11px] text-ink">
+            {tech.name}
+          </span>
         </Html>
       )}
     </Billboard>
@@ -344,7 +564,17 @@ const contrast = (a: string, b: string) => {
 };
 
 // Slightly different slate-blue plate per technology, all opaque.
-const PLATES = ["#22324c", "#1f3150", "#243552", "#20304a", "#263854", "#1e2f4b", "#23344f", "#25395a", "#213450"];
+const PLATES = [
+  "#22324c",
+  "#1f3150",
+  "#243552",
+  "#20304a",
+  "#263854",
+  "#1e2f4b",
+  "#23344f",
+  "#25395a",
+  "#213450",
+];
 const S = 256;
 const MARK = S * 0.56; // every mark fits the same box, so all plates carry equal visual weight
 

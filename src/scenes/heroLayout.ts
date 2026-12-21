@@ -22,10 +22,28 @@ export type HeroLayout = {
  * `.hero-copy` in globals.css reserves `72 + 1.2r + 20` px above the type (keep in sync).
  */
 export function layoutFor(w: number, h: number): HeroLayout {
-  if (w >= SIDE_BY_SIDE) {
+  // Same test as the CSS `min-[1200px]` breakpoint, which counts the scrollbar that w (the section width) excludes.
+  if (typeof window !== "undefined" ? matchMedia(`(min-width: ${SIDE_BY_SIDE}px)`).matches : w >= SIDE_BY_SIDE) {
     const r = Math.min(0.25 * w, 0.4 * h);
     return { x: 0.71 * w, y: 0.47 * h, r, disc: 0.64, stacked: false };
   }
   const r = Math.min(0.45 * w, 240);
   return { x: w / 2, y: 72 + 0.6 * r, r, disc: 0.84, stacked: true };
 }
+
+/** World radius of the central object (outer lattice) that visitors can grab and spin like a globe. */
+export const GLOBE_RADIUS = 1.7;
+
+/** Drag state shared between the DOM grab handle and the render loop (mutable, never triggers renders). */
+export type GlobeSpin = {
+  /** Rotation queued by the pointer since the last frame, in radians. */
+  pendX: number;
+  pendY: number;
+  /** Angular velocity carried after release (radians per 60 fps frame). */
+  vx: number;
+  vy: number;
+  dragging: boolean;
+  /** The current press has moved enough to be a drag, so it must not count as a logo click. */
+  moved: boolean;
+  invalidate: () => void;
+};

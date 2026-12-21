@@ -1,5 +1,5 @@
 # CLAUDE.md — Syed Khush Portfolio
-## Cinematic Computer Science & Data Analytics Portfolio · "DATA//MIND"
+## Cinematic Computer Science & Data Analytics Portfolio
 
 You are acting as a senior creative developer, frontend engineer, 3D web developer, UI/UX designer and animation specialist.
 
@@ -167,7 +167,7 @@ Rules:
 
 ### 01 · Boot intro (max ~1.8s, skippable, never blocks)
 Terminal-style lines reveal character by character:
-`> INITIALIZING DATA//MIND` → `> LOADING PORTFOLIO` → `> SYSTEM READY`
+`> INITIALIZING PORTFOLIO` → `> LOADING PROJECTS` → `> SYSTEM READY` (no DATA//MIND branding anywhere; the identity is simply "Syed Khush")
 Scrambled characters resolve into **SYED KHUSH**, then the hero fades in. Skip button. Shown once per session. Disabled with prefers-reduced-motion.
 
 ### 02 · 3D hero

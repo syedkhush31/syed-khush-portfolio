@@ -9,7 +9,7 @@ const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>";
 /** Runs in <head> before paint: hides the intro if already seen this session or reduced motion is on. */
 export const BOOT_GATE = `try{if(sessionStorage.getItem("${KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.boot="off"}catch(e){}`;
 
-const lines = ["> INITIALIZING DATA//MIND", "> LOADING PORTFOLIO", "> SYSTEM READY"];
+const lines = ["> INITIALIZING PORTFOLIO", "> LOADING PROJECTS", "> SYSTEM READY"];
 
 /**
  * ~1.7s overlay. Timing lives in CSS (globals.css, .boot-*) so the page underneath renders and
@@ -52,10 +52,7 @@ export default function BootIntro() {
   return (
     <div className="boot fixed inset-0 z-[100] flex items-center justify-center bg-bg">
       <div className="w-[min(30rem,84vw)]" aria-hidden="true">
-        <p className="font-display text-[15px] font-bold tracking-tight text-ink">
-          DATA<span className="text-signal">{"//"}</span>MIND
-        </p>
-        <div className="mt-6 space-y-1.5 font-mono text-[12px] text-soft">
+        <div className="space-y-1.5 font-mono text-[12px] text-soft">
           {lines.map((l, i) => (
             <p key={l} className="boot-line" style={{ ["--d" as string]: `${0.08 + i * 0.28}s`, ["--n" as string]: l.length }}>
               {l}

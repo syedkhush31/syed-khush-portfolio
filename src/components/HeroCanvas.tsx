@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { layoutFor, type HeroLayout } from "@/scenes/heroLayout";
+import { COMPOSITION_RADIUS, GLOBE_RADIUS, layoutFor, type GlobeSpin, type HeroLayout } from "@/scenes/heroLayout";
 
 // three.js only loads in the browser, after the hero text has rendered.
 const HeroScene = dynamic(() => import("@/scenes/HeroScene"), { ssr: false });
@@ -16,12 +16,16 @@ function hasWebGL() {
   }
 }
 
+const DRAG = 0.0085; // radians per CSS pixel
+
 export default function HeroCanvas() {
   const [env, setEnv] = useState<{ mobile: boolean; reduced: boolean } | null>(null);
   const [active, setActive] = useState(true);
   const [ready, setReady] = useState(false);
   const [layout, setLayout] = useState<HeroLayout | null>(null);
   const source = useRef<HTMLElement | null>(null);
+  const spinRef = useRef<GlobeSpin>({ pendX: 0, pendY: 0, vx: 0, vy: 0, dragging: false, moved: false, invalidate: () => {} });
+  const last = useRef({ x: 0, y: 0, sx: 0, sy: 0, t: 0, id: -1 });
 
   useEffect(() => {
     const section = document.getElementById("home");
@@ -52,15 +56,81 @@ export default function HeroCanvas() {
     };
   }, []);
 
+  /* ---- Globe grab handle: only the central object can be dragged; everywhere else scrolls normally ---- */
+  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (e.pointerType === "mouse") e.preventDefault(); // never start a text selection
+    const s = spinRef.current;
+    s.dragging = true;
+    s.moved = false;
+    s.vx = s.vy = 0;
+    last.current = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), id: e.pointerId };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const s = spinRef.current;
+    const l = last.current;
+    if (!s.dragging || e.pointerId !== l.id) return;
+    const dx = e.clientX - l.x;
+    const dy = e.clientY - l.y;
+    if (!s.moved && Math.hypot(e.clientX - l.sx, e.clientY - l.sy) > 5) s.moved = true;
+    const now = performance.now();
+    const frames = Math.max(1, (now - l.t) / 16.7);
+    // Horizontal drag turns it about the vertical axis, vertical drag tips it toward/away from you.
+    s.pendY += dx * DRAG;
+    s.pendX += dy * DRAG;
+    s.vy = (dx * DRAG) / frames;
+    s.vx = (dy * DRAG) / frames;
+    l.x = e.clientX;
+    l.y = e.clientY;
+    l.t = now;
+    s.invalidate();
+  };
+  const onUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const s = spinRef.current;
+    if (e.pointerId !== last.current.id) return;
+    s.dragging = false;
+    if (performance.now() - last.current.t > 90) s.vx = s.vy = 0; // held still before letting go: no fling
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    last.current.id = -1;
+    // The click that follows a drag still sees `moved` (so no logo navigates); clear it afterwards.
+    setTimeout(() => (s.moved = false), 0);
+    s.invalidate();
+  };
+
+  const grab = layout && (GLOBE_RADIUS / COMPOSITION_RADIUS) * layout.r;
+
   return (
-    <div aria-hidden className="absolute inset-0">
-      <StaticCore layout={layout} className={`transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"}`} />
-      {env && (
-        <div className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}>
-          <HeroScene mobile={env.mobile} reduced={env.reduced} active={active} eventSource={source} onReady={() => setReady(true)} />
-        </div>
+    <>
+      <div aria-hidden className="absolute inset-0">
+        <StaticCore layout={layout} className={`transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"}`} />
+        {env && (
+          <div className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}>
+            <HeroScene
+              mobile={env.mobile}
+              reduced={env.reduced}
+              active={active}
+              eventSource={source}
+              spinRef={spinRef}
+              onReady={() => setReady(true)}
+            />
+          </div>
+        )}
+      </div>
+      {ready && layout && grab && (
+        // Invisible circular handle over the central object. touch-action:none here only, so a vertical
+        // swipe anywhere else on the hero still scrolls the page.
+        <div
+          aria-hidden
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+          className="absolute z-10 cursor-grab touch-none rounded-full active:cursor-grabbing"
+          style={{ left: layout.x - grab, top: layout.y - grab, width: grab * 2, height: grab * 2 }}
+        />
       )}
-    </div>
+    </>
   );
 }
 

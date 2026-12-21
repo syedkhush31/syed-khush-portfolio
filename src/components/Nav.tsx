@@ -52,8 +52,8 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
       >
         <nav aria-label="Primary" className="container-x pt-3">
           <div className="flex h-14 items-center justify-between gap-6 rounded-[14px] border border-line bg-bg-2/80 pl-5 pr-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_18px_40px_-22px_rgba(0,0,0,0.8)] backdrop-blur-md">
-            <a href="#home" className="font-display text-[15px] font-bold tracking-tight text-ink" onClick={() => setOpen(false)}>
-              DATA<span className="text-signal">{"//"}</span>MIND
+            <a href="#home" className="font-display text-[15px] font-medium tracking-tight text-ink" onClick={() => setOpen(false)}>
+              Syed Khush
             </a>
 
             <ul className="hidden items-center gap-1 lg:flex">
