@@ -232,4 +232,9 @@ export const heroTech = [
   { name: "React", logo: "react", skill: "web" },
   { name: "Node.js", logo: "node", skill: "web" },
   { name: "Git", logo: "git", skill: "tools" },
+  { name: "Jupyter Notebook", logo: "jupyter", skill: "python" },
+  { name: "GitHub", logo: "github", skill: "tools" },
+  { name: "NumPy", logo: "numpy", skill: "python" },
+  { name: "VS Code", logo: "vscode", skill: "tools" },
+  { name: "Postman", logo: "postman", skill: "tools" },
 ] as const;

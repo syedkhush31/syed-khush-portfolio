@@ -357,27 +357,28 @@ type OrbitDef = {
   phase: number;
 };
 
-// Different radii, tilts, speeds and directions; three logos per ring, 120° apart, so spacing never changes.
+// Different radii, tilts, speeds and directions. 14 logos split 4 / 5 / 5 so the arc between neighbours
+// stays about the same on every ring (2π·r / n ≈ 3.7, 3.8, 4.5 world units); each ring spaces its own evenly.
 const ORBITS: OrbitDef[] = [
   {
     radius: 2.35,
     tilt: [0.5, 0, 0.12],
     speed: 0.16,
-    items: [heroTech[0], heroTech[1], heroTech[2]],
+    items: [heroTech[0], heroTech[1], heroTech[2], heroTech[11]], // Python, SQL, Pandas, NumPy
     phase: 0,
   },
   {
     radius: 3.0,
     tilt: [-0.36, 0, -0.18],
     speed: -0.115,
-    items: [heroTech[3], heroTech[4], heroTech[5]],
+    items: [heroTech[3], heroTech[9], heroTech[4], heroTech[5], heroTech[13]], // Power BI, Jupyter, Excel, MySQL, Postman
     phase: Math.PI / 3,
   },
   {
     radius: 3.55,
     tilt: [0.22, 0, -0.32],
     speed: 0.08,
-    items: [heroTech[6], heroTech[7], heroTech[8]],
+    items: [heroTech[6], heroTech[8], heroTech[7], heroTech[10], heroTech[12]], // React, Git, Node.js, GitHub, VS Code
     phase: (2 * Math.PI) / 3,
   },
 ];
@@ -581,6 +582,11 @@ const PLATES = [
   "#23344f",
   "#25395a",
   "#213450",
+  "#22334e",
+  "#1f324d",
+  "#243653",
+  "#20314c",
+  "#233551",
 ];
 const S = 256;
 const MARK = S * 0.56; // every mark fits the same box, so all plates carry equal visual weight
