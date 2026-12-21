@@ -136,7 +136,7 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: Graphite + Signal Teal — graphite surfaces, teal (#42D6C3) for interaction and key data, blue (#55B8FF) and amber (#E6A15A) sparingly (tokens in globals.css). The 3D hero keeps its original silver/blue/orange materials.**
+**Theme: Graphite + silver + muted cyan — graphite surfaces, silver hierarchy, muted cyan (#70B8D6) for interaction and key data, warm amber (#C99B70) for rare emphasis (tokens in globals.css). The 3D hero keeps its original silver/blue/orange materials.**
 
 | Token | Value | Tailwind name |
 |---|---|---|

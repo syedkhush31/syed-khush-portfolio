@@ -5,8 +5,8 @@ import { SectionHead } from "@/components/ui";
 const projectsFor = (match: string[]) =>
   match.length ? projects.filter((p) => p.stack.some((s) => match.includes(s))) : [];
 
-const toneDot = { teal: "bg-steel", blue: "bg-gold", amber: "bg-signal" } as const;
-const toneLink = { teal: "text-steel decoration-steel/30", blue: "text-gold decoration-gold/30", amber: "text-signal decoration-signal/30" } as const;
+const toneDot = { accent: "bg-steel", silver: "bg-gold", amber: "bg-signal" } as const;
+const toneLink = { accent: "text-steel decoration-steel/30", silver: "text-gold decoration-gold/30", amber: "text-signal decoration-signal/30" } as const;
 
 function Cluster({ c, className = "", compact = false }: { c: SkillCluster; className?: string; compact?: boolean }) {
   return (

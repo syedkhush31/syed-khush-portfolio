@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  /* Graphite + Signal Teal (DOM only; the 3D hero keeps its own materials).
+  /* Graphite + silver + muted cyan (DOM only; the 3D hero keeps its own materials).
      Token names are kept so components need no renames:
-     steel = teal (interactive, active, key data), sage = light teal, brand / gold = supporting blue,
-     signal = amber (adverse findings, sparing highlights). */
-  --color-bg: #0b1014;
-  --color-bg-2: #111a20;
-  --color-section: #142029;
-  --color-surface: #17232b;
-  --color-surface-2: #1d2c35;
-  --color-line: #293943;
-  --color-ink: #e8eef2;
-  --color-soft: #b3c0c9;
-  --color-muted: #91a0aa;
-  --color-brand: #55b8ff;
-  --color-sage: #8be7d8;
-  --color-steel: #42d6c3;
-  --color-gold: #55b8ff;
+     steel = muted cyan (interactive, key data), sage = light cyan, brand = deep cyan,
+     gold = cool silver (milestones, secondary details), signal = warm amber (sparing emphasis). */
+  --color-bg: #090b0e;
+  --color-bg-2: #101419;
+  --color-section: #141a20;
+  --color-surface: #191f26;
+  --color-surface-2: #202832;
+  --color-line: #303943;
+  --color-ink: #e3e8ed;
+  --color-soft: #b1bbc5;
+  --color-muted: #7e8b97;
+  --color-brand: #386e88;
+  --color-sage: #a3d1e3;
+  --color-steel: #70b8d6;
+  --color-gold: #c5ced7;
   --color-silver: #dce3ec;
-  --color-signal: #e6a15a;
-  --color-signal-soft: #e6a15a;
+  --color-signal: #c99b70;
+  --color-signal-soft: #c99b70;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -92,8 +92,8 @@
 /* Soft directional light used behind key sections */
 @utility glow-ambient {
   background-image:
-    radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, var(--color-steel) 9%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 62% 78%, color-mix(in srgb, var(--color-gold) 5%, transparent), transparent 70%);
+    radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, var(--color-silver) 5%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 62% 78%, color-mix(in srgb, var(--color-steel) 3%, transparent), transparent 70%);
 }
 
 /* ---------- Boot intro (timing lives here so it never waits on JS) ---------- */
@@ -168,7 +168,7 @@ html[data-boot="off"] .boot {
     top: -12rem;
     height: 32rem;
     pointer-events: none;
-    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, color-mix(in srgb, var(--color-steel) 6%, transparent), transparent 72%);
+    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, color-mix(in srgb, var(--color-silver) 4%, transparent), transparent 72%);
   }
   &::after {
     content: "";
@@ -179,7 +179,7 @@ html[data-boot="off"] .boot {
     height: 1px;
     translate: -50% 0;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-steel) 22%, transparent) var(--seam-x, 50%), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-silver) 14%, transparent) var(--seam-x, 50%), transparent);
   }
 }
 

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "Computer Science Engineering graduate in Riyadh, Saudi Arabia, showcasing data analytics, business intelligence and software engineering projects.",
 };
 
-export const viewport: Viewport = { themeColor: "#0B1014" };
+export const viewport: Viewport = { themeColor: "#090B0E" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

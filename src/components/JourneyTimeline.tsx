@@ -74,9 +74,11 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
         },
         scrollTrigger: {
           trigger: ol,
-          start: wide ? "top 80%" : "top 72%",
-          end: wide ? "bottom 45%" : "bottom 58%",
-          scrub: 0.9,
+          // Finish while the whole timeline is still on screen: the horizontal rail completes once it is
+          // in the upper-middle of the viewport, the vertical one once its last card is fully visible.
+          start: wide ? "top 88%" : "top 80%",
+          end: wide ? "top 45%" : "bottom 82%",
+          scrub: 0.5,
           onRefresh: measure,
         },
       });

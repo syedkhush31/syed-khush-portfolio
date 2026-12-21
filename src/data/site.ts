@@ -90,14 +90,14 @@ export const languages = [
 /** `match` lists the stack names used in projects.ts, to link skills to real projects. */
 export type Skill = { id: string; name: string; summary: string; groups: { label: string; items: string }[]; match: string[] };
 
-export type SkillCluster = { id: string; title: string; summary: string; tone: "teal" | "blue" | "amber"; skills: Skill[] };
+export type SkillCluster = { id: string; title: string; summary: string; tone: "accent" | "silver" | "amber"; skills: Skill[] };
 
 export const skillClusters: SkillCluster[] = [
   {
     id: "data",
     title: "Data analytics",
     summary: "Querying, preparing, modelling and reporting on business data.",
-    tone: "teal",
+    tone: "accent",
     skills: [
       {
         id: "sql",
@@ -145,7 +145,7 @@ export const skillClusters: SkillCluster[] = [
     id: "programming",
     title: "Programming & data",
     summary: "Exploratory analysis and validation in code.",
-    tone: "blue",
+    tone: "silver",
     skills: [
       {
         id: "python",
@@ -163,7 +163,7 @@ export const skillClusters: SkillCluster[] = [
     id: "engineering",
     title: "Software engineering",
     summary: "Full-stack web applications on relational databases.",
-    tone: "teal",
+    tone: "accent",
     skills: [
       {
         id: "web",

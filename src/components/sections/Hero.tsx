@@ -46,8 +46,6 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
 
         <dl className="pointer-events-auto mt-16 hidden grid-cols-4 border-t border-line pt-5 font-mono text-[12px] md:grid">
           {[
-            ["Focus", "Analytics · BI · Software engineering"],
-            ["Based in", profile.location],
             ["Status", profile.availability],
             ["Degree", "B.E. Computer Science · 2026"],
           ].map(([k, v]) => (
