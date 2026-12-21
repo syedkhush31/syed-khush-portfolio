@@ -136,7 +136,7 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: Midnight Forest — deep green with sage accents and restrained champagne (see tokens in globals.css). The 3D hero keeps its original silver/blue/orange materials.** The site must feel like a bespoke high-end technology portfolio, not a template.
+**Theme: Graphite + Signal Teal — graphite surfaces, teal (#42D6C3) for interaction and key data, blue (#55B8FF) and amber (#E6A15A) sparingly (tokens in globals.css). The 3D hero keeps its original silver/blue/orange materials.**
 
 | Token | Value | Tailwind name |
 |---|---|---|

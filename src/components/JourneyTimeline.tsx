@@ -175,12 +175,7 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
                     accent === "signal" ? "group-data-[on=true]/m:text-signal-soft" : "group-data-[on=true]/m:text-gold"
                   }`}
                 >
-                  {t.date.split(" – ").map((d, j, all) => (
-                    <span key={d} className="block">
-                      {d}
-                      {j < all.length - 1 && " –"}
-                    </span>
-                  ))}
+                  {t.date}
                 </p>
                 <span aria-hidden className="font-mono text-[10.5px] tabular-nums text-muted">
                   {String(i + 1).padStart(2, "0")}

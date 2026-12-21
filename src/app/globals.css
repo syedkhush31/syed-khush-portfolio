@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  /* Midnight Forest. Token names are kept from the first theme so components need no renames:
-     steel = light sage (active, interactive), brand = deep green, sage = primary sage, gold = champagne. */
-  --color-bg: #0d1715;
-  --color-bg-2: #111d19;
-  --color-section: #14231f;
-  --color-surface: #192b25;
-  --color-surface-2: #20352d;
-  --color-line: #30463b;
-  --color-ink: #e5eae1;
-  --color-soft: #b3c0b4;
-  --color-muted: #7f9183;
-  --color-brand: #496d59;
-  --color-sage: #789b83;
-  --color-steel: #a1bca5;
-  --color-gold: #b9a68b;
-  --color-silver: #d3dbd0;
-  /* Muted terracotta, only for adverse findings and two journey milestones. */
-  --color-signal: #c98a5e;
-  --color-signal-soft: #ddaa84;
+  /* Graphite + Signal Teal (DOM only; the 3D hero keeps its own materials).
+     Token names are kept so components need no renames:
+     steel = teal (interactive, active, key data), sage = light teal, brand / gold = supporting blue,
+     signal = amber (adverse findings, sparing highlights). */
+  --color-bg: #0b1014;
+  --color-bg-2: #111a20;
+  --color-section: #142029;
+  --color-surface: #17232b;
+  --color-surface-2: #1d2c35;
+  --color-line: #293943;
+  --color-ink: #e8eef2;
+  --color-soft: #b3c0c9;
+  --color-muted: #91a0aa;
+  --color-brand: #55b8ff;
+  --color-sage: #8be7d8;
+  --color-steel: #42d6c3;
+  --color-gold: #55b8ff;
+  --color-silver: #dce3ec;
+  --color-signal: #e6a15a;
+  --color-signal-soft: #e6a15a;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -91,8 +92,8 @@
 /* Soft directional light used behind key sections */
 @utility glow-ambient {
   background-image:
-    radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, var(--color-sage) 16%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 62% 78%, color-mix(in srgb, var(--color-gold) 7%, transparent), transparent 70%);
+    radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, var(--color-steel) 9%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 62% 78%, color-mix(in srgb, var(--color-gold) 5%, transparent), transparent 70%);
 }
 
 /* ---------- Boot intro (timing lives here so it never waits on JS) ---------- */
@@ -167,7 +168,7 @@ html[data-boot="off"] .boot {
     top: -12rem;
     height: 32rem;
     pointer-events: none;
-    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, color-mix(in srgb, var(--color-sage) 10%, transparent), transparent 72%);
+    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, color-mix(in srgb, var(--color-steel) 6%, transparent), transparent 72%);
   }
   &::after {
     content: "";

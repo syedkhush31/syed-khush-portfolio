@@ -90,12 +90,14 @@ export const languages = [
 /** `match` lists the stack names used in projects.ts, to link skills to real projects. */
 export type Skill = { id: string; name: string; summary: string; groups: { label: string; items: string }[]; match: string[] };
 
-export const skillClusters: { id: string; title: string; summary: string; tone: "steel" | "gold"; skills: Skill[] }[] = [
+export type SkillCluster = { id: string; title: string; summary: string; tone: "teal" | "blue" | "amber"; skills: Skill[] };
+
+export const skillClusters: SkillCluster[] = [
   {
     id: "data",
-    title: "Data analytics & business intelligence",
+    title: "Data analytics",
     summary: "Querying, preparing, modelling and reporting on business data.",
-    tone: "steel",
+    tone: "teal",
     skills: [
       {
         id: "sql",
@@ -110,7 +112,7 @@ export const skillClusters: { id: string; title: string; summary: string; tone: 
       },
       {
         id: "excel",
-        name: "Excel & Power Query",
+        name: "Excel, Power Query & Power Pivot",
         summary: "Structured reporting and data preparation.",
         groups: [
           { label: "Lookups", items: "XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS" },
@@ -131,13 +133,6 @@ export const skillClusters: { id: string; title: string; summary: string; tone: 
         match: ["Power BI", "DAX"],
       },
       {
-        id: "python",
-        name: "Python & Pandas",
-        summary: "Exploratory analysis and validation in code.",
-        groups: [{ label: "Tools", items: "Pandas, Matplotlib, Jupyter, EDA, Streamlit" }],
-        match: ["Python", "Pandas", "Streamlit"],
-      },
-      {
         id: "data-quality",
         name: "Data quality & KPI reporting",
         summary: "Making sure a number is right before it is reported.",
@@ -147,24 +142,35 @@ export const skillClusters: { id: string; title: string; summary: string; tone: 
     ],
   },
   {
+    id: "programming",
+    title: "Programming & data",
+    summary: "Exploratory analysis and validation in code.",
+    tone: "blue",
+    skills: [
+      {
+        id: "python",
+        name: "Python & Pandas",
+        summary: "Cleaning, exploring and presenting data in Python.",
+        groups: [
+          { label: "Libraries", items: "Pandas, Matplotlib" },
+          { label: "Tools", items: "Jupyter Notebook, Streamlit" },
+        ],
+        match: ["Python", "Pandas", "Streamlit"],
+      },
+    ],
+  },
+  {
     id: "engineering",
     title: "Software engineering",
     summary: "Full-stack web applications on relational databases.",
-    tone: "gold",
+    tone: "teal",
     skills: [
       {
         id: "web",
-        name: "React.js & Node.js",
-        summary: "Component-based interfaces with a JavaScript back end.",
-        groups: [{ label: "Stack", items: "React.js, Node.js" }],
-        match: ["React.js", "Node.js"],
-      },
-      {
-        id: "api",
-        name: "Express.js & REST APIs",
-        summary: "Routing, validation and JSON APIs.",
-        groups: [{ label: "Stack", items: "Express.js, REST API design, rate limiting" }],
-        match: ["Express.js"],
+        name: "React.js, Node.js & Express.js",
+        summary: "Component-based interfaces on a JavaScript back end.",
+        groups: [{ label: "Stack", items: "React.js, Node.js, Express.js, REST APIs" }],
+        match: ["React.js", "Node.js", "Express.js"],
       },
       {
         id: "databases",
@@ -177,7 +183,22 @@ export const skillClusters: { id: string; title: string; summary: string; tone: 
         id: "tools",
         name: "Developer tools",
         summary: "Version control, debugging and API testing.",
-        groups: [{ label: "Tools", items: "Git, GitHub, VS Code, Postman" }],
+        groups: [{ label: "Tools", items: "Git, GitHub, Postman" }],
+        match: [],
+      },
+    ],
+  },
+  {
+    id: "ai",
+    title: "AI-assisted development",
+    summary: "Using AI coding assistants to build, debug and ship applications.",
+    tone: "amber",
+    skills: [
+      {
+        id: "ai-tools",
+        name: "AI coding assistants",
+        summary: "AI-assisted coding, debugging and application development.",
+        groups: [{ label: "Tools", items: "Claude Code, OpenAI Codex, ChatGPT" }],
         match: [],
       },
     ],
@@ -188,10 +209,10 @@ export type MilestoneKind = "education" | "training" | "work" | "graduation" | "
 
 /** `highlight` milestones get the orange accent on the journey timeline. */
 export const timeline: { date: string; title: string; place: string; kind: MilestoneKind; highlight?: boolean }[] = [
-  { date: "December 2022", title: "B.E. Computer Science begins", place: "Anjuman Institute of Technology and Management, Bhatkal", kind: "education" },
-  { date: "February 2025 – October 2025", title: "Python and AI Developer Trainee", place: "Golden Bird Education · Pune, India · Remote", kind: "training" },
-  { date: "December 2025 – March 2026", title: "Data Analytics Intern", place: "Procraft · Dubai, UAE · Remote", kind: "work" },
-  { date: "June 2026", title: "Graduated — B.E. Computer Science", place: "CGPA 7.78/10 · AITM, Bhatkal", kind: "graduation", highlight: true },
+  { date: "December 2022", title: "B.E. Computer Science begins", place: "AITM, Bhatkal", kind: "education" },
+  { date: "February 2025", title: "Python and AI Developer Trainee", place: "Golden Bird Education · Pune, India (Remote)", kind: "training" },
+  { date: "December 2025", title: "Data Analytics Intern", place: "Procraft · Dubai, UAE (Remote)", kind: "work" },
+  { date: "June 2026", title: "Graduated, B.E. Computer Science", place: "CGPA 7.78/10 · AITM, Bhatkal", kind: "graduation", highlight: true },
   { date: "August 2026", title: "Relocated to Riyadh", place: "Saudi Arabia", kind: "relocation" },
   { date: "November 2026", title: "Misk × stc Data Analysis Programme", place: "Virtual Work Experience", kind: "programme", highlight: true },
 ];
