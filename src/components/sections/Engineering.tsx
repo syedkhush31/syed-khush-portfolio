@@ -3,35 +3,44 @@ import { ExternalLink, SectionHead, Tag } from "@/components/ui";
 
 const layers = ["Browser", "React", "Express", "MySQL"];
 
-/** Static architecture strip; the request/response packet animation arrives in Phase 4. */
+/** Architecture strip, typeset like a journal figure: a request rail through four layers, a dashed response back. */
 function ArchStrip() {
   return (
-    <div className="rounded-[6px] border border-line bg-bg p-3 sm:p-4 md:p-5" role="img" aria-label="Architecture: Browser to React to Express API to MySQL, and a response back">
-      <div className="flex items-center">
-        {layers.map((l, i) => (
-          <div key={l} className="flex flex-1 items-center last:flex-none">
-            <span
-              className={`whitespace-nowrap rounded-[8px] border px-1.5 py-1.5 font-mono text-[10.5px] sm:px-2.5 sm:py-2 sm:text-[11px] md:px-3 md:text-[12px] ${
-                i === layers.length - 1 ? "border-ink/60 bg-surface-2 text-ink" : "border-line bg-surface text-ink"
-              }`}
-            >
-              {l}
-              {l === "Express" && <span className="hidden sm:inline"> API</span>}
-            </span>
-            {i < layers.length - 1 && (
-              <span aria-hidden className="relative mx-1 h-px min-w-3 flex-1 bg-accent/50 sm:mx-1.5">
-                <span className="absolute -top-[3px] left-1/3 h-[7px] w-[7px] rounded-full bg-accent" />
+    <figure
+      className="border-y border-line py-5"
+      role="img"
+      aria-label="Architecture: Browser to React to Express API to MySQL, and a response back"
+    >
+      <ol className="relative grid grid-cols-4">
+        {/* Rail runs node to node: from the first column's start to the last column's start. */}
+        <span aria-hidden className="absolute left-0 top-[3px] h-px w-3/4 bg-tech/60" />
+        {layers.map((l, i) => {
+          const last = i === layers.length - 1;
+          return (
+            <li key={l} className="relative min-w-0 pr-2">
+              <span
+                aria-hidden
+                className={`block h-[7px] w-[7px] border ${last ? "border-accent bg-accent" : "border-tech-soft bg-bg"}`}
+              />
+              <span className="mt-3 block font-mono text-[10.5px] text-muted">{String(i + 1).padStart(2, "0")}</span>
+              <span className={`mt-0.5 block text-[13px] font-medium leading-tight sm:text-[14px] ${last ? "text-accent-soft" : "text-ink"}`}>
+                {l}
+                {l === "Express" && <span className="hidden sm:inline"> API</span>}
               </span>
-            )}
-          </div>
-        ))}
+            </li>
+          );
+        })}
+      </ol>
+      <div aria-hidden className="mt-5 flex items-center gap-3">
+        <span className="flex w-3/4 items-center">
+          <svg viewBox="0 0 8 8" className="h-2 w-2 shrink-0 text-tech-soft">
+            <path d="M6 1 2 4l4 3" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          </svg>
+          <span className="h-0 flex-1 border-t border-dashed border-tech/60" />
+        </span>
+        <span className="font-mono text-[11px] text-tech-soft">response</span>
       </div>
-      <div aria-hidden className="mt-3 flex items-center gap-2 font-mono text-[11px] text-soft">
-        <span className="h-px flex-1 bg-accent-soft/60" />
-        <span className="h-[7px] w-[7px] rounded-full bg-accent-soft" />
-        response
-      </div>
-    </div>
+    </figure>
   );
 }
 
@@ -52,7 +61,7 @@ export default function Engineering() {
             <article
               key={p.slug}
               id={`project-${p.slug}`}
-              className="group flex min-w-0 scroll-mt-24 flex-col card p-5 sm:p-6 transition-[border-color,box-shadow] duration-500 hover:border-accent-soft/60 hover:shadow-[0_30px_70px_-40px] hover:shadow-accent-soft/35 md:p-9"
+              className="group flex min-w-0 scroll-mt-24 flex-col card p-5 sm:p-6 transition-colors duration-500 hover:border-accent/50 md:p-9"
             >
               <p className="font-mono text-[12px] text-soft">System {i + 1} of {items.length}</p>
               <h3 className="mt-3 max-w-[18ch] font-display text-[1.9rem] font-medium leading-[1.05] tracking-tight text-ink md:text-[2.3rem]">
