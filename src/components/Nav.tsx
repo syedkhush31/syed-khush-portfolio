@@ -71,7 +71,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                       <motion.span
                         layoutId="nav-active"
                         aria-hidden
-                        className="absolute inset-x-3 -bottom-0.5 h-[2px] bg-signal"
+                        className="absolute inset-x-3 -bottom-0.5 h-[2px] bg-gold"
                         transition={{ type: "spring", stiffness: 380, damping: 34 }}
                       />
                     )}
@@ -135,7 +135,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                     }`}
                   >
                     {label}
-                    {active === id && <span aria-hidden className="h-2 w-2 bg-signal" />}
+                    {active === id && <span aria-hidden className="h-2 w-2 bg-gold" />}
                   </a>
                 </motion.li>
               ))}

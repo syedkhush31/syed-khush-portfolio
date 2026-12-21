@@ -13,19 +13,19 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[55%] bg-gradient-to-r from-bg via-bg/70 to-transparent min-[1200px]:block" />
 
       <div className="hero-copy container-x pointer-events-none relative flex min-h-svh flex-col justify-end pb-10 md:pb-12">
-        <div className="max-w-[46rem]">
-          <p className="font-mono text-[13px] text-soft">{profile.title}</p>
+        <div className="pointer-events-auto max-w-[46rem]">
+          <p className="font-mono text-[13px] text-gold">{profile.title}</p>
           <h1 className="mt-4 font-display text-[clamp(4.25rem,19vw,10.5rem)] font-bold leading-[0.86] tracking-[-0.045em] text-ink">
             SYED
             <br />
             KHUSH
           </h1>
-          <p className="mt-6 flex items-center gap-3 font-mono text-[12.5px] text-steel md:text-[13px]">
-            <span aria-hidden className="h-px w-8 bg-signal" />
+          <p className="mt-6 flex items-center gap-3 font-mono text-[12.5px] text-silver md:text-[13px]">
+            <span aria-hidden className="h-px w-8 bg-gold" />
             {profile.subheadline}
           </p>
-          <p className="mt-8 max-w-[30ch] text-[1.3rem] leading-snug text-ink md:text-[1.6rem]">{profile.statement}</p>
-          <div className="pointer-events-auto mt-9 flex flex-wrap gap-3">
+          <p className="mt-8 max-w-[40ch] text-[1.15rem] leading-snug text-ink md:text-[1.4rem]">{profile.statement}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
             <a
               href="#analytics"
               className="inline-flex h-12 items-center rounded-[10px] bg-steel px-6 font-medium text-bg transition-colors duration-300 hover:bg-ink"
@@ -44,12 +44,12 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
           </div>
         </div>
 
-        <dl className="mt-16 hidden grid-cols-4 border-t border-line pt-5 font-mono text-[12px] md:grid">
+        <dl className="pointer-events-auto mt-16 hidden grid-cols-4 border-t border-line pt-5 font-mono text-[12px] md:grid">
           {[
-            ["Focus", "Data analytics · BI · Software"],
+            ["Focus", "Analytics · BI · Software engineering"],
             ["Based in", profile.location],
             ["Status", profile.availability],
-            ["Degree", "B.E. Computer Science, 2026"],
+            ["Degree", "B.E. Computer Science · 2026"],
           ].map(([k, v]) => (
             <div key={k} className="py-2 pr-4">
               <dt className="text-soft">{k}</dt>

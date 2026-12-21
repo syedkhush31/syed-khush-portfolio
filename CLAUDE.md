@@ -152,6 +152,10 @@ Rules:
 | Bright blue | #65A5FF | `steel` |
 | Burnt orange | #E88745 | `signal` |
 | Soft orange | #F2A66F | `signal-soft` |
+| Champagne gold (milestones, section details) | #C49A6C | `gold` |
+| Sage green (favourable / validated) | #6FAF9B | `sage` |
+| Muted lavender (secondary data series) | #B8A4D9 | `lavender` |
+| Silver (3D core, fine technical detail) | #DCE3EC | `silver` |
 
 - Deep navy backgrounds with subtle differences between sections (`bg` / `bg-2`), layered slate cards (`card` utility), soft blue lighting (`glow-blue`).
 - Blue for interactive elements and data; primary buttons are bright blue with dark text (white on #367DEB fails contrast). Orange only for small highlights, active indicators and key data points.

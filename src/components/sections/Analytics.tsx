@@ -29,13 +29,16 @@ export default function Analytics() {
           id="analytics"
           marker="Data analytics"
           title="From raw input to clear output."
-          intro="Every project follows the same discipline: get the data, prove it's clean, then ask it a business question worth answering."
+          intro="Independent projects that follow one discipline: source the data, prove it is clean, then answer a specific business question."
         />
 
-        <ol aria-label="How I work with data" className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line md:mt-20 md:grid-cols-5">
+        <ol aria-label="How I work with data" className="mt-14 grid auto-rows-fr grid-cols-2 gap-2 md:mt-20 md:auto-rows-auto md:grid-cols-5 md:gap-px md:overflow-hidden md:rounded-[14px] md:border md:border-line md:bg-line">
           {stages.map((s, i) => (
-            <li key={s.name} className="bg-surface p-5 last:col-span-2 md:p-4 md:last:col-span-1 lg:p-5">
-              <p className="font-mono text-[12px] text-steel">Step {i + 1}</p>
+            <li
+              key={s.name}
+              className="rounded-[12px] border border-line bg-surface p-4 last:col-span-2 last:mx-auto last:w-[calc(50%-4px)] md:rounded-none md:border-0 md:p-4 md:last:col-span-1 md:last:w-auto lg:p-5"
+            >
+              <p className={`font-mono text-[12px] ${s.name === "Validate" ? "text-sage" : "text-steel"}`}>Step {i + 1}</p>
               <p className="mt-2 font-display text-xl font-medium text-ink">{s.name}</p>
               <p className="mt-1 text-[14px] text-soft">{s.tool}</p>
             </li>
@@ -65,7 +68,7 @@ export default function Analytics() {
 
                 <ul className="mt-8 space-y-2.5 text-[15px] leading-relaxed text-soft">
                   {[...p.highlights, ...(p.findings ?? []).filter((f) => !p.headline?.startsWith(f.replace(/\.$/, "")))].map((h) => (
-                    <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-steel">
+                    <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-silver/40">
                       {h}
                     </li>
                   ))}

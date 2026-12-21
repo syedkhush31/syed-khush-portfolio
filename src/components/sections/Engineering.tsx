@@ -12,7 +12,7 @@ function ArchStrip() {
           <div key={l} className="flex flex-1 items-center last:flex-none">
             <span
               className={`whitespace-nowrap rounded-[8px] border px-2.5 py-2 font-mono text-[11px] md:px-3 md:text-[12px] ${
-                i === layers.length - 1 ? "border-steel bg-steel text-bg" : "border-line bg-surface text-ink"
+                i === layers.length - 1 ? "border-silver/60 bg-surface-2 text-silver" : "border-line bg-surface text-ink"
               }`}
             >
               {l}
@@ -26,8 +26,8 @@ function ArchStrip() {
         ))}
       </div>
       <div aria-hidden className="mt-3 flex items-center gap-2 font-mono text-[11px] text-soft">
-        <span className="h-px flex-1 bg-signal/60" />
-        <span className="h-[7px] w-[7px] rounded-full bg-signal" />
+        <span className="h-px flex-1 bg-sage/60" />
+        <span className="h-[7px] w-[7px] rounded-full bg-sage" />
         response
       </div>
     </div>
@@ -43,7 +43,7 @@ export default function Engineering() {
           id="engineering"
           marker="Software engineering"
           title="Systems that keep the numbers honest."
-          intro="Full-stack apps in React, Node.js, Express and MySQL, built around data integrity: transactions, audit trails and privacy by default."
+          intro="Independent full-stack projects in React, Node.js, Express and MySQL, designed around data integrity: transactions, audit trails and privacy by default."
         />
 
         <div className="mt-16 grid gap-6 md:mt-20 lg:grid-cols-2">
@@ -62,7 +62,7 @@ export default function Engineering() {
               </div>
               <ul className="mt-7 space-y-3 text-[15.5px] leading-relaxed text-soft">
                 {p.highlights.map((h) => (
-                  <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-signal">
+                  <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-gold/70">
                     {h}
                   </li>
                 ))}

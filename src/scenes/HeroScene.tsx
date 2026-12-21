@@ -156,6 +156,13 @@ function Scene({
           scale={[4, 6, 1]}
         />
         <Lightformer
+          form="rect"
+          intensity={1.4}
+          color="#c49a6c"
+          position={[3, 3, 3]}
+          scale={[3, 1.2, 1]}
+        />
+        <Lightformer
           form="circle"
           intensity={2.2}
           color="#e88745"
@@ -264,7 +271,7 @@ function Core({
         <mesh ref={body}>
           <icosahedronGeometry args={[0.88, 0]} />
           <meshPhysicalMaterial
-            color="#c8d2df"
+            color="#dce3ec"
             metalness={1}
             roughness={0.28}
             clearcoat={0.6}

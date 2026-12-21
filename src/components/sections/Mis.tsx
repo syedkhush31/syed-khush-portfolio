@@ -3,7 +3,7 @@ import MisPreview from "./MisPreview";
 
 const practices = [
   ["Validate first", "Duplicates, missing values and format errors are checked before a number reaches a report."],
-  ["Report on KPIs", "Structured Excel reports and Power BI dashboards, as I built during my Procraft internship."],
+  ["Report on KPIs", "Structured Excel reports and Power BI dashboards, the same reporting work I carried out during my Procraft internship."],
   ["Track against target", "Actual versus plan by day, week and month, so gaps show up early."],
 ];
 
@@ -22,7 +22,7 @@ export default function Mis() {
           <ol className="lg:col-span-5">
             {practices.map(([t, d], i) => (
               <li key={t} className="grid grid-cols-[2.5rem_1fr] border-t border-line py-6 last:border-b">
-                <span className="font-mono text-[13px] text-steel">{i + 1}</span>
+                <span className="font-mono text-[13px] text-gold">{i + 1}</span>
                 <div>
                   <p className="font-display text-xl font-medium text-ink">{t}</p>
                   <p className="mt-2 leading-relaxed text-soft">{d}</p>

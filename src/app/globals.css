@@ -13,6 +13,12 @@
   --color-steel: #65a5ff;
   --color-signal: #e88745;
   --color-signal-soft: #f2a66f;
+  /* Secondary accents, each with one job: gold = milestones and section details, sage = favourable / validated,
+     lavender = secondary data series, silver = fine technical detail. */
+  --color-gold: #c49a6c;
+  --color-sage: #6faf9b;
+  --color-lavender: #b8a4d9;
+  --color-silver: #dce3ec;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -83,7 +89,9 @@
 
 /* Soft directional light used behind key sections */
 @utility glow-blue {
-  background-image: radial-gradient(60% 50% at 80% 0%, rgb(54 125 235 / 0.16), transparent 70%);
+  background-image:
+    radial-gradient(60% 50% at 80% 0%, rgb(54 125 235 / 0.15), transparent 70%),
+    radial-gradient(30% 30% at 62% 78%, rgb(196 154 108 / 0.07), transparent 70%);
 }
 
 /* ---------- Boot intro (timing lives here so it never waits on JS) ---------- */
@@ -139,10 +147,6 @@ html[data-boot="off"] .boot {
   }
 }
 .hero-stage {
-  /* Pointer contact with the 3D scene never selects or long-press-highlights the hero type. Text elsewhere stays selectable. */
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
 

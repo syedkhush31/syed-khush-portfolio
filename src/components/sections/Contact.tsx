@@ -13,7 +13,7 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="seam bg-gradient-to-b from-transparent to-bg-2">
       <div aria-hidden className="bg-grid absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(45%_45%_at_15%_15%,rgba(54,125,235,0.14),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(45%_45%_at_15%_15%,rgba(54,125,235,0.12),transparent_70%),radial-gradient(30%_35%_at_85%_80%,rgba(196,154,108,0.07),transparent_70%)]" />
       <div className="container-x relative pb-8 pt-20 md:pt-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
@@ -25,11 +25,11 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
               Let&apos;s build something meaningful.
             </h2>
             <p className="mt-5 max-w-[46ch] leading-relaxed text-soft md:text-lg">
-              Hiring for a Data Analyst, MIS, BI or software role in Riyadh or the GCC? I&apos;d be glad to talk.
+              Open to Data Analyst, MIS, Business Intelligence and Software Engineering roles in Riyadh and across the GCC. Based in Riyadh and available to join immediately.
             </p>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-7 inline-flex h-11 items-center rounded-[10px] bg-signal px-5 font-medium text-bg transition-colors duration-300 hover:bg-signal-soft"
+              className="mt-7 inline-flex h-11 items-center rounded-[10px] bg-steel px-5 font-medium text-bg transition-colors duration-300 hover:bg-ink"
             >
               Email me
             </a>
@@ -46,7 +46,7 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
                 >
                   <span className="font-mono text-[11.5px] text-soft">{r.label}</span>
                   <span className="min-w-0 truncate text-[15px] text-ink">{r.value}</span>
-                  <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 text-signal transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                  <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 text-gold transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                     <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" />
                   </svg>
                 </a>

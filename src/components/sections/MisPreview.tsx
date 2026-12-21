@@ -28,7 +28,7 @@ export default function MisPreview() {
         <div>
           <p className="font-display text-lg font-medium text-ink">Operations report</p>
           <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11.5px] text-soft">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-signal" />
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold" />
             Sample data
           </p>
         </div>
@@ -76,11 +76,11 @@ export default function MisPreview() {
         </div>
         <div className="relative mt-2 h-3 rounded-full bg-surface-2">
           <motion.div
-            className={`h-full rounded-full ${vsTarget >= 100 ? "bg-steel" : "bg-brand"}`}
+            className={`h-full rounded-full ${vsTarget >= 100 ? "bg-sage" : "bg-signal"}`}
             animate={{ width: `${Math.min(vsTarget, 100)}%` }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           />
-          <span aria-hidden className="absolute -top-1 bottom-[-4px] right-0 w-0.5 bg-signal" title="Target" />
+          <span aria-hidden className="absolute -top-1 bottom-[-4px] right-0 w-0.5 bg-silver" title="Target" />
         </div>
       </div>
 
@@ -88,7 +88,7 @@ export default function MisPreview() {
         {d.series.map((v, i) => (
           <motion.div
             key={i}
-            className={`flex-1 rounded-t-[4px] ${i === d.series.length - 1 ? "bg-signal" : "bg-steel/70"}`}
+            className={`flex-1 rounded-t-[4px] ${i === d.series.length - 1 ? "bg-steel" : "bg-steel/45"}`}
             animate={{ height: `${(v / max) * 100}%` }}
             transition={{ duration: 0.5, delay: i * 0.03, ease: [0.16, 1, 0.3, 1] }}
           />
@@ -99,7 +99,7 @@ export default function MisPreview() {
         <div className="flex items-center justify-between gap-3">
           <p className="font-display font-medium text-ink">Reconciliation check</p>
           <span
-            className={`rounded-[6px] px-2 py-1 font-mono text-[11px] ${within ? "bg-steel/10 text-steel" : "bg-signal/15 text-signal-soft"}`}
+            className={`rounded-[6px] px-2 py-1 font-mono text-[11px] ${within ? "bg-sage/12 text-sage" : "bg-signal/15 text-signal-soft"}`}
           >
             {within ? "Within tolerance" : "Investigate"}
           </span>

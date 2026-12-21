@@ -3,7 +3,7 @@ export const profile = {
   headline: "Computer Science Engineer · Data Analyst",
   title: "Computer Science Engineer",
   subheadline: "Data Analytics · Business Intelligence · Software Engineering",
-  statement: "I turn raw data and engineering problems into clear, useful solutions.",
+  statement: "I query and validate business data, report it clearly in Excel and Power BI, and build full-stack applications in React, Node.js and MySQL.",
   location: "Riyadh, Saudi Arabia",
   nationality: "Indian",
   availability: "Available for immediate joining",
@@ -50,11 +50,11 @@ export const experience: Role[] = [
     period: "Dec 2025 – Mar 2026",
     stack: ["SQL", "Excel", "Power BI"],
     points: [
-      "Wrote SQL queries to retrieve, join, filter and aggregate business data into reporting-ready tables.",
-      "Ran data-quality checks before analysis, finding duplicate records, missing values and inconsistent formats.",
-      "Prepared structured Excel reports, using formulas and aggregations to calculate the KPIs each report tracked.",
-      "Organised the reporting data and built Power BI dashboards that show trends and performance indicators at a glance.",
-      "Checked reported figures for consistency before results were presented.",
+      "Retrieved and consolidated business data with SQL, using joins, filtering and aggregation to prepare it for reporting.",
+      "Ran data-quality checks to identify duplicate records, missing values and inconsistent formats before analysis.",
+      "Prepared structured Excel reports, applying formulas and aggregations to calculate reporting KPIs.",
+      "Designed Power BI dashboards that communicate trends and operational performance indicators.",
+      "Reconciled report figures and confirmed their consistency before results were presented.",
     ],
   },
   {
@@ -64,11 +64,11 @@ export const experience: Role[] = [
     period: "Feb 2025 – Oct 2025",
     stack: ["Python", "Git", "GitHub", "VS Code"],
     points: [
-      "Built Python fundamentals through hands-on coding exercises in a structured training programme.",
-      "Read, transformed and wrote structured JSON data in basic data-handling tasks.",
-      "Practised calling REST APIs and handling the request/response cycle in Python.",
-      "Debugged Python code in VS Code, tracing errors to their cause and fixing them.",
-      "Kept exercises under version control with Git and managed them in GitHub repositories.",
+      "Strengthened Python fundamentals through structured training and practical programming exercises.",
+      "Parsed, transformed and handled structured JSON data in guided data-handling tasks.",
+      "Practised REST API integration, working through request–response workflows.",
+      "Debugged code in VS Code, investigating errors and implementing corrections.",
+      "Managed training exercises under source control with Git and GitHub.",
     ],
   },
 ];
@@ -88,40 +88,60 @@ export const languages = [
 ];
 
 /** `match` lists the stack names used in projects.ts, to link skills to real projects. */
-export type Skill = { id: string; name: string; detail: string; match: string[] };
+export type Skill = { id: string; name: string; summary: string; groups: { label: string; items: string }[]; match: string[] };
 
-export const skillClusters: { id: string; title: string; summary: string; skills: Skill[] }[] = [
+export const skillClusters: { id: string; title: string; summary: string; tone: "steel" | "gold"; skills: Skill[] }[] = [
   {
     id: "data",
-    title: "Data analytics",
-    summary: "Querying, cleaning, modelling and reporting on business data.",
+    title: "Data analytics & business intelligence",
+    summary: "Querying, preparing, modelling and reporting on business data.",
+    tone: "steel",
     skills: [
       {
         id: "sql",
         name: "SQL (MySQL)",
-        detail:
-          "Multi-table joins, subqueries, CTEs, recursive CTEs, window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, NTILE), running totals, CASE, views, stored procedures, indexing, query optimisation",
+        summary: "Querying, shaping and ranking relational data.",
+        groups: [
+          { label: "Querying", items: "Multi-table joins, subqueries, CASE, views" },
+          { label: "Analysis", items: "CTEs, recursive CTEs, window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, NTILE), running totals" },
+          { label: "Performance", items: "Stored procedures, indexing, query optimisation" },
+        ],
         match: ["SQL", "MySQL"],
       },
       {
         id: "excel",
-        name: "Excel",
-        detail:
-          "XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS, dynamic arrays (FILTER, UNIQUE, SORT), pivot tables, Power Query, Power Pivot, what-if analysis, data validation, conditional formatting",
+        name: "Excel & Power Query",
+        summary: "Structured reporting and data preparation.",
+        groups: [
+          { label: "Lookups", items: "XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS" },
+          { label: "Analysis", items: "Dynamic arrays (FILTER, UNIQUE, SORT), pivot tables, what-if analysis" },
+          { label: "Preparation", items: "Power Query, Power Pivot, data validation, conditional formatting" },
+        ],
         match: ["Excel"],
       },
       {
         id: "power-bi",
-        name: "Power BI",
-        detail:
-          "DAX (CALCULATE, FILTER, SUMX, RANKX), time intelligence, star-schema modelling, Power Query, drill-through, bookmarks, row-level security, KPI dashboards",
+        name: "Power BI & DAX",
+        summary: "Data models and KPI dashboards for business reporting.",
+        groups: [
+          { label: "DAX", items: "CALCULATE, FILTER, SUMX, RANKX, time intelligence" },
+          { label: "Modelling", items: "Star schema, Power Query" },
+          { label: "Reports", items: "KPI dashboards, drill-through, bookmarks, row-level security" },
+        ],
         match: ["Power BI", "DAX"],
       },
-      { id: "python", name: "Python", detail: "Pandas, Matplotlib, Jupyter, EDA, Streamlit", match: ["Python", "Pandas", "Streamlit"] },
+      {
+        id: "python",
+        name: "Python & Pandas",
+        summary: "Exploratory analysis and validation in code.",
+        groups: [{ label: "Tools", items: "Pandas, Matplotlib, Jupyter, EDA, Streamlit" }],
+        match: ["Python", "Pandas", "Streamlit"],
+      },
       {
         id: "data-quality",
-        name: "Data quality",
-        detail: "Cleaning, validation, duplicate and missing-value checks, reconciliation, KPI reporting",
+        name: "Data quality & KPI reporting",
+        summary: "Making sure a number is right before it is reported.",
+        groups: [{ label: "Checks", items: "Cleaning, validation, duplicate and missing-value checks, reconciliation, KPI reporting" }],
         match: [],
       },
     ],
@@ -129,11 +149,37 @@ export const skillClusters: { id: string; title: string; summary: string; skills
   {
     id: "engineering",
     title: "Software engineering",
-    summary: "Full-stack web apps backed by well-designed relational databases.",
+    summary: "Full-stack web applications on relational databases.",
+    tone: "gold",
     skills: [
-      { id: "web", name: "Web", detail: "React.js, Node.js, Express.js, REST APIs", match: ["React.js", "Node.js", "Express.js"] },
-      { id: "databases", name: "Databases", detail: "MySQL database design, transactions, row locks", match: ["MySQL"] },
-      { id: "tools", name: "Tools", detail: "Git, GitHub, VS Code, Postman, Microsoft 365", match: [] },
+      {
+        id: "web",
+        name: "React.js & Node.js",
+        summary: "Component-based interfaces with a JavaScript back end.",
+        groups: [{ label: "Stack", items: "React.js, Node.js" }],
+        match: ["React.js", "Node.js"],
+      },
+      {
+        id: "api",
+        name: "Express.js & REST APIs",
+        summary: "Routing, validation and JSON APIs.",
+        groups: [{ label: "Stack", items: "Express.js, REST API design, rate limiting" }],
+        match: ["Express.js"],
+      },
+      {
+        id: "databases",
+        name: "MySQL & relational design",
+        summary: "Schemas that keep data consistent.",
+        groups: [{ label: "Design", items: "Relational schema design, transactions, row locks" }],
+        match: ["MySQL"],
+      },
+      {
+        id: "tools",
+        name: "Developer tools",
+        summary: "Version control, debugging and API testing.",
+        groups: [{ label: "Tools", items: "Git, GitHub, VS Code, Postman" }],
+        match: [],
+      },
     ],
   },
 ];
@@ -142,12 +188,12 @@ export type MilestoneKind = "education" | "training" | "work" | "graduation" | "
 
 /** `highlight` milestones get the orange accent on the journey timeline. */
 export const timeline: { date: string; title: string; place: string; kind: MilestoneKind; highlight?: boolean }[] = [
-  { date: "Dec 2022", title: "B.E. Computer Science begins", place: "AITM, Bhatkal", kind: "education" },
-  { date: "2025", title: "Python & AI Developer Trainee", place: "Golden Bird Education", kind: "training" },
-  { date: "Dec 2025", title: "Data Analytics Intern", place: "Procraft, Dubai (Remote)", kind: "work" },
-  { date: "Jun 2026", title: "Graduated, CGPA 7.78", place: "AITM, Bhatkal", kind: "graduation", highlight: true },
-  { date: "2026", title: "Moved to Riyadh", place: "Saudi Arabia", kind: "relocation" },
-  { date: "Nov 2026", title: "Misk × stc Data Analysis programme", place: "Virtual work experience", kind: "programme", highlight: true },
+  { date: "December 2022", title: "B.E. Computer Science begins", place: "Anjuman Institute of Technology and Management, Bhatkal", kind: "education" },
+  { date: "February 2025 – October 2025", title: "Python and AI Developer Trainee", place: "Golden Bird Education · Pune, India · Remote", kind: "training" },
+  { date: "December 2025 – March 2026", title: "Data Analytics Intern", place: "Procraft · Dubai, UAE · Remote", kind: "work" },
+  { date: "June 2026", title: "Graduated — B.E. Computer Science", place: "CGPA 7.78/10 · AITM, Bhatkal", kind: "graduation", highlight: true },
+  { date: "August 2026", title: "Relocated to Riyadh", place: "Saudi Arabia", kind: "relocation" },
+  { date: "November 2026", title: "Misk × stc Data Analysis Programme", place: "Virtual Work Experience", kind: "programme", highlight: true },
 ];
 
 /**

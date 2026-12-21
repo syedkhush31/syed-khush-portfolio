@@ -126,7 +126,7 @@ export default function HeroCanvas() {
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
-          className="absolute z-10 cursor-grab touch-none rounded-full active:cursor-grabbing"
+          className="absolute z-10 cursor-grab touch-none select-none rounded-full active:cursor-grabbing"
           style={{ left: layout.x - grab, top: layout.y - grab, width: grab * 2, height: grab * 2 }}
         />
       )}

@@ -1,4 +1,4 @@
-import { education, experience, languages, profile } from "@/data/site";
+import { education, experience, languages } from "@/data/site";
 import { SectionHead, Tag } from "@/components/ui";
 
 export default function About() {
@@ -17,30 +17,29 @@ export default function About() {
         <SectionHead id="about" marker="About" title="Engineering perspective. Analytical mindset." />
 
         <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-8">
-          <div className="space-y-5 text-lg leading-relaxed text-soft md:col-span-6 md:col-start-4">
+          <div className="space-y-5 text-lg leading-relaxed text-soft md:col-span-7 lg:col-span-6 lg:col-start-4">
             <p>
-              I studied Computer Science at the Anjuman Institute of Technology and Management in Bhatkal, and graduated in 2026 with a
-              CGPA of 7.78.
-            </p>
-            <p>
-              Python training at Golden Bird Education gave me the tools to work with data in code: JSON, REST APIs, debugging and version
-              control with Git. A data analytics internship at Procraft put them to work: SQL queries, cleaning and validation, KPI reports
-              in Excel and dashboards in Power BI.
+              I&apos;m a Computer Science graduate of the Anjuman Institute of Technology and Management, Bhatkal (June 2026, CGPA
+              7.78/10), and my work sits between two disciplines: analysing business data and engineering the software that handles it.
             </p>
             <p>
-              Alongside that I build full-stack apps in React, Node.js, Express and MySQL, and analytics projects that go from raw data to a
-              clear finding.
+              My technical foundation began with a Python and AI developer traineeship at Golden Bird Education, where structured
+              exercises covered JSON data handling, REST API integration, debugging and version control. A data analytics internship
+              with Procraft, Dubai, then put that foundation to practical use: retrieving data with SQL, checking its quality,
+              calculating KPIs in Excel and presenting results in Power BI.
             </p>
-            <p className="text-ink">
-              Now I&apos;m in {profile.location.split(",")[0]}, building dashboards and software, and {profile.availability.toLowerCase()}.
+            <p>
+              Alongside those roles I build full-stack applications in React, Node.js, Express and MySQL, and complete independent
+              analytics projects that take a dataset from preparation through analysis to a clear, evidence-based finding.
             </p>
+            <p className="text-ink">I&apos;m now based in Riyadh and available to join immediately.</p>
           </div>
 
-          <dl className="self-start border-t border-steel md:col-span-3">
+          <dl className="self-start border-t border-gold md:col-span-5 lg:col-span-3">
             {facts.map(([k, v]) => (
               <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 border-b border-line py-3.5">
                 <dt className="font-mono text-[12px] text-soft">{k}</dt>
-                <dd className="text-[15px] text-ink">{v}</dd>
+                <dd className="min-w-0 text-[15px] text-ink">{v}</dd>
               </div>
             ))}
           </dl>
@@ -68,7 +67,7 @@ export default function About() {
                 <div className="md:col-span-5">
                   <ul className="space-y-2.5 text-[15.5px] leading-relaxed text-soft">
                     {r.points.map((p) => (
-                      <li key={p} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-steel">
+                      <li key={p} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-gold/70">
                         {p}
                       </li>
                     ))}

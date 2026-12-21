@@ -81,7 +81,7 @@ export function RetailChart() {
             </g>
           ))}
           <g className={fade}>
-            <rect x={x(0)} y="22" width={x(20) - x(0)} height="28" fill="#65a5ff" fillOpacity="0.09" />
+            <rect x={x(0)} y="22" width={x(20) - x(0)} height="28" fill="#6faf9b" fillOpacity="0.1" />
             <rect x={x(20)} y="50" width={x(40) - x(20)} height="28" fill="#e88745" fillOpacity="0.1" />
           </g>
           <line x1={x(0)} x2={x(40)} y1="50" y2="50" stroke="#a7b4c7" strokeOpacity="0.45" />
@@ -90,12 +90,12 @@ export function RetailChart() {
           <text x="22" y="81" textAnchor="end" className={tick}>−</text>
           <path d={`M${x(0)} 22 H${x(20)} V78 H${x(40)}`} fill="none" stroke="url(#retail-step)" strokeWidth="1.5" pathLength={1} className={draw} />
           <linearGradient id="retail-step" gradientUnits="userSpaceOnUse" x1={x(0)} x2={x(40)} y1="0" y2="0">
-            <stop offset="0.5" stopColor="#65a5ff" />
+            <stop offset="0.5" stopColor="#6faf9b" />
             <stop offset="0.5" stopColor="#e88745" />
           </linearGradient>
           <circle cx={x(20)} cy="50" r="2.5" fill="#0b1220" stroke="#f2a66f" strokeWidth="1.25" />
           <g className={`font-mono text-[9.5px] ${fade}`}>
-            <text x={x(1)} y="16" className="fill-[#a7b4c7]">Profitable overall</text>
+            <text x={x(1)} y="16" className="fill-[#6faf9b]">Profitable overall</text>
             <text x={x(40)} y="72" textAnchor="end" className="fill-[#f2a66f]">Loss overall</text>
           </g>
         </svg>
@@ -140,7 +140,7 @@ export function BeverageChart() {
         <div className="flex items-center gap-5">
           <svg viewBox="0 0 92 92" width={92} height={92} className="shrink-0" role="img" aria-label="77% of revenue from Makkah, Riyadh and the Eastern Province">
             <g transform="rotate(-90 46 46)">
-              <circle cx="46" cy="46" r={r} fill="none" stroke="#1d2b40" strokeWidth="6" />
+              <circle cx="46" cy="46" r={r} fill="none" stroke="#b8a4d9" strokeOpacity="0.55" strokeWidth="6" />
               <circle
                 cx="46"
                 cy="46"
@@ -161,7 +161,7 @@ export function BeverageChart() {
               <span className="text-ink">Makkah, Riyadh, Eastern Province</span>
             </li>
             <li className="flex gap-2">
-              <span aria-hidden className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-surface-2 ring-1 ring-line" />
+              <span aria-hidden className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-lavender/70" />
               <span className="text-soft">Other 4 regions · 23%</span>
             </li>
           </ul>
@@ -213,10 +213,10 @@ export function DeliveryChart() {
           ))}
           <line x1={x(4.29)} x2={x(1.7)} y1="34" y2="34" stroke="url(#rating-drop)" strokeWidth="1.5" pathLength={1} className={`${draw} delay-300`} />
           <linearGradient id="rating-drop" gradientUnits="userSpaceOnUse" x1={x(4.29)} x2={x(1.7)} y1="0" y2="0">
-            <stop offset="0" stopColor="#65a5ff" />
+            <stop offset="0" stopColor="#6faf9b" />
             <stop offset="1" stopColor="#e88745" />
           </linearGradient>
-          <circle cx={x(4.29)} cy="34" r="3.5" fill="#0b1220" stroke="#65a5ff" strokeWidth="1.5" />
+          <circle cx={x(4.29)} cy="34" r="3.5" fill="#0b1220" stroke="#6faf9b" strokeWidth="1.5" />
           <circle cx={x(1.7)} cy="34" r="3.5" fill="#0b1220" stroke="#e88745" strokeWidth="1.5" className={`${fade} delay-700`} />
           <g className="font-mono text-[9.5px]">
             <text x={x(4.29)} y="18" textAnchor="middle" className="fill-[#f1f5fa]">4.29 · on time</text>
@@ -234,7 +234,7 @@ export function DeliveryChart() {
             </g>
           ))}
           {[
-            { k: "Total delivery", v: 12.6, y: 12, fill: "#a7b4c7", op: 0.45 },
+            { k: "Total delivery", v: 12.6, y: 12, fill: "#b8a4d9", op: 0.7 },
             { k: "Carrier transit", v: 9.3, y: 36, fill: "#65a5ff", op: 1 },
           ].map((r, i) => (
             <g key={r.k}>

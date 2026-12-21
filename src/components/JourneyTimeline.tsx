@@ -121,7 +121,7 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
       </div>
 
       {items.map((t, i) => {
-        const accent = t.highlight ? "signal" : "steel";
+        const accent = t.highlight ? "signal" : "gold";
         return (
           <li key={t.title} data-milestone data-on="false" className="group/m relative lg:text-left">
             {/* Node: ring draws closed, icon lights, one soft ping */}
@@ -129,7 +129,7 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
               data-node
               aria-hidden
               className={`jt-ping absolute -left-12 top-[10px] grid h-[30px] w-[30px] place-items-center rounded-full bg-bg text-muted transition-colors duration-500 lg:-top-[69px] lg:left-1/2 lg:-translate-x-1/2 ${
-                accent === "signal" ? "group-data-[on=true]/m:text-signal-soft" : "group-data-[on=true]/m:text-steel"
+                accent === "signal" ? "group-data-[on=true]/m:text-signal-soft" : "group-data-[on=true]/m:text-gold"
               }`}
             >
               <svg viewBox="0 0 30 30" className="absolute inset-0 -rotate-90">
@@ -153,29 +153,34 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
             <span
               aria-hidden
               className={`absolute -left-[18px] top-[25px] h-px w-[18px] origin-left scale-x-0 transition-transform delay-200 duration-500 ease-out-expo group-data-[on=true]/m:scale-x-100 lg:-top-[39px] lg:left-1/2 lg:h-[39px] lg:w-px lg:origin-top lg:scale-x-100 lg:scale-y-0 lg:group-data-[on=true]/m:scale-y-100 ${
-                accent === "signal" ? "bg-signal/60" : "bg-steel/50"
+                accent === "signal" ? "bg-signal/60" : "bg-gold/50"
               }`}
             />
 
             {/* Card unfolds from its top edge; text follows in sequence */}
             <div
               className={`relative h-full overflow-hidden rounded-[10px] border border-line bg-surface/70 p-5 opacity-30 transition-[opacity,clip-path,border-color] duration-700 ease-out-expo [clip-path:inset(0_0_55%_0_round_10px)] group-data-[on=true]/m:opacity-100 group-data-[on=true]/m:[clip-path:inset(0_0_0_0_round_10px)] lg:p-4 ${
-                accent === "signal" ? "group-data-[on=true]/m:border-signal/35" : "group-data-[on=true]/m:border-[#34507a]"
+                accent === "signal" ? "group-data-[on=true]/m:border-signal/35" : "group-data-[on=true]/m:border-gold/30"
               }`}
             >
               <span
                 aria-hidden
                 className={`absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform delay-300 duration-700 ease-out-expo group-data-[on=true]/m:scale-x-100 ${
-                  accent === "signal" ? "bg-gradient-to-r from-signal to-transparent" : "bg-gradient-to-r from-steel to-transparent"
+                  accent === "signal" ? "bg-gradient-to-r from-signal to-transparent" : "bg-gradient-to-r from-gold to-transparent"
                 }`}
               />
-              <div className="flex items-baseline justify-between gap-3">
+              <div className="flex items-start justify-between gap-3">
                 <p
-                  className={`font-mono text-[12.5px] tabular-nums text-soft transition-colors delay-150 duration-500 ${
-                    accent === "signal" ? "group-data-[on=true]/m:text-signal-soft" : "group-data-[on=true]/m:text-steel"
+                  className={`font-display text-[1rem] font-medium leading-tight tracking-tight text-soft transition-colors delay-150 duration-500 lg:text-[0.95rem] ${
+                    accent === "signal" ? "group-data-[on=true]/m:text-signal-soft" : "group-data-[on=true]/m:text-gold"
                   }`}
                 >
-                  {t.date}
+                  {t.date.split(" – ").map((d, j, all) => (
+                    <span key={d} className="block">
+                      {d}
+                      {j < all.length - 1 && " –"}
+                    </span>
+                  ))}
                 </p>
                 <span aria-hidden className="font-mono text-[10.5px] tabular-nums text-muted">
                   {String(i + 1).padStart(2, "0")}

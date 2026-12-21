@@ -15,7 +15,7 @@ export function SectionHead({
   return (
     <header className="grid gap-6 md:grid-cols-12 md:gap-8">
       <p className="flex items-center gap-3 font-mono text-[13px] text-soft md:col-span-3 md:pt-3">
-        <span aria-hidden className="h-[7px] w-[7px] bg-signal" />
+        <span aria-hidden className="h-[7px] w-[7px] bg-gold" />
         {marker}
       </p>
       <div className="md:col-span-9">
