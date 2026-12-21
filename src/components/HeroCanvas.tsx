@@ -84,6 +84,7 @@ export default function HeroCanvas() {
 
     const down = (e: PointerEvent) => {
       if (e.button !== 0 || (e.target as HTMLElement).closest("a,button") || !inside(e)) return;
+      if (e.pointerType === "mouse") e.preventDefault(); // a drag rotates the model, it never selects text
       c.dragging = true;
       c.moved = false;
       c.resetting = false;
@@ -191,7 +192,7 @@ export default function HeroCanvas() {
         <div
           role="group"
           aria-label="3D model controls"
-          className={`absolute z-20 flex -translate-x-1/2 items-center gap-0.5 rounded-[10px] border border-line bg-bg-2/95 p-1 pl-3 font-mono text-[11px] text-soft shadow-[0_12px_30px_-14px_rgba(0,0,0,0.9)] transition-opacity duration-700 ${
+          className={`absolute z-20 flex -translate-x-1/2 select-none items-center gap-0.5 rounded-[10px] border border-line bg-bg-2/95 p-1 pl-3 font-mono text-[11px] text-soft shadow-[0_12px_30px_-14px_rgba(0,0,0,0.9)] transition-opacity duration-700 ${
             used ? "opacity-55 hover:opacity-100 focus-within:opacity-100" : "opacity-100"
           }`}
           style={{ left: layout.x, top: layout.y + 0.62 * layout.r }}
