@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #f7f8fa;
+  --color-bg: #f3f5f7;
   --color-surface: #ffffff;
-  --color-surface-2: #eef2f7;
-  --color-ink: #151a23;
-  --color-muted: #596579;
-  --color-accent: #2563eb;
-  --color-accent-deep: #1d4ed8;
-  --color-line: #dce2ea;
+  --color-surface-2: #dce2e9;
+  --color-brand: #233b5d;
+  --color-steel: #3976b9;
+  --color-signal: #e88745;
+  --color-ink: #202936;
+  --color-muted: #667085;
+  --color-line: #d8dee7;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -27,10 +28,10 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    @apply bg-accent text-white;
+    @apply bg-brand text-white;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-steel);
     outline-offset: 3px;
     border-radius: 2px;
   }

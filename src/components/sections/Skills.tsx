@@ -1,0 +1,65 @@
+import { skillClusters } from "@/data/site";
+import { projects } from "@/data/projects";
+import { SectionHead } from "@/components/ui";
+
+const projectsFor = (match: string[]) =>
+  match.length ? projects.filter((p) => p.stack.some((s) => match.includes(s))) : [];
+
+export default function Skills() {
+  return (
+    <section id="skills" aria-labelledby="skills-title" className="bg-gradient-to-b from-surface to-bg py-24 md:py-36">
+      <div className="container-x">
+        <SectionHead
+          id="skills"
+          marker="Skills"
+          title="Two toolkits, one way of working."
+          intro="What I use, how deeply, and the projects where you can see it. No percentages: the projects are the evidence."
+        />
+
+        <div className="mt-16 grid gap-6 md:mt-20 lg:grid-cols-12">
+          {skillClusters.map((c, ci) => (
+            <article
+              key={c.id}
+              className={`rounded-[18px] border border-line bg-surface p-6 md:p-10 ${ci === 0 ? "lg:col-span-7" : "lg:col-span-5"}`}
+            >
+              <div className="flex items-baseline justify-between gap-4 border-b border-line pb-5">
+                <h3 className="font-display text-2xl font-medium tracking-tight text-brand md:text-[1.9rem]">{c.title}</h3>
+                <span className="font-mono text-[12px] text-muted">{c.skills.length} areas</span>
+              </div>
+              <p className="mt-4 text-muted">{c.summary}</p>
+
+              <ul className="mt-6">
+                {c.skills.map((s) => {
+                  const used = projectsFor(s.match);
+                  return (
+                    <li key={s.name} className="group border-t border-line py-5 first:border-t-0">
+                      <div className="flex items-center gap-3">
+                        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-steel transition-colors duration-300 group-hover:bg-signal" />
+                        <p className="font-display text-xl font-medium tracking-tight text-ink">{s.name}</p>
+                      </div>
+                      <p className="mt-2 pl-[18px] text-[15px] leading-relaxed text-muted">{s.detail}</p>
+                      {used.length > 0 && (
+                        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 pl-[18px] font-mono text-[12px]">
+                          <span className="text-muted">Used in</span>
+                          {used.map((p) => (
+                            <a
+                              key={p.slug}
+                              href={`#project-${p.slug}`}
+                              className="text-steel underline decoration-steel/30 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
+                            >
+                              {p.title.replace(/ (Analysis|Dashboard|with Analytics)$/, "")}
+                            </a>
+                          ))}
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

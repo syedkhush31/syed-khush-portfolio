@@ -140,22 +140,26 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: premium light, cinematic and editorial.** The site must feel like a bespoke high-end creative technology portfolio, not a generic white template.
+**Theme: premium light, editorial — grey, blue and orange.** The site must feel like a bespoke high-end creative technology portfolio, not a generic white template.
 
-| Token | Value |
-|---|---|
-| Background | #F7F8FA |
-| Surface | #FFFFFF |
-| Secondary surface | #EEF2F7 |
-| Primary text | #151A23 |
-| Muted text | #596579 |
-| Accent (electric blue) | #2563EB |
-| Deep accent | #1D4ED8 |
-| Borders | #DCE2EA |
+| Token | Value | Tailwind name |
+|---|---|---|
+| Main background | #F3F5F7 | `bg` |
+| White surface | #FFFFFF | `surface` |
+| Secondary surface | #DCE2E9 | `surface-2` |
+| Primary brand (deep slate blue) | #233B5D | `brand` |
+| Secondary blue (steel) | #3976B9 | `steel` |
+| Accent (burnt orange) | #E88745 | `signal` |
+| Primary text | #202936 | `ink` |
+| Muted text | #667085 | `muted` |
+| Borders | #D8DEE7 | `line` |
 
-- Electric blue is used selectively: interactive elements, data visualisations, data streams, active navigation, key highlights, focus rings.
-- Sophisticated contrast, subtle shadows, restrained gradients, refined typography, generous whitespace.
-- The 3D hero uses metallic silver and electric-blue elements against a light environment.
+- Grey and white dominate. Deep blue for important headings, navigation, buttons and major visual elements.
+- Steel blue for interactive states, charts and data visualisations.
+- Burnt orange sparingly: highlights, active indicators, small graphic details, important data points. Never body text on light backgrounds (contrast).
+- Blue and orange together in custom data visualisations and motion graphics.
+- Subtle colour transitions between sections. No excessive gradients, neon or glassmorphism; avoid generic corporate-dashboard looks.
+- The 3D hero uses metallic silver with slate/steel-blue and small burnt-orange elements against a light environment.
 - Dark sections may be used selectively for contrast (e.g. the analytics monitor or contact block), but the overall site stays light.
 - Fonts: **Space Grotesk** (display headings), **Geist Sans** (body), **Geist Mono** (labels, terminal text, numbers).
 - Large editorial type, generous negative space, fine borders, controlled shadows, restrained glass.
