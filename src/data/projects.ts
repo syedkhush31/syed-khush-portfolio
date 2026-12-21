@@ -16,6 +16,8 @@ export type Project = {
   /** Headline finding shown on gallery hover/tap. */
   headline?: string;
   dataset?: string;
+  /** Real dashboard screenshot in /public/images/projects, with its pixel size. */
+  image?: { src: string; width: number; height: number; alt: string; tool: string };
 };
 
 export const projects: Project[] = [
@@ -32,10 +34,17 @@ export const projects: Project[] = [
       "Power BI dashboard tracks sales, profit and margin by year, category and region.",
     ],
     findings: [
-      "Sales discounted above 20% lost money overall.",
+      "Discounts above 20% lost money overall.",
       "Furniture generated only a 2.5% profit margin.",
     ],
     headline: "Discounts above 20% lost money overall.",
+    image: {
+      src: "/images/projects/retail-sales-dashboard.png",
+      width: 1237,
+      height: 731,
+      alt: "Retail Sales Analytics Power BI dashboard: sales, profit, orders and margin KPIs, annual and monthly trends, discount versus profit, sales by category and profit by region",
+      tool: "Power BI dashboard",
+    },
   },
   {
     slug: "saudi-beverage-sales",
@@ -54,6 +63,13 @@ export const projects: Project[] = [
       "Wholesale sells the most but carries the lowest channel margin, at 36.9%.",
     ],
     headline: "Makkah, Riyadh and the Eastern Province account for 77% of revenue.",
+    image: {
+      src: "/images/projects/saudi-beverage-dashboard.png",
+      width: 1197,
+      height: 670,
+      alt: "Saudi Beverage Sales Power BI dashboard built on synthetic data: revenue, profit, units and margin KPIs, monthly trend, and revenue by region, brand and sales channel",
+      tool: "Power BI dashboard · synthetic data",
+    },
   },
   {
     slug: "ecommerce-delivery",
@@ -72,6 +88,13 @@ export const projects: Project[] = [
       "Carrier transit accounts for 9.3 of the 12.6 average delivery days.",
     ],
     headline: "8.1% of orders arrived late, and ratings fell from 4.29 to about 1.7 stars beyond a week's delay.",
+    image: {
+      src: "/images/projects/ecommerce-delivery-dashboard.png",
+      width: 1500,
+      height: 1953,
+      alt: "E-Commerce Order Delivery Performance Streamlit dashboard: order, revenue, delivery and review KPIs, monthly orders, late delivery rate, delivery time distribution, delivery stages and review score by lateness",
+      tool: "Streamlit dashboard",
+    },
   },
   {
     slug: "workforce-hr-analytics",

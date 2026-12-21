@@ -27,7 +27,9 @@ export function layoutFor(w: number, h: number): HeroLayout {
     const r = Math.min(0.25 * w, 0.4 * h);
     return { x: 0.71 * w, y: 0.47 * h, r, disc: 0.64, stacked: false };
   }
-  const r = Math.min(0.45 * w, 240);
+  // Also capped by screen height (34svh, as in .hero-copy) so a phone in landscape still shows the name in the first screen.
+  const vh = typeof window !== "undefined" ? document.documentElement.clientHeight : Infinity;
+  const r = Math.min(0.45 * w, 240, 0.34 * vh);
   return { x: w / 2, y: 72 + 0.6 * r, r, disc: 0.84, stacked: true };
 }
 

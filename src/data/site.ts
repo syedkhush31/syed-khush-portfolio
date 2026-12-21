@@ -1,7 +1,7 @@
 export const profile = {
   name: "Syed Khush",
-  headline: "Computer Science Engineer · Data Analyst",
-  title: "Computer Science Engineer",
+  headline: "Full-Stack Developer & Data Analyst",
+  title: "Full-Stack Developer & Data Analyst",
   subheadline: "Data Analytics · Business Intelligence · Software Engineering",
   statement: "I query and validate business data, report it clearly in Excel and Power BI, and build full-stack applications in React, Node.js and MySQL.",
   location: "Riyadh, Saudi Arabia",

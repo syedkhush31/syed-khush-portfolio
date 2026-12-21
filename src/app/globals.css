@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0b1220;
-  --color-bg-2: #101a2b;
-  --color-surface: #131f32;
-  --color-surface-2: #1d2b40;
-  --color-line: #293a52;
-  --color-ink: #f1f5fa;
-  --color-soft: #a7b4c7;
-  --color-muted: #718096;
-  --color-brand: #367deb;
-  --color-steel: #65a5ff;
-  --color-signal: #e88745;
-  --color-signal-soft: #f2a66f;
-  /* Secondary accents, each with one job: gold = milestones and section details, sage = favourable / validated,
-     lavender = secondary data series, silver = fine technical detail. */
-  --color-gold: #c49a6c;
-  --color-sage: #6faf9b;
-  --color-lavender: #b8a4d9;
-  --color-silver: #dce3ec;
+  /* Midnight Forest. Token names are kept from the first theme so components need no renames:
+     steel = light sage (active, interactive), brand = deep green, sage = primary sage, gold = champagne. */
+  --color-bg: #0d1715;
+  --color-bg-2: #111d19;
+  --color-section: #14231f;
+  --color-surface: #192b25;
+  --color-surface-2: #20352d;
+  --color-line: #30463b;
+  --color-ink: #e5eae1;
+  --color-soft: #b3c0b4;
+  --color-muted: #7f9183;
+  --color-brand: #496d59;
+  --color-sage: #789b83;
+  --color-steel: #a1bca5;
+  --color-gold: #b9a68b;
+  --color-silver: #d3dbd0;
+  /* Muted terracotta, only for adverse findings and two journey milestones. */
+  --color-signal: #c98a5e;
+  --color-signal-soft: #ddaa84;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -77,7 +78,7 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-/* Layered slate card: faint top highlight + soft drop shadow for depth on navy */
+/* Layered card: faint top highlight + soft drop shadow for depth */
 @utility card {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
@@ -88,10 +89,10 @@
 }
 
 /* Soft directional light used behind key sections */
-@utility glow-blue {
+@utility glow-ambient {
   background-image:
-    radial-gradient(60% 50% at 80% 0%, rgb(54 125 235 / 0.15), transparent 70%),
-    radial-gradient(30% 30% at 62% 78%, rgb(196 154 108 / 0.07), transparent 70%);
+    radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, var(--color-sage) 16%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 62% 78%, color-mix(in srgb, var(--color-gold) 7%, transparent), transparent 70%);
 }
 
 /* ---------- Boot intro (timing lives here so it never waits on JS) ---------- */
@@ -139,7 +140,7 @@ html[data-boot="off"] .boot {
 
 /* Hero: reserve room for the stacked 3D composition above the type (mirrors layoutFor in src/scenes/heroLayout.ts). */
 .hero-copy {
-  padding-top: calc(min(45vw, 240px) * 1.2 + 92px);
+  padding-top: calc(min(45vw, 240px, 34svh) * 1.2 + 92px);
 }
 @media (min-width: 1200px) {
   .hero-copy {
@@ -151,7 +152,7 @@ html[data-boot="off"] .boot {
 }
 
 /*
- * Section seam: sections share one navy canvas. Each section opens with a soft pool of blue light that
+ * Section seam: sections share one canvas. Each section opens with a soft pool of sage light that
  * straddles the boundary with the section above, plus a fading hairline, so the page reads as one continuous space.
  * Set --seam-x to move the light (e.g. [--seam-x:20%]).
  */
@@ -166,7 +167,7 @@ html[data-boot="off"] .boot {
     top: -12rem;
     height: 32rem;
     pointer-events: none;
-    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, rgb(54 125 235 / 0.1), transparent 72%);
+    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, color-mix(in srgb, var(--color-sage) 10%, transparent), transparent 72%);
   }
   &::after {
     content: "";
@@ -177,17 +178,17 @@ html[data-boot="off"] .boot {
     height: 1px;
     translate: -50% 0;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgb(101 165 255 / 0.22) var(--seam-x, 50%), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-steel) 22%, transparent) var(--seam-x, 50%), transparent);
   }
 }
 
 /* ---------- Journey timeline (driven by --p and data-on from JourneyTimeline.tsx) ---------- */
 .jt-flow-h {
-  background: repeating-linear-gradient(90deg, transparent 0 34px, rgb(241 245 250 / 0.85) 34px 40px, transparent 40px 72px);
+  background: repeating-linear-gradient(90deg, transparent 0 34px, color-mix(in srgb, var(--color-ink) 85%, transparent) 34px 40px, transparent 40px 72px);
   animation: jt-flow-h 2.4s linear infinite;
 }
 .jt-flow-v {
-  background: repeating-linear-gradient(180deg, transparent 0 34px, rgb(241 245 250 / 0.85) 34px 40px, transparent 40px 72px);
+  background: repeating-linear-gradient(180deg, transparent 0 34px, color-mix(in srgb, var(--color-ink) 85%, transparent) 34px 40px, transparent 40px 72px);
   animation: jt-flow-v 2.4s linear infinite;
 }
 @keyframes jt-flow-h {

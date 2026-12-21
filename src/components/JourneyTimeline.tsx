@@ -97,12 +97,12 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
         <span className="absolute inset-x-0 top-[7px] h-[5px] bg-[repeating-linear-gradient(90deg,var(--color-line)_0_1px,transparent_1px_18px)] [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]" />
         <span className="absolute inset-0 bg-line" />
         <span className="absolute -inset-y-px inset-x-0 [clip-path:inset(0_calc((1-var(--p))*100%)_0_0)]">
-          <span className="absolute inset-0 bg-gradient-to-r from-brand to-steel shadow-[0_0_10px_rgba(101,165,255,0.5)]" />
+          <span className="absolute inset-0 bg-gradient-to-r from-brand to-steel shadow-[0_0_10px] shadow-steel/50" />
           <span className="jt-flow-h absolute inset-0 opacity-70 motion-reduce:hidden" />
         </span>
         <span className="absolute left-[calc(var(--p)*100%)] top-1/2 -translate-y-1/2">
           <span className="absolute right-0 top-1/2 h-px w-16 -translate-y-1/2 bg-gradient-to-r from-transparent to-steel/90 motion-reduce:hidden" />
-          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink shadow-[0_0_0_3px_rgba(101,165,255,0.22),0_0_14px_3px_rgba(101,165,255,0.55)]" />
+          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-3 ring-steel/20 shadow-[0_0_14px_3px] shadow-steel/55" />
         </span>
       </div>
 
@@ -111,12 +111,12 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
         <span className="absolute inset-y-0 left-[6px] w-[5px] bg-[repeating-linear-gradient(180deg,var(--color-line)_0_1px,transparent_1px_18px)] [mask-image:linear-gradient(180deg,transparent,black_8%,black_92%,transparent)]" />
         <span className="absolute inset-0 bg-line" />
         <span className="absolute -inset-x-px inset-y-0 [clip-path:inset(0_0_calc((1-var(--p))*100%)_0)]">
-          <span className="absolute inset-0 bg-gradient-to-b from-brand to-steel shadow-[0_0_10px_rgba(101,165,255,0.5)]" />
+          <span className="absolute inset-0 bg-gradient-to-b from-brand to-steel shadow-[0_0_10px] shadow-steel/50" />
           <span className="jt-flow-v absolute inset-0 opacity-70 motion-reduce:hidden" />
         </span>
         <span className="absolute left-1/2 top-[calc(var(--p)*100%)]">
           <span className="absolute bottom-0 left-1/2 h-16 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-steel/90 motion-reduce:hidden" />
-          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink shadow-[0_0_0_3px_rgba(101,165,255,0.22),0_0_14px_3px_rgba(101,165,255,0.55)]" />
+          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-3 ring-steel/20 shadow-[0_0_14px_3px] shadow-steel/55" />
         </span>
       </div>
 

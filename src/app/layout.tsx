@@ -17,12 +17,12 @@ const spaceGrotesk = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Syed Khush | Computer Science Engineer & Data Analyst",
+  title: "Syed Khush | Full-Stack Developer & Data Analyst",
   description:
     "Computer Science Engineering graduate in Riyadh, Saudi Arabia, showcasing data analytics, business intelligence and software engineering projects.",
 };
 
-export const viewport: Viewport = { themeColor: "#0B1220" };
+export const viewport: Viewport = { themeColor: "#0D1715" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

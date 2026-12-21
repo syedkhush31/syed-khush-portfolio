@@ -14,7 +14,7 @@ Your job is to design, build, test and deploy my personal portfolio website, **o
 ## 1. WHO I AM (verified facts — use exactly, invent nothing)
 
 **Name:** Syed Khush
-**Headline:** Computer Science Engineer · Data Analyst
+**Headline:** Full-Stack Developer & Data Analyst
 **Sub-headline:** Data Analytics · Business Intelligence · Software Engineering
 **Location:** Riyadh, Saudi Arabia
 **Nationality:** Indian
@@ -136,7 +136,7 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: premium dark, cinematic — deep midnight navy with blue and restrained orange.** The site must feel like a bespoke high-end technology portfolio, not a template.
+**Theme: Midnight Forest — deep green with sage accents and restrained champagne (see tokens in globals.css). The 3D hero keeps its original silver/blue/orange materials.** The site must feel like a bespoke high-end technology portfolio, not a template.
 
 | Token | Value | Tailwind name |
 |---|---|---|

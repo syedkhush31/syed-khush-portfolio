@@ -5,7 +5,7 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
   return (
     <section id="home" aria-label="Introduction" className="hero-stage relative isolate overflow-hidden">
       {/* Background shown before the canvas fades in, and as the no-WebGL fallback */}
-      <div aria-hidden className="glow-blue absolute inset-0" />
+      <div aria-hidden className="glow-ambient absolute inset-0" />
       <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_75%_35%,black,transparent_68%)]" />
       <HeroCanvas />
       {/* Scrims keep the type readable where the composition passes behind it */}
@@ -14,7 +14,7 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
 
       <div className="hero-copy container-x pointer-events-none relative flex min-h-svh flex-col justify-end pb-10 md:pb-12">
         <div className="pointer-events-auto max-w-[46rem]">
-          <p className="font-mono text-[13px] text-gold">{profile.title}</p>
+          <p className="font-display text-[1.05rem] font-medium tracking-tight text-steel md:text-xl">{profile.title}</p>
           <h1 className="mt-4 font-display text-[clamp(4.25rem,19vw,10.5rem)] font-bold leading-[0.86] tracking-[-0.045em] text-ink">
             SYED
             <br />
