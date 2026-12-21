@@ -136,7 +136,7 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: Graphite + silver + muted cyan — graphite surfaces, silver hierarchy, muted cyan (#70B8D6) for interaction and key data, warm amber (#C99B70) for rare emphasis (tokens in globals.css). The 3D hero keeps its original silver/blue/orange materials.**
+**Theme: Obsidian Editorial — graphite surfaces, warm ivory type, muted copper (#C18B62) for emphasis and action, steel blue (#8296A5) sparingly for technical and data detail (tokens in globals.css: accent, accent-soft, tech, tech-soft). The 3D hero keeps its original silver/blue/orange materials.**
 
 | Token | Value | Tailwind name |
 |---|---|---|
@@ -161,7 +161,7 @@ Rules:
 - Blue for interactive elements and data; primary buttons are bright blue with dark text (white on #367DEB fails contrast). Orange only for small highlights, active indicators and key data points.
 - No pure black, purple gradients, excessive neon or glassmorphism, overly rounded generic cards.
 - The 3D hero uses metallic silver with blue and small burnt-orange elements against the dark navy environment.
-- Fonts: **Space Grotesk** (display headings), **Geist Sans** (body), **Geist Mono** (labels, terminal text, numbers).
+- Fonts: **Newsreader** serif (display headings), **Geist Sans** (body), **Geist Mono** (labels, terminal text, numbers).
 - Large editorial type, generous negative space, fine borders, controlled shadows, restrained glass.
 - Avoid: purple gradients, heavy glassmorphism, pill buttons everywhere, neon overload, emoji, fake stats, fake testimonials, fake logos, generic AI copy.
 

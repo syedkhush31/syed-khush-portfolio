@@ -27,36 +27,36 @@ export default function Analytics() {
           {stages.map((s, i) => (
             <li
               key={s.name}
-              className="col-span-2 rounded-[12px] border border-line bg-surface p-4 last:col-start-2 md:col-span-1 md:last:col-start-auto lg:p-5"
+              className="relative col-span-2 rounded-[6px] border border-line bg-surface p-4 last:col-start-2 md:after:absolute md:after:left-full md:after:top-1/2 md:after:h-px md:after:w-3 md:after:bg-accent/45 md:last:after:hidden md:col-span-1 md:last:col-start-auto lg:p-5"
             >
-              <p className={`font-mono text-[12px] text-steel`}>Step {i + 1}</p>
+              <p className="font-mono text-[12px] text-tech-soft">Step {i + 1}</p>
               <p className="mt-2 font-display text-xl font-medium text-ink">{s.name}</p>
               <p className="mt-1 text-[14px] text-soft">{s.tool}</p>
             </li>
           ))}
         </ol>
 
-        <div className="mt-16 grid gap-5 md:mt-24 lg:grid-cols-3">
+        <div className="mt-16 grid gap-x-10 gap-y-14 md:mt-24 lg:grid-cols-3">
           {featured.map((p, i) => (
             <article
               key={p.slug}
               id={`project-${p.slug}`}
-              className="card flex scroll-mt-24 flex-col p-6 transition-colors duration-300 hover:border-steel/40 md:p-7"
+              className="flex scroll-mt-24 flex-col border-t border-line pt-6 transition-colors duration-300 hover:border-accent lg:pr-4"
             >
               <div className="flex items-baseline justify-between gap-4 font-mono text-[12px]">
-                <span className="text-steel">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-soft">{p.dataset}</span>
               </div>
-              <h3 className="mt-5 font-display text-[1.55rem] font-medium leading-[1.12] tracking-tight text-ink">{p.title}</h3>
+              <h3 className="mt-5 font-display text-[1.8rem] font-medium leading-[1.08] tracking-[-0.01em] text-ink">{p.title}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-soft">{p.summary}</p>
 
-              <p className="mt-6 border-l-2 border-steel pl-4 font-display text-[1.1rem] leading-snug text-ink">{p.headline}</p>
+              <p className="mt-6 border-l-2 border-accent pl-4 font-display text-[1.1rem] leading-snug text-ink">{p.headline}</p>
               <ul className="mt-4 space-y-2 text-[14.5px] leading-relaxed text-soft">
                 {(p.findings ?? [])
                   .filter((f) => !p.headline?.startsWith(f.replace(/\.$/, "")))
                   .slice(0, 2)
                   .map((h) => (
-                    <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-steel/70">
+                    <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-accent/70">
                       {h}
                     </li>
                   ))}
@@ -72,7 +72,7 @@ export default function Analytics() {
                   href={p.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex h-10 items-center gap-2 rounded-[9px] border border-steel/50 px-4 text-[14px] font-medium text-steel transition-colors hover:bg-steel hover:text-bg"
+                  className="mt-6 inline-flex h-10 items-center gap-2 rounded-[5px] border border-accent/50 px-4 text-[14px] font-medium text-accent transition-colors hover:bg-accent hover:text-bg"
                 >
                   View on GitHub <span aria-hidden>↗</span>
                 </a>

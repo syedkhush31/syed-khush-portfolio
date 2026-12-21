@@ -1,28 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Graphite + silver + muted cyan (DOM only; the 3D hero keeps its own materials).
-     Token names are kept so components need no renames:
-     steel = muted cyan (interactive, key data), sage = light cyan, brand = deep cyan,
-     gold = cool silver (milestones, secondary details), signal = warm amber (sparing emphasis). */
-  --color-bg: #090b0e;
-  --color-bg-2: #101419;
-  --color-section: #141a20;
-  --color-surface: #191f26;
-  --color-surface-2: #202832;
-  --color-line: #303943;
-  --color-ink: #e3e8ed;
-  --color-soft: #b1bbc5;
-  --color-muted: #7e8b97;
-  --color-brand: #386e88;
-  --color-sage: #a3d1e3;
-  --color-steel: #70b8d6;
-  --color-gold: #c5ced7;
-  --color-silver: #dce3ec;
-  --color-signal: #c99b70;
-  --color-signal-soft: #c99b70;
+  /* Obsidian Editorial (DOM only; the 3D hero keeps its own materials, see src/scenes).
+     Hierarchy: graphite dominates, ivory carries type, copper marks emphasis and action,
+     steel blue is reserved for technical detail and data. */
+  --color-bg: #101113;
+  --color-bg-2: #17191c;
+  --color-section: #1c1f23;
+  --color-surface: #202328;
+  --color-surface-2: #272b30;
+  --color-line: #34383d;
+  --color-ink: #f0eee9;
+  --color-soft: #b5b3ad;
+  --color-muted: #858781;
+  --color-accent: #c18b62;
+  --color-accent-soft: #d3a47f;
+  --color-tech: #8296a5;
+  --color-tech-soft: #a7b8c4;
 
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -43,10 +39,10 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    @apply bg-brand text-ink;
+    @apply bg-tech text-ink;
   }
   :focus-visible {
-    outline: 2px solid var(--color-steel);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -83,17 +79,15 @@
 @utility card {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 14px;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.04),
-    0 30px 60px -42px rgb(0 0 0 / 0.7);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
 }
 
 /* Soft directional light used behind key sections */
 @utility glow-ambient {
   background-image:
-    radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, var(--color-silver) 5%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 62% 78%, color-mix(in srgb, var(--color-steel) 3%, transparent), transparent 70%);
+    radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, var(--color-ink) 3%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 62% 78%, color-mix(in srgb, var(--color-accent) 2%, transparent), transparent 70%);
 }
 
 /* ---------- Boot intro (timing lives here so it never waits on JS) ---------- */
@@ -153,7 +147,7 @@ html[data-boot="off"] .boot {
 }
 
 /*
- * Section seam: sections share one canvas. Each section opens with a soft pool of sage light that
+ * Section seam: sections share one canvas. Each section opens with a faint pool of warm light that
  * straddles the boundary with the section above, plus a fading hairline, so the page reads as one continuous space.
  * Set --seam-x to move the light (e.g. [--seam-x:20%]).
  */
@@ -168,7 +162,7 @@ html[data-boot="off"] .boot {
     top: -12rem;
     height: 32rem;
     pointer-events: none;
-    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, color-mix(in srgb, var(--color-silver) 4%, transparent), transparent 72%);
+    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, color-mix(in srgb, var(--color-ink) 2.5%, transparent), transparent 72%);
   }
   &::after {
     content: "";
@@ -179,7 +173,7 @@ html[data-boot="off"] .boot {
     height: 1px;
     translate: -50% 0;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-silver) 14%, transparent) var(--seam-x, 50%), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 30%, transparent) var(--seam-x, 50%), transparent);
   }
 }
 

@@ -7,12 +7,14 @@ import BootIntro, { BOOT_GATE } from "@/components/BootIntro";
 import { hasCV } from "@/lib/cv";
 import "./globals.css";
 
-const spaceGrotesk = localFont({
+// Editorial serif for headings; Geist stays for body, UI and technical labels.
+const newsreader = localFont({
   src: [
-    { path: "../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2", weight: "500" },
-    { path: "../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2", weight: "700" },
+    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2", weight: "400" },
+    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2", weight: "500" },
+    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-400-italic.woff2", weight: "400", style: "italic" },
   ],
-  variable: "--font-space-grotesk",
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -22,11 +24,11 @@ export const metadata: Metadata = {
     "Computer Science Engineering graduate in Riyadh, Saudi Arabia, showcasing data analytics, business intelligence and software engineering projects.",
 };
 
-export const viewport: Viewport = { themeColor: "#090B0E" };
+export const viewport: Viewport = { themeColor: "#101113" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         {/* Decide before first paint whether the boot intro shows, so returning visitors never see a flash. */}
         <script dangerouslySetInnerHTML={{ __html: BOOT_GATE }} />

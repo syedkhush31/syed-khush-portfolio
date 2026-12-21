@@ -5,8 +5,8 @@ import { SectionHead } from "@/components/ui";
 const projectsFor = (match: string[]) =>
   match.length ? projects.filter((p) => p.stack.some((s) => match.includes(s))) : [];
 
-const toneDot = { accent: "bg-steel", silver: "bg-gold", amber: "bg-signal" } as const;
-const toneLink = { accent: "text-steel decoration-steel/30", silver: "text-gold decoration-gold/30", amber: "text-signal decoration-signal/30" } as const;
+const toneDot = { accent: "bg-accent", silver: "bg-tech-soft", amber: "bg-accent" } as const;
+const toneLink = { accent: "text-accent decoration-accent/30", silver: "text-tech-soft decoration-tech-soft/30", amber: "text-accent decoration-accent/30" } as const;
 
 function Cluster({ c, className = "", compact = false }: { c: SkillCluster; className?: string; compact?: boolean }) {
   return (
@@ -24,7 +24,7 @@ function Cluster({ c, className = "", compact = false }: { c: SkillCluster; clas
             <li
               key={s.id}
               id={`skill-${s.id}`}
-              className={`-mx-3 scroll-mt-28 rounded-[10px] border-t border-line px-3 transition-colors duration-700 first:border-t-0 target:bg-surface-2/70 ${compact ? "py-3.5" : "py-5"}`}
+              className={`-mx-3 scroll-mt-28 rounded-[5px] border-t border-line px-3 transition-colors duration-700 first:border-t-0 target:bg-surface-2/70 ${compact ? "py-3.5" : "py-5"}`}
             >
               <p className={`font-display font-medium tracking-tight text-ink ${compact ? "text-[1.05rem]" : "text-xl"}`}>{s.name}</p>
               {!compact && <p className="mt-1 text-[15px] text-soft">{s.summary}</p>}
@@ -32,7 +32,7 @@ function Cluster({ c, className = "", compact = false }: { c: SkillCluster; clas
                 {s.groups.map((g) => (
                   <div key={g.label} className="grid gap-x-4 sm:grid-cols-[6.5rem_1fr]">
                     <dt className="font-mono text-[11.5px] leading-[1.9] text-muted">{g.label}</dt>
-                    <dd className="text-silver/85">{g.items}</dd>
+                    <dd className="text-ink/85">{g.items}</dd>
                   </div>
                 ))}
               </dl>

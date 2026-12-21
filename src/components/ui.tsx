@@ -15,13 +15,13 @@ export function SectionHead({
   return (
     <header className="grid gap-6 md:grid-cols-12 md:gap-8">
       <p className="flex items-center gap-3 font-mono text-[13px] text-soft md:col-span-3 md:pt-3">
-        <span aria-hidden className="h-[7px] w-[7px] bg-gold" />
+        <span aria-hidden className="h-[7px] w-[7px] bg-tech-soft" />
         {marker}
       </p>
       <div className="md:col-span-9">
         <h2
           id={`${id}-title`}
-          className="max-w-[20ch] font-display text-[clamp(2.4rem,5.6vw,5rem)] font-medium leading-[0.95] tracking-[-0.035em] text-ink"
+          className="max-w-[20ch] font-display text-[clamp(2.4rem,5.6vw,5rem)] font-medium leading-[0.95] tracking-[-0.015em] text-ink"
         >
           {title}
         </h2>
@@ -47,7 +47,7 @@ export function ExternalLink({ href, children, className = "" }: { href: string;
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-2 font-medium text-ink underline decoration-soft/40 decoration-1 underline-offset-[6px] transition-colors hover:text-steel hover:decoration-steel ${className}`}
+      className={`group inline-flex items-center gap-2 font-medium text-ink underline decoration-soft/40 decoration-1 underline-offset-[6px] transition-colors hover:text-accent hover:decoration-accent ${className}`}
     >
       {children}
       <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">

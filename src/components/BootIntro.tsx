@@ -59,11 +59,11 @@ export default function BootIntro() {
             </p>
           ))}
         </div>
-        <p ref={nameRef} className="boot-name mt-8 font-display text-[clamp(2.4rem,9vw,4rem)] font-bold leading-none tracking-[-0.03em] text-ink">
+        <p ref={nameRef} className="boot-name mt-8 font-display text-[clamp(2.4rem,9vw,4rem)] font-medium leading-none tracking-[-0.015em] text-ink">
           {NAME}
         </p>
         <div className="mt-6 h-px bg-line">
-          <div className="boot-bar h-px origin-left bg-steel" />
+          <div className="boot-bar h-px origin-left bg-accent" />
         </div>
       </div>
       <button
@@ -72,7 +72,7 @@ export default function BootIntro() {
           document.documentElement.dataset.boot = "off";
           setGone(true);
         }}
-        className="absolute bottom-8 right-8 rounded-[8px] border border-line px-3 py-1.5 font-mono text-[12px] text-soft transition-colors hover:border-steel hover:text-ink"
+        className="absolute bottom-8 right-8 rounded-[8px] border border-line px-3 py-1.5 font-mono text-[12px] text-soft transition-colors hover:border-accent hover:text-ink"
       >
         Skip intro
       </button>

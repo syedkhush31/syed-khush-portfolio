@@ -14,21 +14,21 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
 
       <div className="hero-copy container-x pointer-events-none relative flex min-h-svh flex-col justify-end pb-10 md:pb-12">
         <div className="pointer-events-auto max-w-[46rem]">
-          <p className="font-display text-[1.05rem] font-medium tracking-tight text-steel md:text-xl">{profile.title}</p>
-          <h1 className="mt-4 font-display text-[clamp(4.25rem,19vw,10.5rem)] font-bold leading-[0.86] tracking-[-0.045em] text-ink">
-            SYED
+          <p className="font-display text-[1.2rem] italic text-accent md:text-2xl">{profile.title}</p>
+          <h1 className="mt-4 font-display text-[clamp(4.25rem,19vw,10.5rem)] font-medium leading-[0.88] tracking-[-0.025em] text-ink">
+            Syed
             <br />
-            KHUSH
+            Khush
           </h1>
-          <p className="mt-6 flex items-center gap-3 font-mono text-[12.5px] text-silver md:text-[13px]">
-            <span aria-hidden className="h-px w-8 bg-gold" />
+          <p className="mt-6 flex items-center gap-3 font-mono text-[12.5px] text-ink md:text-[13px]">
+            <span aria-hidden className="h-px w-8 bg-tech-soft" />
             {profile.subheadline}
           </p>
           <p className="mt-8 max-w-[40ch] text-[1.15rem] leading-snug text-ink md:text-[1.4rem]">{profile.statement}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               href="#analytics"
-              className="inline-flex h-12 items-center rounded-[10px] bg-steel px-6 font-medium text-bg transition-colors duration-300 hover:bg-ink"
+              className="inline-flex h-12 items-center rounded-[5px] bg-accent px-6 font-medium text-bg transition-colors duration-300 hover:bg-ink"
             >
               Explore My Work
             </a>
@@ -36,7 +36,7 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
               <a
                 href={profile.cv}
                 download
-                className="inline-flex h-12 items-center rounded-[10px] border border-line bg-bg/60 px-6 font-medium text-ink backdrop-blur-sm transition-colors duration-300 hover:border-steel"
+                className="inline-flex h-12 items-center rounded-[5px] border border-line bg-bg/60 px-6 font-medium text-ink backdrop-blur-sm transition-colors duration-300 hover:border-accent"
               >
                 Download CV
               </a>

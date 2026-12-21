@@ -28,11 +28,11 @@ export default function MisPreview() {
         <div>
           <p className="font-display text-lg font-medium text-ink">Operations report</p>
           <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11.5px] text-soft">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-gold" />
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-tech-soft" />
             Sample data
           </p>
         </div>
-        <div role="group" aria-label="Reporting period" className="relative flex rounded-[10px] bg-bg p-1">
+        <div role="group" aria-label="Reporting period" className="relative flex rounded-[5px] bg-bg p-1">
           {periods.map((p) => (
             <button
               key={p}
@@ -44,7 +44,7 @@ export default function MisPreview() {
               {period === p && (
                 <motion.span
                   layoutId="period-pill"
-                  className="absolute inset-0 -z-10 rounded-[7px] bg-steel"
+                  className="absolute inset-0 -z-10 rounded-[7px] bg-accent"
                   transition={{ type: "spring", stiffness: 420, damping: 36 }}
                 />
               )}
@@ -54,7 +54,7 @@ export default function MisPreview() {
         </div>
       </div>
 
-      <dl className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-[12px] border border-line bg-line">
+      <dl className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border border-line bg-line">
         {[
           ["Orders dispatched", d.orders.toLocaleString("en-US")],
           ["Vs target", `${vsTarget.toFixed(1)}%`],
@@ -76,11 +76,11 @@ export default function MisPreview() {
         </div>
         <div className="relative mt-2 h-3 rounded-full bg-surface-2">
           <motion.div
-            className={`h-full rounded-full ${vsTarget >= 100 ? "bg-sage" : "bg-signal"}`}
+            className={`h-full rounded-full ${vsTarget >= 100 ? "bg-tech-soft" : "bg-tech"}`}
             animate={{ width: `${Math.min(vsTarget, 100)}%` }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           />
-          <span aria-hidden className="absolute -top-1 bottom-[-4px] right-0 w-0.5 bg-silver" title="Target" />
+          <span aria-hidden className="absolute -top-1 bottom-[-4px] right-0 w-0.5 bg-ink" title="Target" />
         </div>
       </div>
 
@@ -88,18 +88,18 @@ export default function MisPreview() {
         {d.series.map((v, i) => (
           <motion.div
             key={i}
-            className={`flex-1 rounded-t-[4px] ${i === d.series.length - 1 ? "bg-steel" : "bg-steel/45"}`}
+            className={`flex-1 rounded-t-[4px] ${i === d.series.length - 1 ? "bg-tech-soft" : "bg-tech/35"}`}
             animate={{ height: `${(v / max) * 100}%` }}
             transition={{ duration: 0.5, delay: i * 0.03, ease: [0.16, 1, 0.3, 1] }}
           />
         ))}
       </div>
 
-      <div className="mt-6 rounded-[12px] border border-line bg-bg p-4">
+      <div className="mt-6 rounded-[6px] border border-line bg-bg p-4">
         <div className="flex items-center justify-between gap-3">
           <p className="font-display font-medium text-ink">Reconciliation check</p>
           <span
-            className={`rounded-[6px] px-2 py-1 font-mono text-[11px] ${within ? "bg-sage/12 text-sage" : "bg-signal/15 text-signal-soft"}`}
+            className={`rounded-[6px] px-2 py-1 font-mono text-[11px] ${within ? "bg-tech-soft/12 text-tech-soft" : "bg-accent/15 text-accent-soft"}`}
           >
             {within ? "Within tolerance" : "Investigate"}
           </span>

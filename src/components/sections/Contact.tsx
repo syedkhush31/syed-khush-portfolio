@@ -13,15 +13,15 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="seam bg-gradient-to-b from-transparent to-bg-2">
       <div aria-hidden className="bg-grid absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(45%_45%_at_15%_15%,color-mix(in_srgb,var(--color-sage)_13%,transparent),transparent_70%),radial-gradient(30%_35%_at_85%_80%,color-mix(in_srgb,var(--color-gold)_7%,transparent),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(45%_45%_at_15%_15%,color-mix(in_srgb,var(--color-accent-soft)_13%,transparent),transparent_70%),radial-gradient(30%_35%_at_85%_80%,color-mix(in_srgb,var(--color-tech-soft)_7%,transparent),transparent_70%)]" />
       <div className="container-x relative pb-8 pt-20 md:pt-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <p className="flex items-center gap-3 font-mono text-[13px] text-soft">
-              <span aria-hidden className="h-[7px] w-[7px] bg-signal" />
+              <span aria-hidden className="h-[7px] w-[7px] bg-accent" />
               Contact
             </p>
-            <h2 id="contact-title" className="mt-5 max-w-[13ch] font-display text-[clamp(2.3rem,5.2vw,4.4rem)] font-medium leading-[0.95] tracking-[-0.035em] text-ink">
+            <h2 id="contact-title" className="mt-5 max-w-[13ch] font-display text-[clamp(2.3rem,5.2vw,4.4rem)] font-medium leading-[0.95] tracking-[-0.015em] text-ink">
               Let&apos;s build something meaningful.
             </h2>
             <p className="mt-5 max-w-[46ch] leading-relaxed text-soft md:text-lg">
@@ -29,13 +29,13 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
             </p>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-7 inline-flex h-11 items-center rounded-[10px] bg-steel px-5 font-medium text-bg transition-colors duration-300 hover:bg-ink"
+              className="mt-7 inline-flex h-11 items-center rounded-[5px] bg-accent px-5 font-medium text-bg transition-colors duration-300 hover:bg-ink"
             >
               Email me
             </a>
           </div>
 
-          <ul className="self-end overflow-hidden rounded-[12px] border border-line bg-surface/80 lg:col-span-6 lg:col-start-7">
+          <ul className="self-end overflow-hidden rounded-[6px] border border-line bg-surface/80 lg:col-span-6 lg:col-start-7">
             {rows.map((r) => (
               <li key={r.label} className="border-b border-line last:border-b-0">
                 <a
@@ -46,7 +46,7 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
                 >
                   <span className="font-mono text-[11.5px] text-soft">{r.label}</span>
                   <span className="min-w-0 truncate text-[15px] text-ink">{r.value}</span>
-                  <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 text-gold transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                  <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 text-tech-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                     <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" />
                   </svg>
                 </a>

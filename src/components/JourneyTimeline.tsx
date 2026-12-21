@@ -99,12 +99,12 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
         <span className="absolute inset-x-0 top-[7px] h-[5px] bg-[repeating-linear-gradient(90deg,var(--color-line)_0_1px,transparent_1px_18px)] [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]" />
         <span className="absolute inset-0 bg-line" />
         <span className="absolute -inset-y-px inset-x-0 [clip-path:inset(0_calc((1-var(--p))*100%)_0_0)]">
-          <span className="absolute inset-0 bg-gradient-to-r from-brand to-steel shadow-[0_0_10px] shadow-steel/50" />
+          <span className="absolute inset-0 bg-gradient-to-r from-tech to-accent shadow-[0_0_10px] shadow-accent/50" />
           <span className="jt-flow-h absolute inset-0 opacity-70 motion-reduce:hidden" />
         </span>
         <span className="absolute left-[calc(var(--p)*100%)] top-1/2 -translate-y-1/2">
-          <span className="absolute right-0 top-1/2 h-px w-16 -translate-y-1/2 bg-gradient-to-r from-transparent to-steel/90 motion-reduce:hidden" />
-          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-3 ring-steel/20 shadow-[0_0_14px_3px] shadow-steel/55" />
+          <span className="absolute right-0 top-1/2 h-px w-16 -translate-y-1/2 bg-gradient-to-r from-transparent to-accent/90 motion-reduce:hidden" />
+          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-3 ring-accent/20 shadow-[0_0_14px_3px] shadow-accent/55" />
         </span>
       </div>
 
@@ -113,12 +113,12 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
         <span className="absolute inset-y-0 left-[6px] w-[5px] bg-[repeating-linear-gradient(180deg,var(--color-line)_0_1px,transparent_1px_18px)] [mask-image:linear-gradient(180deg,transparent,black_8%,black_92%,transparent)]" />
         <span className="absolute inset-0 bg-line" />
         <span className="absolute -inset-x-px inset-y-0 [clip-path:inset(0_0_calc((1-var(--p))*100%)_0)]">
-          <span className="absolute inset-0 bg-gradient-to-b from-brand to-steel shadow-[0_0_10px] shadow-steel/50" />
+          <span className="absolute inset-0 bg-gradient-to-b from-tech to-accent shadow-[0_0_10px] shadow-accent/50" />
           <span className="jt-flow-v absolute inset-0 opacity-70 motion-reduce:hidden" />
         </span>
         <span className="absolute left-1/2 top-[calc(var(--p)*100%)]">
-          <span className="absolute bottom-0 left-1/2 h-16 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-steel/90 motion-reduce:hidden" />
-          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-3 ring-steel/20 shadow-[0_0_14px_3px] shadow-steel/55" />
+          <span className="absolute bottom-0 left-1/2 h-16 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-accent/90 motion-reduce:hidden" />
+          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-3 ring-accent/20 shadow-[0_0_14px_3px] shadow-accent/55" />
         </span>
       </div>
 
@@ -131,7 +131,7 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
               data-node
               aria-hidden
               className={`jt-ping absolute -left-12 top-[10px] grid h-[30px] w-[30px] place-items-center rounded-full bg-bg text-muted transition-colors duration-500 lg:-top-[69px] lg:left-1/2 lg:-translate-x-1/2 ${
-                accent === "signal" ? "group-data-[on=true]/m:text-signal-soft" : "group-data-[on=true]/m:text-gold"
+                accent === "signal" ? "group-data-[on=true]/m:text-accent-soft" : "group-data-[on=true]/m:text-tech-soft"
               }`}
             >
               <svg viewBox="0 0 30 30" className="absolute inset-0 -rotate-90">
@@ -155,26 +155,26 @@ export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
             <span
               aria-hidden
               className={`absolute -left-[18px] top-[25px] h-px w-[18px] origin-left scale-x-0 transition-transform delay-200 duration-500 ease-out-expo group-data-[on=true]/m:scale-x-100 lg:-top-[39px] lg:left-1/2 lg:h-[39px] lg:w-px lg:origin-top lg:scale-x-100 lg:scale-y-0 lg:group-data-[on=true]/m:scale-y-100 ${
-                accent === "signal" ? "bg-signal/60" : "bg-gold/50"
+                accent === "signal" ? "bg-accent/60" : "bg-tech-soft/50"
               }`}
             />
 
             {/* Card unfolds from its top edge; text follows in sequence */}
             <div
-              className={`relative h-full overflow-hidden rounded-[10px] border border-line bg-surface/70 p-5 opacity-30 transition-[opacity,clip-path,border-color] duration-700 ease-out-expo [clip-path:inset(0_0_55%_0_round_10px)] group-data-[on=true]/m:opacity-100 group-data-[on=true]/m:[clip-path:inset(0_0_0_0_round_10px)] lg:p-4 ${
-                accent === "signal" ? "group-data-[on=true]/m:border-signal/35" : "group-data-[on=true]/m:border-gold/30"
+              className={`relative h-full overflow-hidden rounded-[5px] border border-line bg-surface/70 p-5 opacity-30 transition-[opacity,clip-path,border-color] duration-700 ease-out-expo [clip-path:inset(0_0_55%_0_round_10px)] group-data-[on=true]/m:opacity-100 group-data-[on=true]/m:[clip-path:inset(0_0_0_0_round_10px)] lg:p-4 ${
+                accent === "signal" ? "group-data-[on=true]/m:border-accent/35" : "group-data-[on=true]/m:border-tech-soft/30"
               }`}
             >
               <span
                 aria-hidden
                 className={`absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform delay-300 duration-700 ease-out-expo group-data-[on=true]/m:scale-x-100 ${
-                  accent === "signal" ? "bg-gradient-to-r from-signal to-transparent" : "bg-gradient-to-r from-gold to-transparent"
+                  accent === "signal" ? "bg-gradient-to-r from-accent to-transparent" : "bg-gradient-to-r from-tech-soft to-transparent"
                 }`}
               />
               <div className="flex items-start justify-between gap-3">
                 <p
                   className={`font-display text-[1rem] font-medium leading-tight tracking-tight text-soft transition-colors delay-150 duration-500 lg:text-[0.95rem] ${
-                    accent === "signal" ? "group-data-[on=true]/m:text-signal-soft" : "group-data-[on=true]/m:text-gold"
+                    accent === "signal" ? "group-data-[on=true]/m:text-accent-soft" : "group-data-[on=true]/m:text-tech-soft"
                   }`}
                 >
                   {t.date}

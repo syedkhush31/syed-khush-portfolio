@@ -35,7 +35,7 @@ export default function About() {
             <p className="text-ink">I&apos;m now based in Riyadh and available to join immediately.</p>
           </div>
 
-          <dl className="self-start border-t border-gold md:col-span-5 lg:col-span-3">
+          <dl className="self-start border-t border-tech-soft md:col-span-5 lg:col-span-3">
             {facts.map(([k, v]) => (
               <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 border-b border-line py-3.5">
                 <dt className="font-mono text-[12px] text-soft">{k}</dt>
@@ -67,7 +67,7 @@ export default function About() {
                 <div className="md:col-span-5">
                   <ul className="space-y-2.5 text-[15.5px] leading-relaxed text-soft">
                     {r.points.map((p) => (
-                      <li key={p} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-gold/70">
+                      <li key={p} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-tech-soft/70">
                         {p}
                       </li>
                     ))}

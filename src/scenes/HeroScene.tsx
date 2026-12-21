@@ -38,7 +38,7 @@ export default function HeroScene({
       eventSource={eventSource as RefObject<HTMLElement>}
       eventPrefix="client"
       onCreated={({ gl }) => {
-        gl.setClearColor("#090b0e"); // page background only; model materials are untouched
+        gl.setClearColor("#101113"); // page background only; model materials are untouched
         onReady();
       }}
     >

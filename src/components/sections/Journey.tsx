@@ -31,7 +31,7 @@ export default function Journey() {
                   <p className="mt-0.5 font-mono text-[12.5px] text-soft">
                     {c.issuer}
                     {c.date && ` · ${c.date}`}
-                    {c.inProgress && <span className="ml-2 rounded-[5px] bg-gold/15 px-1.5 py-0.5 text-gold">In progress</span>}
+                    {c.inProgress && <span className="ml-2 rounded-[5px] bg-tech-soft/15 px-1.5 py-0.5 text-tech-soft">In progress</span>}
                   </p>
                 </li>
               ))}
