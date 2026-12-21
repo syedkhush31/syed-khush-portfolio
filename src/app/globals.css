@@ -84,3 +84,46 @@
 @utility glow-blue {
   background-image: radial-gradient(60% 50% at 80% 0%, rgb(54 125 235 / 0.16), transparent 70%);
 }
+
+/* ---------- Boot intro (timing lives here so it never waits on JS) ---------- */
+html[data-boot="off"] .boot {
+  display: none;
+}
+.boot {
+  animation: boot-out 0.4s cubic-bezier(0.65, 0, 0.35, 1) 1.35s forwards;
+}
+.boot-line {
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: boot-type 0.26s steps(var(--n)) var(--d) forwards;
+}
+.boot-name {
+  opacity: 0;
+  animation: boot-in 0.3s ease-out 0.85s forwards;
+}
+.boot-bar {
+  transform: scaleX(0);
+  animation: boot-bar 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+}
+@keyframes boot-type {
+  to {
+    width: calc(var(--n) * 1ch);
+  }
+}
+@keyframes boot-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes boot-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

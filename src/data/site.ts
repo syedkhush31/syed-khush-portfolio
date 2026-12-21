@@ -1,6 +1,7 @@
 export const profile = {
   name: "Syed Khush",
   headline: "Computer Science Engineer · Data Analyst",
+  title: "Computer Science Engineer",
   subheadline: "Data Analytics · Business Intelligence · Software Engineering",
   statement: "I turn raw data and engineering problems into clear, useful solutions.",
   location: "Riyadh, Saudi Arabia",
@@ -84,7 +85,7 @@ export const languages = [
 ];
 
 /** `match` lists the stack names used in projects.ts, to link skills to real projects. */
-export type Skill = { name: string; detail: string; match: string[] };
+export type Skill = { id: string; name: string; detail: string; match: string[] };
 
 export const skillClusters: { id: string; title: string; summary: string; skills: Skill[] }[] = [
   {
@@ -93,25 +94,29 @@ export const skillClusters: { id: string; title: string; summary: string; skills
     summary: "Querying, cleaning, modelling and reporting on business data.",
     skills: [
       {
+        id: "sql",
         name: "SQL (MySQL)",
         detail:
           "Multi-table joins, subqueries, CTEs, recursive CTEs, window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, NTILE), running totals, CASE, views, stored procedures, indexing, query optimisation",
         match: ["SQL", "MySQL"],
       },
       {
+        id: "excel",
         name: "Excel",
         detail:
           "XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS, dynamic arrays (FILTER, UNIQUE, SORT), pivot tables, Power Query, Power Pivot, what-if analysis, data validation, conditional formatting",
         match: ["Excel"],
       },
       {
+        id: "power-bi",
         name: "Power BI",
         detail:
           "DAX (CALCULATE, FILTER, SUMX, RANKX), time intelligence, star-schema modelling, Power Query, drill-through, bookmarks, row-level security, KPI dashboards",
         match: ["Power BI", "DAX"],
       },
-      { name: "Python", detail: "Pandas, Matplotlib, Jupyter, EDA, Streamlit", match: ["Python", "Pandas", "Streamlit"] },
+      { id: "python", name: "Python", detail: "Pandas, Matplotlib, Jupyter, EDA, Streamlit", match: ["Python", "Pandas", "Streamlit"] },
       {
+        id: "data-quality",
         name: "Data quality",
         detail: "Cleaning, validation, duplicate and missing-value checks, reconciliation, KPI reporting",
         match: [],
@@ -123,9 +128,9 @@ export const skillClusters: { id: string; title: string; summary: string; skills
     title: "Software engineering",
     summary: "Full-stack web apps backed by well-designed relational databases.",
     skills: [
-      { name: "Web", detail: "React.js, Node.js, Express.js, REST APIs", match: ["React.js", "Node.js", "Express.js"] },
-      { name: "Databases", detail: "MySQL database design, transactions, row locks", match: ["MySQL"] },
-      { name: "Tools", detail: "Git, GitHub, VS Code, Postman, Microsoft 365", match: [] },
+      { id: "web", name: "Web", detail: "React.js, Node.js, Express.js, REST APIs", match: ["React.js", "Node.js", "Express.js"] },
+      { id: "databases", name: "Databases", detail: "MySQL database design, transactions, row locks", match: ["MySQL"] },
+      { id: "tools", name: "Tools", detail: "Git, GitHub, VS Code, Postman, Microsoft 365", match: [] },
     ],
   },
 ];
@@ -138,3 +143,16 @@ export const timeline = [
   { date: "2026", title: "Moved to Riyadh", place: "Saudi Arabia" },
   { date: "Nov 2026", title: "Misk × stc Data Analysis programme", place: "Virtual work experience" },
 ];
+
+/** Technologies orbiting the hero. `skill` is the Skills-section anchor they jump to. */
+export const heroTech = [
+  { name: "Python", logo: "python", skill: "python" },
+  { name: "SQL", text: "SQL", color: "#65A5FF", skill: "sql" },
+  { name: "Pandas", logo: "pandas", skill: "python" },
+  { name: "Power BI", text: "Power BI", color: "#F2C811", skill: "power-bi" },
+  { name: "Excel", text: "Excel", color: "#21A366", skill: "excel" },
+  { name: "MySQL", logo: "mysql", skill: "databases" },
+  { name: "React", logo: "react", skill: "web" },
+  { name: "Node.js", logo: "node", skill: "web" },
+  { name: "Git", logo: "git", skill: "tools" },
+] as const;

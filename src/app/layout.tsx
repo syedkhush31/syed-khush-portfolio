@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Nav from "@/components/Nav";
+import BootIntro, { BOOT_GATE } from "@/components/BootIntro";
 import { hasCV } from "@/lib/cv";
 import "./globals.css";
 
@@ -25,8 +26,13 @@ export const viewport: Viewport = { themeColor: "#0B1220" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Decide before first paint whether the boot intro shows, so returning visitors never see a flash. */}
+        <script dangerouslySetInnerHTML={{ __html: BOOT_GATE }} />
+      </head>
       <body>
+        <BootIntro />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-surface focus:px-4 focus:py-2"

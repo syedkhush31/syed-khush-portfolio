@@ -32,7 +32,7 @@ export default function Skills() {
                 {c.skills.map((s) => {
                   const used = projectsFor(s.match);
                   return (
-                    <li key={s.name} className="group border-t border-line py-5 first:border-t-0">
+                    <li key={s.id} id={`skill-${s.id}`} className="group -mx-3 scroll-mt-28 rounded-[10px] border-t border-line px-3 py-5 transition-colors duration-700 first:border-t-0 target:bg-surface-2/70">
                       <div className="flex items-center gap-3">
                         <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-steel transition-colors duration-300 group-hover:bg-signal" />
                         <p className="font-display text-xl font-medium tracking-tight text-ink">{s.name}</p>
