@@ -19,7 +19,7 @@ export type HeroLayout = {
 
 /**
  * Stacked: centred under the nav. The rings are tilted, so their vertical extent is ~0.6r;
- * `.hero-copy` in globals.css reserves exactly `72 + 1.2r + 52` px above the type (keep in sync).
+ * `.hero-copy` in globals.css reserves `72 + 1.2r + 20` px above the type (keep in sync).
  */
 export function layoutFor(w: number, h: number): HeroLayout {
   if (w >= SIDE_BY_SIDE) {
@@ -29,22 +29,3 @@ export function layoutFor(w: number, h: number): HeroLayout {
   const r = Math.min(0.45 * w, 240);
   return { x: w / 2, y: 72 + 0.6 * r, r, disc: 0.84, stacked: true };
 }
-
-/** Mutable interaction state shared between DOM listeners and the render loop. */
-export type HeroControls = {
-  yaw: number;
-  pitch: number;
-  vYaw: number;
-  vPitch: number;
-  zoom: number;
-  dragging: boolean;
-  /** True once a press has travelled far enough to count as a drag (suppresses logo clicks). */
-  moved: boolean;
-  resetting: boolean;
-  overLogo: boolean;
-  invalidate: () => void;
-};
-
-export const PITCH_LIMIT = 0.45;
-export const ZOOM_MIN = 0.85;
-export const ZOOM_MAX = 1.18;

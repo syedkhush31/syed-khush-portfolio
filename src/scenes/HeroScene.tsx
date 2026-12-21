@@ -2,12 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Billboard, Environment, Html, Lightformer } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { heroTech } from "@/data/site";
 import { logoPaths } from "@/data/logos";
-import { COMPOSITION_RADIUS, layoutFor, PITCH_LIMIT, ZOOM_MAX, ZOOM_MIN, type HeroControls } from "./heroLayout";
+import { COMPOSITION_RADIUS, layoutFor } from "./heroLayout";
 
 type Tech = (typeof heroTech)[number];
 type Props = {
@@ -15,13 +15,12 @@ type Props = {
   reduced: boolean;
   active: boolean;
   eventSource: RefObject<HTMLElement | null>;
-  controlsRef: RefObject<HeroControls>;
   onReady: () => void;
 };
 
 const FOV = 32;
 
-export default function HeroScene({ mobile, reduced, active, eventSource, controlsRef, onReady }: Props) {
+export default function HeroScene({ mobile, reduced, active, eventSource, onReady }: Props) {
   return (
     <Canvas
       dpr={mobile ? [1, 1.5] : [1, 2]}
@@ -30,13 +29,12 @@ export default function HeroScene({ mobile, reduced, active, eventSource, contro
       frameloop={!active ? "never" : reduced ? "demand" : "always"}
       eventSource={eventSource as RefObject<HTMLElement>}
       eventPrefix="client"
-      raycaster={{ params: { Mesh: {}, Line: { threshold: 0.14 }, LOD: {}, Points: { threshold: 0.1 }, Sprite: {} } }}
       onCreated={({ gl }) => {
         gl.setClearColor("#0b1220");
         onReady();
       }}
     >
-      <Scene mobile={mobile} reduced={reduced} controlsRef={controlsRef} />
+      <Scene mobile={mobile} reduced={reduced} />
       {!mobile && (
         <EffectComposer>
           <Bloom mipmapBlur intensity={0.45} luminanceThreshold={0.9} luminanceSmoothing={0.2} />
@@ -57,19 +55,14 @@ function rng(seed: number) {
   };
 }
 
-function Scene({ mobile, reduced, controlsRef }: { mobile: boolean; reduced: boolean; controlsRef: RefObject<HeroControls> }) {
+function Scene({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
   const { size, camera, invalidate } = useThree();
   const layout = layoutFor(size.width, size.height);
   const rig = useRef<THREE.Group>(null);
-  const zoom = useRef(1);
-
-  useEffect(() => {
-    controlsRef.current.invalidate = invalidate;
-  }, [controlsRef, invalidate]);
 
   /**
-   * The composition always sits at the world origin and the camera looks straight at it, so orbits stay
-   * concentric with no perspective skew. A view offset (lens shift) then places it on screen per breakpoint.
+   * The composition always sits at the world origin and the camera looks straight at it, so the rings stay
+   * concentric with no perspective skew. A view offset (lens shift) places it on screen per breakpoint.
    */
   useEffect(() => {
     const cam = camera as THREE.PerspectiveCamera;
@@ -78,44 +71,18 @@ function Scene({ mobile, reduced, controlsRef }: { mobile: boolean; reduced: boo
     invalidate();
   }, [camera, size.width, size.height, layout.x, layout.y, invalidate]);
 
-  const baseDistance = (COMPOSITION_RADIUS * (size.height / 2)) / (Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * layout.r);
+  const distance = (COMPOSITION_RADIUS * (size.height / 2)) / (Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * layout.r);
 
-  useFrame((state, dt) => {
-    const c = controlsRef.current;
-    const k = Math.min(1, dt * 60);
-
-    if (!c.dragging && !reduced) {
-      if (c.resetting) {
-        c.yaw += (0 - c.yaw) * 0.08 * k;
-        c.pitch += (0 - c.pitch) * 0.08 * k;
-        c.zoom += (1 - c.zoom) * 0.08 * k;
-        if (Math.abs(c.yaw) + Math.abs(c.pitch) + Math.abs(c.zoom - 1) < 0.002) c.resetting = false;
-      } else {
-        // Inertia after release, settling into a slow idle drift.
-        c.yaw += c.vYaw * k + dt * 0.05;
-        c.pitch = THREE.MathUtils.clamp(c.pitch + c.vPitch * k, -PITCH_LIMIT, PITCH_LIMIT);
-        const decay = Math.pow(0.93, k);
-        c.vYaw *= decay;
-        c.vPitch *= decay;
-      }
-    }
-    if (reduced && c.resetting) {
-      c.yaw = c.pitch = 0;
-      c.zoom = 1;
-      c.resetting = false;
-    }
-    const r = rig.current;
-    if (r && (r.rotation.x !== c.pitch || r.rotation.y !== c.yaw)) {
-      r.rotation.set(c.pitch, c.yaw, 0);
-      // Billboards updated earlier this frame against the old rotation; on-demand rendering needs one more pass.
-      if (reduced) state.invalidate();
-    }
-
-    // Eased dolly-in on load (skipped for reduced motion), then the visitor's zoom.
-    const intro = reduced ? 1 : 1 + 0.25 * Math.pow(1 - Math.min(1, state.clock.elapsedTime / 2.6), 3);
-    zoom.current += (THREE.MathUtils.clamp(c.zoom, ZOOM_MIN, ZOOM_MAX) - zoom.current) * (reduced ? 1 : 0.12 * k);
-    state.camera.position.set(0, 0, (baseDistance * intro) / zoom.current);
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    // Eased dolly-in on load, then a slow sway of the whole system for a sense of depth.
+    const intro = reduced ? 1 : 1 + 0.25 * Math.pow(1 - Math.min(1, t / 2.6), 3);
+    state.camera.position.set(0, 0, distance * intro);
     state.camera.lookAt(0, 0, 0);
+    if (rig.current && !reduced) {
+      rig.current.rotation.x = Math.sin(t * 0.11) * 0.05;
+      rig.current.rotation.y = Math.sin(t * 0.07) * 0.14;
+    }
   });
 
   return (
@@ -130,11 +97,11 @@ function Scene({ mobile, reduced, controlsRef }: { mobile: boolean; reduced: boo
         <Lightformer form="circle" intensity={2.2} color="#e88745" position={[2.5, -3, 3]} scale={0.7} />
       </Environment>
 
-      {/* One rig: core, rings and logos share a single origin and rotate together. */}
+      {/* One rig: core, rings and logos share a single origin. */}
       <group ref={rig}>
         <Core reduced={reduced} />
         {ORBITS.map((o, i) => (
-          <Orbit key={i} {...o} disc={layout.disc} controlsRef={controlsRef} />
+          <Orbit key={i} {...o} disc={layout.disc} reduced={reduced} mobile={mobile} />
         ))}
       </group>
       <Particles count={mobile ? 380 : 1100} reduced={reduced} />
@@ -235,22 +202,24 @@ function Particles({ count, reduced }: { count: number; reduced: boolean }) {
   );
 }
 
-/* ---------- Orbits: three concentric rings, three evenly spaced logos each ---------- */
+/* ---------- Orbits: three concentric tilted rings, each turning at its own pace ---------- */
 
-type OrbitDef = { label: string; radius: number; tilt: [number, number, number]; speed: number; items: Tech[]; phase: number };
+type OrbitDef = { radius: number; tilt: [number, number, number]; speed: number; items: Tech[]; phase: number };
 
+// Different radii, tilts, speeds and directions; three logos per ring, 120° apart, so spacing never changes.
 const ORBITS: OrbitDef[] = [
-  { label: "Analysis · Python, SQL, Pandas", radius: 2.35, tilt: [0.5, 0, 0.12], speed: 0.14, items: [heroTech[0], heroTech[1], heroTech[2]], phase: 0 },
-  { label: "BI & data · Power BI, Excel, MySQL", radius: 3.0, tilt: [-0.36, 0, -0.18], speed: -0.1, items: [heroTech[3], heroTech[4], heroTech[5]], phase: Math.PI / 3 },
-  { label: "Engineering · React, Node.js, Git", radius: 3.55, tilt: [0.22, 0, -0.32], speed: 0.07, items: [heroTech[6], heroTech[7], heroTech[8]], phase: (2 * Math.PI) / 3 },
+  { radius: 2.35, tilt: [0.5, 0, 0.12], speed: 0.16, items: [heroTech[0], heroTech[1], heroTech[2]], phase: 0 },
+  { radius: 3.0, tilt: [-0.36, 0, -0.18], speed: -0.115, items: [heroTech[3], heroTech[4], heroTech[5]], phase: Math.PI / 3 },
+  { radius: 3.55, tilt: [0.22, 0, -0.32], speed: 0.08, items: [heroTech[6], heroTech[7], heroTech[8]], phase: (2 * Math.PI) / 3 },
 ];
 
-function Orbit({ label, radius, tilt, speed, items, phase, disc, controlsRef }: OrbitDef & { disc: number; controlsRef: RefObject<HeroControls> }) {
+function Orbit({ radius, tilt, speed, items, phase, disc, reduced, mobile }: OrbitDef & { disc: number; reduced: boolean; mobile: boolean }) {
+  const plane = useRef<THREE.Group>(null);
   const spin = useRef<THREE.Group>(null);
-  const factor = useRef(1);
-  const [ringHover, setRingHover] = useState(false);
-  const [logoHover, setLogoHover] = useState(false);
-  const lit = ringHover || logoHover;
+  const signal = useRef<THREE.Mesh>(null);
+  const hoveredRef = useRef(false);
+  const pace = useRef(1);
+  const angle = useRef(phase);
 
   const ring = useMemo(() => {
     const pts = Array.from({ length: 161 }, (_, i) => {
@@ -259,48 +228,45 @@ function Orbit({ label, radius, tilt, speed, items, phase, disc, controlsRef }: 
     });
     return new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color: "#65a5ff", transparent: true, opacity: 0.14 }),
+      new THREE.LineBasicMaterial({ color: "#65a5ff", transparent: true, opacity: 0.16 }),
     );
   }, [radius]);
 
-  const ringRef = useRef<THREE.Line>(null);
-  useEffect(() => {
-    const m = ringRef.current?.material as THREE.LineBasicMaterial | undefined;
-    if (!m) return;
-    m.opacity = lit ? 0.55 : 0.14;
-    m.color.set(lit ? "#8fbdff" : "#65a5ff");
-    controlsRef.current.invalidate();
-  }, [lit, controlsRef]);
-
-  useFrame((_, dt) => {
-    if (!spin.current) return;
-    // A lit orbit eases almost to a stop so its logos are easy to read and click.
-    factor.current += ((lit ? 0.08 : 1) - factor.current) * Math.min(1, dt * 4);
-    spin.current.rotation.y += dt * speed * factor.current;
+  useFrame((state, dt) => {
+    if (reduced) return;
+    const t = state.clock.elapsedTime;
+    // Ease toward a slower pace while a logo on this ring is hovered, so it can be read and clicked.
+    pace.current += ((hoveredRef.current ? 0.3 : 1) - pace.current) * Math.min(1, dt * 3);
+    // A slight, slow breathing in speed keeps the motion from feeling mechanical.
+    angle.current += dt * speed * pace.current * (1 + 0.14 * Math.sin(t * 0.23 + phase * 2));
+    if (spin.current) spin.current.rotation.y = angle.current;
+    // The ring plane precesses a few degrees, adding depth without changing its character.
+    if (plane.current) {
+      plane.current.rotation.x = tilt[0] + Math.sin(t * 0.09 + phase) * 0.035;
+      plane.current.rotation.z = tilt[2] + Math.cos(t * 0.07 + phase) * 0.03;
+    }
+    // A faint data signal runs the ring the other way, a little faster than the logos.
+    if (signal.current) {
+      const a = -t * Math.abs(speed) * 2.4 + phase * 3;
+      signal.current.position.set(Math.cos(a) * radius, 0, Math.sin(a) * radius);
+    }
   });
 
   return (
-    <group rotation={tilt}>
-      <primitive
-        ref={ringRef}
-        object={ring}
-        onPointerOver={(e: ThreeEvent<PointerEvent>) => {
-          e.stopPropagation();
-          setRingHover(true);
-        }}
-        onPointerOut={() => setRingHover(false)}
-      />
-      {ringHover && (
-        <Html position={[radius, 0, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
-          <span className="whitespace-nowrap rounded-[6px] border border-line bg-bg-2 px-2 py-1 font-mono text-[11px] text-soft">{label}</span>
-        </Html>
+    <group ref={plane} rotation={tilt}>
+      <primitive object={ring} />
+      {!mobile && (
+        <mesh ref={signal} position={[radius, 0, 0]}>
+          <sphereGeometry args={[0.035, 10, 10]} />
+          <meshBasicMaterial color="#8fbdff" toneMapped={false} />
+        </mesh>
       )}
       <group ref={spin} rotation-y={phase}>
         {items.map((t, i) => {
           const a = (i / items.length) * Math.PI * 2;
           return (
             <group key={t.name} position={[Math.cos(a) * radius, 0, Math.sin(a) * radius]}>
-              <TechDisc tech={t} size={disc} controlsRef={controlsRef} onHover={setLogoHover} />
+              <TechDisc tech={t} size={disc} radius={radius} hoveredRef={hoveredRef} />
             </group>
           );
         })}
@@ -309,33 +275,31 @@ function Orbit({ label, radius, tilt, speed, items, phase, disc, controlsRef }: 
   );
 }
 
-const tmp = new THREE.Vector3();
+const world = new THREE.Vector3();
 
-function TechDisc({
-  tech,
-  size,
-  controlsRef,
-  onHover,
-}: {
-  tech: Tech;
-  size: number;
-  controlsRef: RefObject<HeroControls>;
-  onHover: (v: boolean) => void;
-}) {
+function TechDisc({ tech, size, radius, hoveredRef }: { tech: Tech; size: number; radius: number; hoveredRef: RefObject<boolean> }) {
   const mesh = useRef<THREE.Mesh>(null);
+  const mat = useRef<THREE.MeshBasicMaterial>(null);
+  const hoverScale = useRef(1);
   const [hover, setHover] = useState(false);
-  const texture = useMemo(() => makeTexture(tech), [tech]);
+  const invalidate = useThree((s) => s.invalidate);
+  const texture = useMemo(() => makeTexture(tech, invalidate), [tech, invalidate]);
 
   useFrame((_, dt) => {
-    const s = hover ? 1.2 : 1;
-    mesh.current?.scale.lerp(tmp.set(s, s, s), Math.min(1, dt * 8));
+    const m = mesh.current;
+    if (!m) return;
+    // Depth cue: plates on the near side of their ring are a touch larger and brighter than on the far side.
+    m.getWorldPosition(world);
+    const near = THREE.MathUtils.clamp((world.z + radius) / (2 * radius), 0, 1);
+    hoverScale.current += ((hover ? 1.2 : 1) - hoverScale.current) * Math.min(1, dt * 8);
+    m.scale.setScalar((0.9 + 0.16 * near) * hoverScale.current);
+    mat.current?.color.setScalar(hover ? 1 : 0.62 + 0.38 * near);
   });
 
   const set = (v: boolean) => {
     setHover(v);
-    onHover(v);
-    controlsRef.current.overLogo = v;
-    controlsRef.current.invalidate();
+    hoveredRef.current = v;
+    document.getElementById("home")!.style.cursor = v ? "pointer" : "";
   };
 
   return (
@@ -349,17 +313,16 @@ function TechDisc({
         onPointerOut={() => set(false)}
         onClick={(e) => {
           e.stopPropagation();
-          if (controlsRef.current.moved) return; // the press was a drag, not a click
           set(false);
           window.location.hash = `skill-${tech.skill}`;
         }}
       >
         <circleGeometry args={[size / 2, 48]} />
-        <meshBasicMaterial map={texture} toneMapped={false} />
+        <meshBasicMaterial ref={mat} map={texture} toneMapped={false} />
       </mesh>
       {hover && (
         <Html center position={[0, size * 0.95, 0]} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
-          <span className="whitespace-nowrap rounded-[6px] border border-line bg-bg-2 px-2 py-1 font-mono text-[11px] text-ink">{tech.name}</span>
+          <span className="select-none whitespace-nowrap rounded-[6px] border border-line bg-bg-2 px-2 py-1 font-mono text-[11px] text-ink">{tech.name}</span>
         </Html>
       )}
     </Billboard>
@@ -382,10 +345,11 @@ const contrast = (a: string, b: string) => {
 
 // Slightly different slate-blue plate per technology, all opaque.
 const PLATES = ["#22324c", "#1f3150", "#243552", "#20304a", "#263854", "#1e2f4b", "#23344f", "#25395a", "#213450"];
+const S = 256;
+const MARK = S * 0.56; // every mark fits the same box, so all plates carry equal visual weight
 
-/** Opaque plate: slate disc, fine blue rim, brand mark (or wordmark) at a consistent optical size. */
-function makeTexture(t: Tech) {
-  const S = 256;
+/** Opaque plate: slate disc and fine blue rim, with the brand mark centred inside. */
+function makeTexture(t: Tech, invalidate: () => void) {
   const plate = PLATES[heroTech.indexOf(t)] ?? PLATES[0];
   const c = document.createElement("canvas");
   c.width = c.height = S;
@@ -404,34 +368,32 @@ function makeTexture(t: Tech) {
   x.strokeStyle = "#3f679f";
   x.stroke();
 
-  if ("logo" in t) {
-    const { hex, path } = logoPaths[t.logo];
-    // Brand colour where it reads on the plate; the brand's white (monochrome) mark otherwise.
-    const fill = contrast(hex, plate) >= 3 ? hex : "#f1f5fa";
-    const s = (S * 0.48) / 24;
-    x.save();
-    x.translate(S / 2 - 12 * s, S / 2 - 12 * s);
-    x.scale(s, s);
-    x.fillStyle = fill;
-    x.fill(new Path2D(path));
-    x.restore();
-  } else {
-    const css = getComputedStyle(document.documentElement);
-    const family = (t.name === "SQL" ? css.getPropertyValue("--font-geist-mono") : css.getPropertyValue("--font-space-grotesk")) || "sans-serif";
-    x.fillStyle = t.color;
-    // Two-word names stack; every wordmark is fitted to the same optical width so all plates carry equal weight.
-    const lines = t.text.split(" ");
-    let px = 92;
-    do x.font = `700 ${--px}px ${family}, ui-sans-serif, sans-serif`;
-    while (Math.max(...lines.map((l) => x.measureText(l).width)) > S * 0.56 && px > 30);
-    x.textAlign = "center";
-    x.textBaseline = "middle";
-    const lh = px * 0.95;
-    lines.forEach((l, i) => x.fillText(l, S / 2, S / 2 + 4 + (i - (lines.length - 1) / 2) * lh));
-  }
-
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+
+  if ("logo" in t) {
+    const { hex, path } = logoPaths[t.logo];
+    // Brand colour where it reads on the plate; the brand's white (monochrome) mark otherwise.
+    const s = MARK / 24;
+    x.save();
+    x.translate(S / 2 - 12 * s, S / 2 - 12 * s);
+    x.scale(s, s);
+    x.fillStyle = contrast(hex, plate) >= 3 ? hex : "#f1f5fa";
+    x.fill(new Path2D(path));
+    x.restore();
+  } else {
+    // Full-colour official SVG, drawn once it loads, contained in the same box and centred.
+    const img = new Image();
+    img.onload = () => {
+      const k = MARK / Math.max(img.naturalWidth, img.naturalHeight);
+      const w = img.naturalWidth * k;
+      const h = img.naturalHeight * k;
+      x.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+      tex.needsUpdate = true;
+      invalidate();
+    };
+    img.src = t.src;
+  }
   return tex;
 }

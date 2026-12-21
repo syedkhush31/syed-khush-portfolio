@@ -150,13 +150,17 @@ export const timeline: { date: string; title: string; place: string; kind: Miles
   { date: "Nov 2026", title: "Misk × stc Data Analysis programme", place: "Virtual work experience", kind: "programme", highlight: true },
 ];
 
-/** Technologies orbiting the hero. `skill` is the Skills-section anchor they jump to. */
+/**
+ * Technologies orbiting the hero. `skill` is the Skills-section anchor they jump to.
+ * `logo` = Simple Icons path (src/data/logos.ts); `src` = full-colour official SVG in /public/logos
+ * (Excel, Power BI, Python from Wikimedia Commons; SQL has no official mark, so a database pictogram).
+ */
 export const heroTech = [
-  { name: "Python", logo: "python", skill: "python" },
-  { name: "SQL", text: "SQL", color: "#65A5FF", skill: "sql" },
+  { name: "Python", src: "/logos/python.svg", skill: "python" },
+  { name: "SQL", src: "/logos/sql.svg", skill: "sql" },
   { name: "Pandas", logo: "pandas", skill: "python" },
-  { name: "Power BI", text: "Power BI", color: "#F2C811", skill: "power-bi" },
-  { name: "Excel", text: "Excel", color: "#21A366", skill: "excel" },
+  { name: "Power BI", src: "/logos/power-bi.svg", skill: "power-bi" },
+  { name: "Excel", src: "/logos/excel.svg", skill: "excel" },
   { name: "MySQL", logo: "mysql", skill: "databases" },
   { name: "React", logo: "react", skill: "web" },
   { name: "Node.js", logo: "node", skill: "web" },
