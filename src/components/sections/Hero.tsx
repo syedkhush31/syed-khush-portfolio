@@ -3,17 +3,16 @@ import HeroCanvas from "@/components/HeroCanvas";
 
 export default function Hero({ hasCV }: { hasCV: boolean }) {
   return (
-    <section id="home" aria-label="Introduction" className="relative isolate overflow-hidden">
+    <section id="home" aria-label="Introduction" className="hero-stage relative isolate overflow-hidden">
       {/* Background shown before the canvas fades in, and as the no-WebGL fallback */}
       <div aria-hidden className="glow-blue absolute inset-0" />
       <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_75%_35%,black,transparent_68%)]" />
       <HeroCanvas />
       {/* Scrims keep the type readable where the composition passes behind it */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-bg via-bg/80 to-transparent md:hidden" />
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-bg via-bg/70 to-transparent md:block" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-bg to-transparent md:block" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[55%] bg-gradient-to-r from-bg via-bg/70 to-transparent min-[1200px]:block" />
 
-      <div className="container-x pointer-events-none relative flex min-h-svh flex-col justify-end pb-8 pt-28 md:pb-12 md:pt-36">
+      <div className="hero-copy container-x pointer-events-none relative flex min-h-svh flex-col justify-end pb-10 md:pb-12">
         <div className="max-w-[46rem]">
           <p className="font-mono text-[13px] text-soft">{profile.title}</p>
           <h1 className="mt-4 font-display text-[clamp(4.25rem,19vw,10.5rem)] font-bold leading-[0.86] tracking-[-0.045em] text-ink">
@@ -45,7 +44,7 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
           </div>
         </div>
 
-        <dl className="mt-20 hidden grid-cols-4 border-t border-line pt-5 font-mono text-[12px] md:grid">
+        <dl className="mt-16 hidden grid-cols-4 border-t border-line pt-5 font-mono text-[12px] md:grid">
           {[
             ["Focus", "Data analytics · BI · Software"],
             ["Based in", profile.location],

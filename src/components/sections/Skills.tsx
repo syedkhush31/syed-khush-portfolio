@@ -7,7 +7,7 @@ const projectsFor = (match: string[]) =>
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="bg-gradient-to-b from-bg-2 to-bg py-24 md:py-36">
+    <section id="skills" aria-labelledby="skills-title" className="seam py-24 [--seam-x:78%] md:py-36">
       <div className="container-x">
         <SectionHead
           id="skills"

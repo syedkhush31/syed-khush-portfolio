@@ -12,7 +12,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-bg-2 py-24 md:py-36">
+    <section id="about" aria-labelledby="about-title" className="seam py-24 [--seam-x:22%] md:py-36">
       <div className="container-x">
         <SectionHead id="about" marker="About" title="Engineering perspective. Analytical mindset." />
 

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { byCategory } from "@/data/projects";
 import { ExternalLink, SectionHead, Tag } from "@/components/ui";
+import { BeverageChart, DeliveryChart, RetailChart } from "@/components/FindingCharts";
 
 const stages = [
   { name: "Extract", tool: "SQL" },
@@ -10,80 +11,11 @@ const stages = [
   { name: "Report", tool: "Power BI · Streamlit" },
 ];
 
-/* Mini charts drawn only from the real findings in projects.ts */
-
-function Bar({ label, value, max, unit, tone }: { label: string; value: number; max: number; unit: string; tone: "steel" | "signal" | "brand" }) {
-  const color = { steel: "bg-steel", signal: "bg-signal", brand: "bg-brand" }[tone];
-  return (
-    <div>
-      <div className="flex justify-between font-mono text-[12px]">
-        <span className="text-soft">{label}</span>
-        <span className="text-ink">
-          {value}
-          {unit}
-        </span>
-      </div>
-      <div className="mt-1.5 h-2.5 rounded-full bg-surface-2">
-        <div className={`h-full rounded-full ${color}`} style={{ width: `${(value / max) * 100}%` }} />
-      </div>
-    </div>
-  );
-}
-
+/* BI panels drawn only from the real findings in projects.ts */
 const vizBySlug: Record<string, ReactNode> = {
-  "ecommerce-delivery": (
-    <div className="space-y-5">
-      <p className="font-mono text-[12px] text-soft">Average rating, out of 5</p>
-      <Bar label="Delivered on time" value={4.29} max={5} unit="" tone="steel" />
-      <Bar label="Over a week late" value={1.7} max={5} unit=" approx." tone="signal" />
-      <p className="pt-2 font-mono text-[12px] text-soft">Of 12.6 average delivery days</p>
-      <div className="flex h-2.5 overflow-hidden rounded-full bg-surface-2">
-        <div className="bg-brand" style={{ width: `${(9.3 / 12.6) * 100}%` }} />
-      </div>
-      <p className="font-mono text-[12px] text-ink">9.3 days are carrier transit</p>
-    </div>
-  ),
-  "saudi-beverage-sales": (
-    <div className="space-y-5">
-      <p className="font-mono text-[12px] text-soft">Share of SAR 22.2M revenue (synthetic data)</p>
-      <div className="flex h-12 overflow-hidden rounded-[8px]">
-        <div className="flex items-end bg-steel p-2 font-mono text-[12px] text-bg" style={{ width: "77%" }}>
-          77%
-        </div>
-        <div className="flex items-end bg-surface-2 p-2 font-mono text-[12px] text-ink" style={{ width: "23%" }}>
-          23%
-        </div>
-      </div>
-      <div className="grid grid-cols-[77fr_23fr] gap-2 font-mono text-[11.5px] leading-snug text-soft">
-        <span>Makkah, Riyadh, Eastern Province</span>
-        <span>Other 4 regions</span>
-      </div>
-      <p className="flex items-center gap-2 pt-1 font-mono text-[12px] text-ink">
-        <span aria-hidden className="h-2 w-2 bg-signal" />
-        Wholesale: highest volume, lowest margin (36.9%)
-      </p>
-    </div>
-  ),
-  "retail-sales": (
-    <div className="space-y-5">
-      <p className="font-mono text-[12px] text-soft">Profit by discount level, direction only</p>
-      <div className="relative grid h-28 grid-cols-2 gap-3">
-        <span aria-hidden className="absolute inset-x-0 top-1/2 h-px bg-soft/40" />
-        <div className="flex flex-col justify-start">
-          <div className="h-1/2 rounded-t-[6px] bg-steel" />
-          <p className="mt-auto font-mono text-[11.5px] text-soft">Up to 20%: profit</p>
-        </div>
-        <div className="flex flex-col justify-end">
-          <p className="mb-auto text-right font-mono text-[11.5px] text-soft">Above 20%: loss</p>
-          <div className="h-1/2 rounded-b-[6px] bg-signal" />
-        </div>
-      </div>
-      <p className="flex items-baseline gap-3">
-        <span className="font-display text-4xl font-medium tracking-tight text-ink">2.5%</span>
-        <span className="font-mono text-[12px] text-soft">Furniture margin</span>
-      </p>
-    </div>
-  ),
+  "retail-sales": <RetailChart />,
+  "saudi-beverage-sales": <BeverageChart />,
+  "ecommerce-delivery": <DeliveryChart />,
 };
 
 export default function Analytics() {
@@ -91,7 +23,7 @@ export default function Analytics() {
   const more = byCategory("analytics-more");
 
   return (
-    <section id="analytics" aria-labelledby="analytics-title" className="bg-gradient-to-b from-bg via-bg-2 to-bg py-24 md:py-36">
+    <section id="analytics" aria-labelledby="analytics-title" className="seam py-24 [--seam-x:70%] md:py-36">
       <div className="container-x">
         <SectionHead
           id="analytics"

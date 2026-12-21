@@ -9,7 +9,7 @@ const practices = [
 
 export default function Mis() {
   return (
-    <section id="mis" aria-labelledby="mis-title" className="bg-bg-2 py-24 md:py-36">
+    <section id="mis" aria-labelledby="mis-title" className="seam py-24 [--seam-x:25%] md:py-36">
       <div className="container-x">
         <SectionHead
           id="mis"

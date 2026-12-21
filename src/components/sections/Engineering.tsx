@@ -37,7 +37,7 @@ function ArchStrip() {
 export default function Engineering() {
   const items = byCategory("engineering");
   return (
-    <section id="engineering" aria-labelledby="engineering-title" className="glow-blue bg-bg py-24 md:py-36">
+    <section id="engineering" aria-labelledby="engineering-title" className="seam py-24 [--seam-x:30%] md:py-36">
       <div className="container-x">
         <SectionHead
           id="engineering"

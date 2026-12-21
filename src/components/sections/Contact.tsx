@@ -11,7 +11,7 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-line bg-bg-2">
+    <section id="contact" aria-labelledby="contact-title" className="seam bg-gradient-to-b from-transparent to-bg-2">
       <div aria-hidden className="bg-grid absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(50%_45%_at_15%_10%,rgba(54,125,235,0.18),transparent_70%),radial-gradient(30%_30%_at_90%_85%,rgba(232,135,69,0.08),transparent_70%)]" />
       <div className="container-x relative pb-10 pt-24 md:pt-36">

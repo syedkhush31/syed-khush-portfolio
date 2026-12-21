@@ -127,3 +127,47 @@ html[data-boot="off"] .boot {
     visibility: hidden;
   }
 }
+
+/* Hero: reserve room for the stacked 3D composition above the type (mirrors layoutFor in src/scenes/heroLayout.ts). */
+.hero-copy {
+  padding-top: calc(min(45vw, 240px) * 1.2 + 124px);
+}
+@media (min-width: 1200px) {
+  .hero-copy {
+    padding-top: 9rem;
+  }
+}
+.hero-stage {
+  touch-action: pan-y pinch-zoom;
+}
+
+/*
+ * Section seam: sections share one navy canvas. Each section opens with a soft pool of blue light that
+ * straddles the boundary with the section above, plus a fading hairline, so the page reads as one continuous space.
+ * Set --seam-x to move the light (e.g. [--seam-x:20%]).
+ */
+@utility seam {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    top: -12rem;
+    height: 32rem;
+    pointer-events: none;
+    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, rgb(54 125 235 / 0.1), transparent 72%);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(76rem, 92%);
+    height: 1px;
+    translate: -50% 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(101 165 255 / 0.22) var(--seam-x, 50%), transparent);
+  }
+}

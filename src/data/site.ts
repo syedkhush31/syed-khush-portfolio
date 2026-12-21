@@ -50,10 +50,11 @@ export const experience: Role[] = [
     period: "Dec 2025 – Mar 2026",
     stack: ["SQL", "Excel", "Power BI"],
     points: [
-      "Queried business datasets in SQL to filter, join and summarise data for reporting.",
-      "Cleaned and validated data: duplicates, missing values, format errors.",
-      "Calculated KPIs and prepared structured reports in Excel.",
-      "Built Power BI dashboards presenting results visually.",
+      "Wrote SQL queries to retrieve, join, filter and aggregate business data into reporting-ready tables.",
+      "Ran data-quality checks before analysis, finding duplicate records, missing values and inconsistent formats.",
+      "Prepared structured Excel reports, using formulas and aggregations to calculate the KPIs each report tracked.",
+      "Organised the reporting data and built Power BI dashboards that show trends and performance indicators at a glance.",
+      "Checked reported figures for consistency before results were presented.",
     ],
   },
   {
@@ -63,9 +64,11 @@ export const experience: Role[] = [
     period: "Feb 2025 – Oct 2025",
     stack: ["Python", "Git", "GitHub", "VS Code"],
     points: [
-      "Python programming and data handling through practical training.",
-      "Worked with JSON data and REST APIs.",
-      "Debugging in VS Code; version control with Git and GitHub.",
+      "Built Python fundamentals through hands-on coding exercises in a structured training programme.",
+      "Read, transformed and wrote structured JSON data in basic data-handling tasks.",
+      "Practised calling REST APIs and handling the request/response cycle in Python.",
+      "Debugged Python code in VS Code, tracing errors to their cause and fixing them.",
+      "Kept exercises under version control with Git and managed them in GitHub repositories.",
     ],
   },
 ];
@@ -135,13 +138,16 @@ export const skillClusters: { id: string; title: string; summary: string; skills
   },
 ];
 
-export const timeline = [
-  { date: "Dec 2022", title: "B.E. Computer Science begins", place: "AITM, Bhatkal" },
-  { date: "2025", title: "Python & AI Developer Trainee", place: "Golden Bird Education" },
-  { date: "Dec 2025", title: "Data Analytics Intern", place: "Procraft, Dubai (remote)" },
-  { date: "Jun 2026", title: "Graduated, CGPA 7.78", place: "AITM, Bhatkal" },
-  { date: "2026", title: "Moved to Riyadh", place: "Saudi Arabia" },
-  { date: "Nov 2026", title: "Misk × stc Data Analysis programme", place: "Virtual work experience" },
+export type MilestoneKind = "education" | "training" | "work" | "graduation" | "relocation" | "programme";
+
+/** `highlight` milestones get the orange accent on the journey timeline. */
+export const timeline: { date: string; title: string; place: string; kind: MilestoneKind; highlight?: boolean }[] = [
+  { date: "Dec 2022", title: "B.E. Computer Science begins", place: "AITM, Bhatkal", kind: "education" },
+  { date: "2025", title: "Python & AI Developer Trainee", place: "Golden Bird Education", kind: "training" },
+  { date: "Dec 2025", title: "Data Analytics Intern", place: "Procraft, Dubai (Remote)", kind: "work" },
+  { date: "Jun 2026", title: "Graduated, CGPA 7.78", place: "AITM, Bhatkal", kind: "graduation", highlight: true },
+  { date: "2026", title: "Moved to Riyadh", place: "Saudi Arabia", kind: "relocation" },
+  { date: "Nov 2026", title: "Misk × stc Data Analysis programme", place: "Virtual work experience", kind: "programme", highlight: true },
 ];
 
 /** Technologies orbiting the hero. `skill` is the Skills-section anchor they jump to. */
