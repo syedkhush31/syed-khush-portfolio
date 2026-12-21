@@ -43,11 +43,7 @@ Your job is to design, build, test and deploy my personal portfolio website, **o
    - Python programming and data handling through practical training.
    - Worked with JSON data and REST APIs.
    - Debugging in VS Code; version control with Git and GitHub.
-3. **Warehouse Supervisor** — Anfal Hyper Market, Karnataka, India · Feb 2024 – Jan 2025
-   - Led stock counts and inventory reconciliation against recorded stock.
-   - Maintained receiving, stock and dispatch records; monitored stock levels, expiry and returns.
-   - Supervised receiving, storage, picking, packing and dispatch; coordinated staff and enforced SOPs.
-   - (This is where my eye for data accuracy and reconciliation comes from — use it as a story point.)
+(Warehouse Supervisor role at Anfal Hyper Market is intentionally NOT featured on the website. Do not mention warehouse work anywhere on the site.)
 
 **Certifications:**
 - Data Analysis Virtual Work Experience — Misk Foundation and stc (November 2026)
@@ -140,27 +136,27 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: premium light, editorial — grey, blue and orange.** The site must feel like a bespoke high-end creative technology portfolio, not a generic white template.
+**Theme: premium dark, cinematic — deep midnight navy with blue and restrained orange.** The site must feel like a bespoke high-end technology portfolio, not a template.
 
 | Token | Value | Tailwind name |
 |---|---|---|
-| Main background | #F3F5F7 | `bg` |
-| White surface | #FFFFFF | `surface` |
-| Secondary surface | #DCE2E9 | `surface-2` |
-| Primary brand (deep slate blue) | #233B5D | `brand` |
-| Secondary blue (steel) | #3976B9 | `steel` |
-| Accent (burnt orange) | #E88745 | `signal` |
-| Primary text | #202936 | `ink` |
-| Muted text | #667085 | `muted` |
-| Borders | #D8DEE7 | `line` |
+| Main background | #0B1220 | `bg` |
+| Secondary background | #101A2B | `bg-2` |
+| Card background | #131F32 | `surface` |
+| Elevated surfaces | #1D2B40 | `surface-2` |
+| Borders | #293A52 | `line` |
+| Primary text | #F1F5FA | `ink` |
+| Secondary text | #A7B4C7 | `soft` |
+| Muted text (decorative only, low contrast) | #718096 | `muted` |
+| Primary blue | #367DEB | `brand` |
+| Bright blue | #65A5FF | `steel` |
+| Burnt orange | #E88745 | `signal` |
+| Soft orange | #F2A66F | `signal-soft` |
 
-- Grey and white dominate. Deep blue for important headings, navigation, buttons and major visual elements.
-- Steel blue for interactive states, charts and data visualisations.
-- Burnt orange sparingly: highlights, active indicators, small graphic details, important data points. Never body text on light backgrounds (contrast).
-- Blue and orange together in custom data visualisations and motion graphics.
-- Subtle colour transitions between sections. No excessive gradients, neon or glassmorphism; avoid generic corporate-dashboard looks.
-- The 3D hero uses metallic silver with slate/steel-blue and small burnt-orange elements against a light environment.
-- Dark sections may be used selectively for contrast (e.g. the analytics monitor or contact block), but the overall site stays light.
+- Deep navy backgrounds with subtle differences between sections (`bg` / `bg-2`), layered slate cards (`card` utility), soft blue lighting (`glow-blue`).
+- Blue for interactive elements and data; primary buttons are bright blue with dark text (white on #367DEB fails contrast). Orange only for small highlights, active indicators and key data points.
+- No pure black, purple gradients, excessive neon or glassmorphism, overly rounded generic cards.
+- The 3D hero uses metallic silver with blue and small burnt-orange elements against the dark navy environment.
 - Fonts: **Space Grotesk** (display headings), **Geist Sans** (body), **Geist Mono** (labels, terminal text, numbers).
 - Large editorial type, generous negative space, fine borders, controlled shadows, restrained glass.
 - Avoid: purple gradients, heavy glassmorphism, pill buttons everywhere, neon overload, emoji, fake stats, fake testimonials, fake logos, generic AI copy.
@@ -185,7 +181,7 @@ Scrambled characters resolve into **SYED KHUSH**, then the hero fades in. Skip b
 
 ### 03 · About
 Headline: "Engineering perspective. Analytical mindset."
-Write a short intro from my real story: CS engineering graduate → warehouse supervisor (where I learned stock reconciliation and why accurate data matters) → Python training → data analytics internship → now in Riyadh building dashboards and software.
+Write a short intro from my real story: CS engineering graduate → Python training → data analytics internship → technical skills and projects → now in Riyadh building dashboards and software.
 Facts panel: B.E. Computer Science (2026) · AITM Bhatkal · CGPA 7.78 · Riyadh · Available immediately · Languages.
 
 ### 04 · Skills network (Computer Networks–inspired)
@@ -219,10 +215,10 @@ A distinctive gallery for the 3 featured projects (large dashboard image, projec
 Case-study template (`/projects/[slug]`): business problem · dataset · data preparation · SQL/Python methodology (real snippets from the repos where possible) · dashboard screenshots · key findings · business implications · limitations · GitHub link · next/previous project.
 
 ### 08 · MIS & reporting
-For MIS/BI roles: an interactive dashboard preview — KPI tiles, target vs actual, daily/weekly/monthly toggle, a reconciliation check. Use sample data with a visible "Sample data" label. Tie it to my warehouse reconciliation and internship reporting work.
+For MIS/BI roles: an interactive dashboard preview — KPI tiles, target vs actual, daily/weekly/monthly toggle, a reconciliation check. Use sample data with a visible "Sample data" label. Tie it to my internship reporting and data-validation work.
 
 ### 09 · Journey timeline
-A line that draws as you scroll: B.E. Computer Science starts (Dec 2022) → Warehouse Supervisor (2024) → Python & AI Trainee (2025) → Data Analytics Intern, Procraft (Dec 2025) → Graduated, CGPA 7.78 (Jun 2026) → Moved to Riyadh (2026) → Misk × stc Data Analysis programme (Nov 2026).
+A line that draws as you scroll: B.E. Computer Science starts (Dec 2022) → Python & AI Trainee (2025) → Data Analytics Intern, Procraft (Dec 2025) → Graduated, CGPA 7.78 (Jun 2026) → Moved to Riyadh (2026) → Misk × stc Data Analysis programme (Nov 2026).
 
 ### 10 · Contact
 Headline: "Let's build something meaningful."

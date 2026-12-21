@@ -23,11 +23,11 @@ export default function MisPreview() {
   const max = Math.max(...d.series);
 
   return (
-    <div className="rounded-[20px] border border-line bg-surface p-5 shadow-[0_30px_80px_-50px_rgba(35,59,93,0.5)] md:p-7">
+    <div className="card p-5 md:p-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-display text-lg font-medium text-brand">Operations report</p>
-          <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11.5px] text-muted">
+          <p className="font-display text-lg font-medium text-ink">Operations report</p>
+          <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11.5px] text-soft">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-signal" />
             Sample data
           </p>
@@ -39,12 +39,12 @@ export default function MisPreview() {
               type="button"
               aria-pressed={period === p}
               onClick={() => setPeriod(p)}
-              className={`relative z-10 h-8 rounded-[7px] px-3 text-[13px] transition-colors ${period === p ? "text-white" : "text-muted hover:text-ink"}`}
+              className={`relative z-10 h-8 rounded-[7px] px-3 text-[13px] transition-colors ${period === p ? "text-bg" : "text-soft hover:text-ink"}`}
             >
               {period === p && (
                 <motion.span
                   layoutId="period-pill"
-                  className="absolute inset-0 -z-10 rounded-[7px] bg-brand"
+                  className="absolute inset-0 -z-10 rounded-[7px] bg-steel"
                   transition={{ type: "spring", stiffness: 420, damping: 36 }}
                 />
               )}
@@ -61,14 +61,14 @@ export default function MisPreview() {
           ["Stock accuracy", `${d.accuracy}%`],
         ].map(([k, v]) => (
           <div key={k} className="bg-surface p-3 md:p-4">
-            <dt className="font-mono text-[11px] leading-tight text-muted">{k}</dt>
+            <dt className="font-mono text-[11px] leading-tight text-soft">{k}</dt>
             <dd className="mt-2 font-display text-xl font-medium tabular-nums text-ink md:text-2xl">{v}</dd>
           </div>
         ))}
       </dl>
 
       <div className="mt-6">
-        <div className="flex justify-between font-mono text-[11.5px] text-muted">
+        <div className="flex justify-between font-mono text-[11.5px] text-soft">
           <span>Actual vs target</span>
           <span>
             {d.orders.toLocaleString("en-US")} / {d.target.toLocaleString("en-US")}
@@ -99,22 +99,22 @@ export default function MisPreview() {
         <div className="flex items-center justify-between gap-3">
           <p className="font-display font-medium text-ink">Reconciliation check</p>
           <span
-            className={`rounded-[6px] px-2 py-1 font-mono text-[11px] ${within ? "bg-steel/10 text-steel" : "bg-signal/15 text-[#9a4a14]"}`}
+            className={`rounded-[6px] px-2 py-1 font-mono text-[11px] ${within ? "bg-steel/10 text-steel" : "bg-signal/15 text-signal-soft"}`}
           >
             {within ? "Within tolerance" : "Investigate"}
           </span>
         </div>
         <dl className="mt-3 grid grid-cols-3 gap-3 font-mono text-[12px]">
           <div>
-            <dt className="text-muted">System</dt>
+            <dt className="text-soft">System</dt>
             <dd className="mt-1 tabular-nums text-ink">{d.system.toLocaleString("en-US")}</dd>
           </div>
           <div>
-            <dt className="text-muted">Physical</dt>
+            <dt className="text-soft">Physical</dt>
             <dd className="mt-1 tabular-nums text-ink">{d.physical.toLocaleString("en-US")}</dd>
           </div>
           <div>
-            <dt className="text-muted">Variance</dt>
+            <dt className="text-soft">Variance</dt>
             <dd className="mt-1 tabular-nums text-ink">
               {variance} ({variancePct.toFixed(2)}%)
             </dd>

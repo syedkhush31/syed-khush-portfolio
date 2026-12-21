@@ -12,7 +12,7 @@ function ArchStrip() {
           <div key={l} className="flex flex-1 items-center last:flex-none">
             <span
               className={`whitespace-nowrap rounded-[8px] border px-2.5 py-2 font-mono text-[11px] md:px-3 md:text-[12px] ${
-                i === layers.length - 1 ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink"
+                i === layers.length - 1 ? "border-steel bg-steel text-bg" : "border-line bg-surface text-ink"
               }`}
             >
               {l}
@@ -25,7 +25,7 @@ function ArchStrip() {
           </div>
         ))}
       </div>
-      <div aria-hidden className="mt-3 flex items-center gap-2 font-mono text-[11px] text-muted">
+      <div aria-hidden className="mt-3 flex items-center gap-2 font-mono text-[11px] text-soft">
         <span className="h-px flex-1 bg-signal/60" />
         <span className="h-[7px] w-[7px] rounded-full bg-signal" />
         response
@@ -37,7 +37,7 @@ function ArchStrip() {
 export default function Engineering() {
   const items = byCategory("engineering");
   return (
-    <section id="engineering" aria-labelledby="engineering-title" className="bg-bg py-24 md:py-36">
+    <section id="engineering" aria-labelledby="engineering-title" className="glow-blue bg-bg py-24 md:py-36">
       <div className="container-x">
         <SectionHead
           id="engineering"
@@ -51,16 +51,16 @@ export default function Engineering() {
             <article
               key={p.slug}
               id={`project-${p.slug}`}
-              className="group flex scroll-mt-24 flex-col rounded-[20px] border border-line bg-surface p-6 transition-[border-color,box-shadow] duration-500 hover:border-steel/50 hover:shadow-[0_24px_60px_-36px_rgba(35,59,93,0.45)] md:p-9"
+              className="group flex scroll-mt-24 flex-col card p-6 transition-[border-color,box-shadow] duration-500 hover:border-brand/60 hover:shadow-[0_30px_70px_-40px_rgba(54,125,235,0.35)] md:p-9"
             >
-              <p className="font-mono text-[12px] text-muted">System {i + 1} of {items.length}</p>
-              <h3 className="mt-3 max-w-[18ch] font-display text-[1.9rem] font-medium leading-[1.05] tracking-tight text-brand md:text-[2.3rem]">
+              <p className="font-mono text-[12px] text-soft">System {i + 1} of {items.length}</p>
+              <h3 className="mt-3 max-w-[18ch] font-display text-[1.9rem] font-medium leading-[1.05] tracking-tight text-ink md:text-[2.3rem]">
                 {p.title}
               </h3>
               <div className="mt-7">
                 <ArchStrip />
               </div>
-              <ul className="mt-7 space-y-3 text-[15.5px] leading-relaxed text-ink/80">
+              <ul className="mt-7 space-y-3 text-[15.5px] leading-relaxed text-soft">
                 {p.highlights.map((h) => (
                   <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-signal">
                     {h}

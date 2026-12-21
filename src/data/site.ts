@@ -39,7 +39,6 @@ export type Role = {
   period: string;
   stack?: string[];
   points: string[];
-  note?: string;
 };
 
 export const experience: Role[] = [
@@ -67,18 +66,6 @@ export const experience: Role[] = [
       "Worked with JSON data and REST APIs.",
       "Debugging in VS Code; version control with Git and GitHub.",
     ],
-  },
-  {
-    title: "Warehouse Supervisor",
-    org: "Anfal Hyper Market",
-    place: "Karnataka, India",
-    period: "Feb 2024 – Jan 2025",
-    points: [
-      "Led stock counts and inventory reconciliation against recorded stock.",
-      "Maintained receiving, stock and dispatch records; monitored stock levels, expiry and returns.",
-      "Supervised receiving, storage, picking, packing and dispatch; coordinated staff and enforced SOPs.",
-    ],
-    note: "Where my eye for data accuracy started: every count had to match the record.",
   },
 ];
 
@@ -145,7 +132,6 @@ export const skillClusters: { id: string; title: string; summary: string; skills
 
 export const timeline = [
   { date: "Dec 2022", title: "B.E. Computer Science begins", place: "AITM, Bhatkal" },
-  { date: "2024", title: "Warehouse Supervisor", place: "Anfal Hyper Market" },
   { date: "2025", title: "Python & AI Developer Trainee", place: "Golden Bird Education" },
   { date: "Dec 2025", title: "Data Analytics Intern", place: "Procraft, Dubai (remote)" },
   { date: "Jun 2026", title: "Graduated, CGPA 7.78", place: "AITM, Bhatkal" },

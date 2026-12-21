@@ -51,8 +51,8 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
         }`}
       >
         <nav aria-label="Primary" className="container-x pt-3">
-          <div className="flex h-14 items-center justify-between gap-6 rounded-[14px] border border-line/80 bg-surface/85 pl-5 pr-2 shadow-[0_1px_0_rgba(32,41,54,0.04),0_14px_34px_-20px_rgba(35,59,93,0.35)] backdrop-blur-md">
-            <a href="#home" className="font-display text-[15px] font-bold tracking-tight text-brand" onClick={() => setOpen(false)}>
+          <div className="flex h-14 items-center justify-between gap-6 rounded-[14px] border border-line bg-bg-2/80 pl-5 pr-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_18px_40px_-22px_rgba(0,0,0,0.8)] backdrop-blur-md">
+            <a href="#home" className="font-display text-[15px] font-bold tracking-tight text-ink" onClick={() => setOpen(false)}>
               DATA<span className="text-signal">{"//"}</span>MIND
             </a>
 
@@ -63,7 +63,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                     href={`#${id}`}
                     aria-current={active === id ? "true" : undefined}
                     className={`relative block px-3 py-2 text-sm transition-colors ${
-                      active === id ? "text-brand" : "text-muted hover:text-brand"
+                      active === id ? "text-ink" : "text-soft hover:text-steel"
                     }`}
                   >
                     {label}
@@ -85,7 +85,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                 <a
                   href={profile.cv}
                   download
-                  className="hidden h-10 items-center rounded-[10px] bg-brand px-4 text-sm font-medium text-white transition-colors hover:bg-steel sm:inline-flex"
+                  className="hidden h-10 items-center rounded-[10px] bg-steel px-4 text-sm font-medium text-bg transition-colors hover:bg-ink sm:inline-flex"
                 >
                   Download CV
                 </a>
@@ -96,7 +96,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="grid h-10 w-10 place-items-center rounded-[10px] text-brand hover:bg-bg lg:hidden"
+                className="grid h-10 w-10 place-items-center rounded-[10px] text-ink hover:bg-surface-2 lg:hidden"
               >
                 <span className="relative block h-3 w-5">
                   <span className={`absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-300 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
@@ -131,7 +131,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                     href={`#${id}`}
                     onClick={() => setOpen(false)}
                     className={`flex items-center justify-between py-4 font-display text-[2.4rem] font-medium leading-none tracking-tight ${
-                      active === id ? "text-brand" : "text-ink/70"
+                      active === id ? "text-ink" : "text-soft"
                     }`}
                   >
                     {label}
@@ -142,11 +142,11 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
             </ul>
             <div className="container-x mt-8 flex flex-wrap gap-3 pb-10">
               {hasCV && (
-                <a href={profile.cv} download className="inline-flex h-12 items-center rounded-[10px] bg-brand px-5 font-medium text-white">
+                <a href={profile.cv} download className="inline-flex h-12 items-center rounded-[10px] bg-steel px-5 font-medium text-bg">
                   Download CV
                 </a>
               )}
-              <a href={`mailto:${profile.email}`} className="inline-flex h-12 items-center rounded-[10px] border border-brand/25 px-5 font-medium text-brand">
+              <a href={`mailto:${profile.email}`} className="inline-flex h-12 items-center rounded-[10px] border border-line px-5 font-medium text-ink">
                 Email me
               </a>
             </div>
