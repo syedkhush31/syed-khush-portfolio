@@ -1,7 +1,7 @@
 /*
  * Faint, decorative chart drawings (line + area, bars, donut, scatter) set into a section's corner,
- * like figures left on a drafting table. Illustrative shapes only: no numbers, hidden from assistive tech
- * and on small screens.
+ * like figures left on a drafting table. Illustrative shapes only: no numbers, hidden from assistive tech;
+ * on phones they sit smaller and lighter behind the section heading.
  */
 const INK = "#9aa8d8";
 
@@ -52,7 +52,7 @@ export default function ChartBackdrop({ variant = "line", side = "right" }: { va
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute top-16 -z-10 hidden w-[min(42vw,560px)] opacity-100 md:block ${side === "right" ? "-right-10" : "-left-10"} [mask-image:radial-gradient(closest-side,black_65%,transparent)]`}
+      className={`pointer-events-none absolute top-6 -z-10 w-[78vw] opacity-60 md:top-16 md:w-[min(42vw,560px)] md:opacity-100 ${side === "right" ? "-right-16 md:-right-10" : "-left-16 md:-left-10"} [mask-image:radial-gradient(closest-side,black_65%,transparent)]`}
     >
       {variant === "line" ? <LineArea /> : <BarsDonut />}
     </div>
