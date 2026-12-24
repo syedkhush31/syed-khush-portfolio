@@ -49,8 +49,8 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
         </div>
       </div>
 
-      {/* The 3D dashboard, faded into the page at top and bottom */}
-      <div className="relative -mt-10 h-[clamp(320px,56svh,440px)] md:h-[min(62svh,620px)] md:min-h-[340px] [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)] md:-mt-16">
+      {/* The living chart: the 3D terrain, faded into the page at top and bottom */}
+      <div className="relative -mt-10 h-[min(62svh,620px)] min-h-[340px] [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)] md:-mt-16">
         <HeroCanvas />
 
         <figure className="float-slow absolute left-[6%] top-[34%] hidden w-60 rounded-2xl border border-white bg-white/80 p-4 text-left shadow-[0_18px_40px_-18px_rgba(16,24,40,0.25)] backdrop-blur-md xl:block 2xl:left-[12%]">
@@ -70,7 +70,7 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
       </div>
 
       <p className="relative z-10 -mt-6 mb-8 hidden text-center text-[12.5px] font-medium text-muted [@media(pointer:coarse)]:block">
-        Tap to separate the layers, swipe sideways to turn
+        Tap the chart for a ripple, swipe sideways to spin it
       </p>
       <div className="container-x relative z-10 pb-16 md:pb-24">
         <p className="text-center text-[13px] font-medium text-muted">Tools I work with every day</p>
