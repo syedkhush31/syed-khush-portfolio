@@ -49,7 +49,7 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
         </div>
       </div>
 
-      {/* The living chart: a 3D cloud of data points that morphs between chart forms */}
+      {/* The living chart: glossy 3D blocks that rebuild themselves into one chart after another */}
       <div className="relative -mt-10 h-[min(62svh,620px)] min-h-[340px] md:-mt-16">
         <HeroCanvas />
 

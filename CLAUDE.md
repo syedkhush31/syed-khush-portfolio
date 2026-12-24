@@ -136,7 +136,7 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: Daylight Studio — bright white page with soft sky and peach daylight washes, graphite type (#101828), one ultramarine accent (#3B4EE8), coral (#C2461F / #FF8A65) for small highlights. The hero is a 3D cloud of data points that morphs between raw data, a bar chart, a trend surface and a donut; the cursor parts it, tap or the chips switch form. Motion kept minimal: Lenis smooth scroll, the chart, one travelling request packet, the timeline draw.**
+**Theme: Daylight Studio — bright white page with soft sky and peach daylight washes, graphite type (#101828), one ultramarine accent (#3B4EE8), coral (#C2461F / #FF8A65) for small highlights. The hero is a set of glossy 3D blocks that rebuild themselves from scattered raw data into a bar chart, a 3D trend line and a segmented donut, on a loop; tap moves to the next. Motion kept minimal: Lenis smooth scroll, the chart, one travelling request packet, the timeline draw.**
 
 | Token | Value | Tailwind name |
 |---|---|---|
