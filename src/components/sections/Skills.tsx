@@ -12,7 +12,7 @@ function Cluster({ c, className = "", compact = false }: { c: SkillCluster; clas
   return (
     <article className={`card ${compact ? "p-6 md:p-7" : "p-6 md:p-9"} ${className}`}>
       <div className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-        <h3 className={`font-display font-medium tracking-tight text-ink ${compact ? "text-xl md:text-[1.45rem]" : "text-2xl md:text-[1.9rem]"}`}>{c.title}</h3>
+        <h3 className={`font-display font-bold tracking-[-0.025em] text-ink ${compact ? "text-xl md:text-[1.45rem]" : "text-2xl md:text-[1.9rem]"}`}>{c.title}</h3>
         <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${toneDot[c.tone]}`} />
       </div>
       <p className="mt-3 text-[15px] text-soft">{c.summary}</p>
@@ -26,7 +26,7 @@ function Cluster({ c, className = "", compact = false }: { c: SkillCluster; clas
               id={`skill-${s.id}`}
               className={`-mx-3 scroll-mt-28 rounded-[8px] border-t border-line px-3 transition-colors duration-700 first:border-t-0 target:bg-surface-2/70 ${compact ? "py-3.5" : "py-5"}`}
             >
-              <p className={`font-display font-medium tracking-tight text-ink ${compact ? "text-[1.05rem]" : "text-xl"}`}>{s.name}</p>
+              <p className={`font-display font-bold tracking-[-0.025em] text-ink ${compact ? "text-[1.05rem]" : "text-xl"}`}>{s.name}</p>
               {!compact && <p className="mt-1 text-[15px] text-soft">{s.summary}</p>}
               <dl className="mt-2 space-y-1.5 text-[14px] leading-relaxed">
                 {s.groups.map((g) => (
@@ -60,7 +60,7 @@ function Cluster({ c, className = "", compact = false }: { c: SkillCluster; clas
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="seam py-24 [--seam-x:78%] md:py-36">
+    <section id="skills" aria-labelledby="skills-title" className="bg-bg-2 py-24 md:py-36">
       <div className="container-x">
         <SectionHead
           id="skills"

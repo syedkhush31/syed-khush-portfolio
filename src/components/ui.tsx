@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Section heading: a small mono marker with an orange tick, then a large display headline. */
+/** Section heading: a small accent pill naming the section, then a large display headline and an optional intro. */
 export function SectionHead({
   id,
   marker,
@@ -13,29 +13,25 @@ export function SectionHead({
   intro?: ReactNode;
 }) {
   return (
-    <header className="grid gap-6 md:grid-cols-12 md:gap-8">
-      <p className="flex items-center gap-3 font-mono text-[13px] text-soft md:col-span-3 md:pt-3">
-        <span aria-hidden className="h-[7px] w-[7px] bg-tech-soft" />
+    <header className="max-w-4xl">
+      <p className="inline-flex h-8 items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.06] px-3.5 text-[13px] font-medium text-accent">
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
         {marker}
       </p>
-      <div className="md:col-span-9">
-        <h2
-          id={`${id}-title`}
-          className="max-w-[22ch] text-balance font-display text-[clamp(2.4rem,5.8vw,5.25rem)] font-normal leading-[0.98] tracking-[-0.02em] text-ink"
-        >
-          {title}
-        </h2>
-        {intro && (
-          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-soft md:text-xl">{intro}</p>
-        )}
-      </div>
+      <h2
+        id={`${id}-title`}
+        className="mt-6 text-balance font-display text-[clamp(2.3rem,5vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink"
+      >
+        {title}
+      </h2>
+      {intro && <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-soft md:text-xl">{intro}</p>}
     </header>
   );
 }
 
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex h-7 items-center rounded-[6px] border border-line bg-bg-2 px-2.5 font-mono text-[12px] text-soft">
+    <span className="inline-flex h-7 items-center rounded-full border border-line bg-surface-2 px-3 text-[12.5px] font-medium text-soft">
       {children}
     </span>
   );

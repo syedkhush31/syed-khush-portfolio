@@ -12,70 +12,71 @@ export default function About() {
   ];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="seam py-24 [--seam-x:22%] md:py-36">
+    <section id="about" aria-labelledby="about-title" className="py-24 md:py-36">
       <div className="container-x">
-        <SectionHead id="about" marker="About" title="Engineering perspective. Analytical mindset." />
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <SectionHead id="about" marker="About" title="Engineering perspective. Analytical mindset." />
+              <dl className="mt-10 grid grid-cols-2 gap-3">
+                {facts.map(([k, v]) => (
+                  <div key={k} className={`rounded-2xl border border-line bg-bg-2 p-4 ${k === "Languages" ? "col-span-2" : ""}`}>
+                    <dt className="text-[12.5px] font-medium text-muted">{k}</dt>
+                    <dd className={`mt-1 font-display font-bold tracking-[-0.02em] text-ink ${k === "CGPA" ? "text-2xl text-accent" : "text-[15.5px]"}`}>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
 
-        <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-8">
-          <div className="space-y-5 text-lg leading-relaxed text-soft md:col-span-7 lg:col-span-6 lg:col-start-4">
-            <p>
+          <div className="lg:col-span-7 lg:pt-14">
+            <p className="font-display text-[clamp(1.35rem,2.2vw,1.75rem)] font-semibold leading-[1.4] tracking-[-0.015em] text-ink">
               I&apos;m a Computer Science graduate of the Anjuman Institute of Technology and Management, Bhatkal (June 2026, CGPA
               7.78/10), and my work sits between two disciplines: analysing business data and engineering the software that handles it.
             </p>
-            <p>
-              My technical foundation began with a Python and AI developer traineeship at Golden Bird Education, where structured
-              exercises covered JSON data handling, REST API integration, debugging and version control. A data analytics internship
-              with Procraft, Dubai, then put that foundation to practical use: retrieving data with SQL, checking its quality,
-              calculating KPIs in Excel and presenting results in Power BI.
-            </p>
-            <p>
-              Alongside those roles I build full-stack applications in React, Node.js, Express and MySQL, and complete independent
-              analytics projects that take a dataset from preparation through analysis to a clear, evidence-based finding.
-            </p>
-            <p className="text-ink">I&apos;m now based in Riyadh and available to join immediately.</p>
-          </div>
+            <div className="mt-8 space-y-5 text-lg leading-relaxed text-soft">
+              <p>
+                My technical foundation began with a Python and AI developer traineeship at Golden Bird Education, where structured
+                exercises covered JSON data handling, REST API integration, debugging and version control. A data analytics internship
+                with Procraft, Dubai, then put that foundation to practical use: retrieving data with SQL, checking its quality,
+                calculating KPIs in Excel and presenting results in Power BI.
+              </p>
+              <p>
+                Alongside those roles I build full-stack applications in React, Node.js, Express and MySQL, and complete independent
+                analytics projects that take a dataset from preparation through analysis to a clear, evidence-based finding.
+              </p>
+              <p className="font-medium text-ink">I&apos;m now based in Riyadh and available to join immediately.</p>
+            </div>
 
-          <dl className="self-start border-t border-tech-soft md:col-span-5 lg:col-span-3">
-            {facts.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 border-b border-line py-3.5">
-                <dt className="font-mono text-[12px] text-soft">{k}</dt>
-                <dd className="min-w-0 text-[15px] text-ink">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="mt-24 md:mt-32">
-          <h3 className="font-display text-2xl font-medium tracking-tight text-ink md:text-3xl">Experience</h3>
-          <ol className="mt-8 border-t border-line">
-            {experience.map((r) => (
-              <li key={r.title} className="grid gap-4 border-b border-line py-9 md:grid-cols-12 md:gap-8 md:py-12">
-                <p className="font-mono text-[13px] text-soft md:col-span-3">{r.period}</p>
-                <div className="md:col-span-4">
-                  <p className="font-display text-[1.6rem] font-medium leading-tight tracking-tight text-ink">{r.title}</p>
-                  <p className="mt-1.5 text-soft">
+            <h3 className="mt-16 font-display text-2xl font-extrabold tracking-[-0.03em] text-ink md:text-3xl">Experience</h3>
+            <ol className="mt-6 space-y-4">
+              {experience.map((r) => (
+                <li key={r.title} className="card p-6 md:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <p className="font-display text-[1.35rem] font-bold tracking-[-0.02em] text-ink">{r.title}</p>
+                    <p className="text-[13.5px] font-medium text-accent">{r.period}</p>
+                  </div>
+                  <p className="mt-1 text-soft">
                     {r.org} · {r.place}
                   </p>
+                  <ul className="mt-5 space-y-2 text-[15.5px] leading-relaxed text-soft">
+                    {r.points.map((p) => (
+                      <li key={p} className="relative pl-5 before:absolute before:left-0 before:top-[0.62em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent/60">
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
                   {r.stack && (
-                    <div className="mt-4 flex flex-wrap gap-1.5">
+                    <div className="mt-5 flex flex-wrap gap-1.5">
                       {r.stack.map((s) => (
                         <Tag key={s}>{s}</Tag>
                       ))}
                     </div>
                   )}
-                </div>
-                <div className="md:col-span-5">
-                  <ul className="space-y-2.5 text-[15.5px] leading-relaxed text-soft">
-                    {r.points.map((p) => (
-                      <li key={p} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-tech-soft/70">
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

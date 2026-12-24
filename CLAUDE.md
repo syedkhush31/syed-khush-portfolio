@@ -136,7 +136,7 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: Midnight & Champagne — deep navy (#0F1A2A), ivory type (#F2EDE4), one soft champagne gold (#C8A96B) for action and emphasis, pale steel blue (#A9BEDC) for technical detail. The 3D hero is recoloured to match (champagne-metal core, gold rings and lines, ivory nodes, navy logo plates with gold rims). Motion kept minimal: Lenis smooth scroll, the 3D hero, the timeline draw.**
+**Theme: Daylight Studio — bright white page with soft sky and peach daylight washes, graphite type (#101828), one ultramarine accent (#3B4EE8), coral (#C2461F / #FF8A65) for small highlights. The hero is a 3D data terrain: a field of soft bars that ripples and rises under the cursor. Motion kept minimal: Lenis smooth scroll, the terrain, one travelling request packet, the timeline draw.**
 
 | Token | Value | Tailwind name |
 |---|---|---|
@@ -161,7 +161,7 @@ Rules:
 - Blue for interactive elements and data; primary buttons are bright blue with dark text (white on #367DEB fails contrast). Orange only for small highlights, active indicators and key data points.
 - No pure black, purple gradients, excessive neon or glassmorphism, overly rounded generic cards.
 - The 3D hero uses metallic silver with blue and small burnt-orange elements against the dark navy environment.
-- Fonts: **Newsreader** serif (display headings), **Geist Sans** (body), **Geist Mono** (labels, terminal text, numbers).
+- Fonts: **Plus Jakarta Sans** extrabold (display headings), **Geist Sans** (body), **Geist Mono** (terminal text).
 - Large editorial type, generous negative space, fine borders, controlled shadows, restrained glass.
 - Avoid: purple gradients, heavy glassmorphism, pill buttons everywhere, neon overload, emoji, fake stats, fake testimonials, fake logos, generic AI copy.
 

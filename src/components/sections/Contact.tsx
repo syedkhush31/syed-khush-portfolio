@@ -3,7 +3,6 @@ import RiyadhTime from "@/components/RiyadhTime";
 
 export default function Contact({ hasCV }: { hasCV: boolean }) {
   const rows = [
-    { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     { label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
     { label: "LinkedIn", value: "linkedin.com/in/syedkhush", href: profile.linkedin, external: true },
     { label: "GitHub", value: "github.com/syedkhush31", href: profile.github, external: true },
@@ -11,51 +10,56 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="seam relative overflow-hidden bg-gradient-to-b from-transparent to-bg-2">
-      <div aria-hidden className="bg-grid absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(45%_45%_at_15%_15%,color-mix(in_srgb,var(--color-accent)_5%,transparent),transparent_70%),radial-gradient(30%_35%_at_85%_80%,color-mix(in_srgb,var(--color-tech)_4%,transparent),transparent_70%)]" />
-      <div className="container-x relative pb-8 pt-20 md:pt-28">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
-            <p className="flex items-center gap-3 font-mono text-[13px] text-soft">
-              <span aria-hidden className="h-[7px] w-[7px] bg-accent" />
-              Contact
-            </p>
-            <h2 id="contact-title" className="mt-5 max-w-[13ch] font-display text-[clamp(2.6rem,6vw,5.5rem)] font-normal leading-[0.95] tracking-[-0.02em] text-ink">
-              Let&apos;s build something meaningful.
-            </h2>
-            <p className="mt-5 max-w-[46ch] leading-relaxed text-soft md:text-lg">
-              Open to Data Analyst, MIS, Business Intelligence and Software Engineering roles in Riyadh and across the GCC. Based in Riyadh and available to join immediately.
-            </p>
-            <a
-              href={`mailto:${profile.email}`}
-              className="mt-7 inline-flex h-11 items-center rounded-[8px] bg-accent px-5 font-medium text-bg transition-colors duration-300 hover:bg-ink"
-            >
-              Email me
-            </a>
-          </div>
-
-          <ul className="self-end overflow-hidden rounded-[6px] border border-line bg-surface/80 lg:col-span-6 lg:col-start-7">
-            {rows.map((r) => (
-              <li key={r.label} className="border-b border-line last:border-b-0">
-                <a
-                  href={r.href}
-                  {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  {...("download" in r ? { download: true } : {})}
-                  className="group grid min-h-[52px] grid-cols-[4.75rem_1fr_auto] items-center gap-3 px-4 py-2.5 transition-colors duration-300 hover:bg-surface-2 sm:px-5"
-                >
-                  <span className="font-mono text-[11.5px] text-soft">{r.label}</span>
-                  <span className="min-w-0 truncate text-[15px] text-ink">{r.value}</span>
-                  <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 text-tech-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                    <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
+    <section id="contact" aria-labelledby="contact-title" className="daylight relative overflow-hidden">
+      <div className="container-x pb-8 pt-24 md:pt-36">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="inline-flex h-8 items-center gap-2 rounded-full border border-accent/20 bg-white/70 px-3.5 text-[13px] font-medium text-accent">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+            Contact
+          </p>
+          <h2 id="contact-title" className="mt-6 text-balance font-display text-[clamp(2.6rem,7vw,6rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-ink">
+            Let&apos;s build something meaningful.
+          </h2>
+          <p className="mx-auto mt-6 max-w-[52ch] text-lg leading-relaxed text-soft">
+            Hiring for a Data Analyst, MIS, BI or software role in Riyadh or the GCC? I&apos;d be glad to talk. Based in Riyadh and
+            available to join immediately.
+          </p>
+          <a
+            href={`mailto:${profile.email}`}
+            className="group mt-10 inline-flex max-w-full items-center gap-3 rounded-full bg-ink py-3 pl-6 pr-3 font-display text-[clamp(1rem,2.6vw,1.6rem)] font-bold tracking-[-0.02em] text-bg shadow-[0_18px_40px_-18px_rgba(16,24,40,0.6)] transition-colors duration-300 hover:bg-accent"
+          >
+            <span className="truncate">{profile.email}</span>
+            <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5 md:h-12 md:w-12">
+              <svg viewBox="0 0 12 12" className="h-3.5 w-3.5">
+                <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </span>
+          </a>
         </div>
 
-        <footer className="mt-14 flex flex-wrap justify-between gap-4 border-t border-line pt-5 font-mono text-[12px] text-soft md:mt-20">
+        <ul className="mx-auto mt-14 grid max-w-4xl gap-3 sm:grid-cols-2">
+          {rows.map((r) => (
+            <li key={r.label}>
+              <a
+                href={r.href}
+                {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                {...("download" in r ? { download: true } : {})}
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-white bg-white/75 px-5 py-4 backdrop-blur transition-colors duration-300 hover:border-accent/30"
+              >
+                <span className="min-w-0">
+                  <span className="block text-[12.5px] font-medium text-muted">{r.label}</span>
+                  <span className="block truncate font-medium text-ink">{r.value}</span>
+                </span>
+                <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                  <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                </svg>
+                {r.external && <span className="sr-only">(opens in a new tab)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <footer className="mt-20 flex flex-wrap justify-between gap-4 border-t border-line/80 pt-6 text-[13px] text-muted md:mt-28">
           <span>© 2026 Syed Khush</span>
           <RiyadhTime />
         </footer>

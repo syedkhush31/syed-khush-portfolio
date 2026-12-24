@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Midnight & Champagne: deep navy, ivory type and one soft champagne gold for action and emphasis;
-     a pale steel blue carries technical and data detail. The 3D hero uses the same ivory and gold.
+  /* Daylight Studio: a bright, airy light theme. Near-white page and cool mist bands, graphite type,
+     one ultramarine accent for action and data, and a warm coral for small highlights only.
      All text pairs >= 4.5:1. */
-  --color-bg: #0f1a2a;
-  --color-bg-2: #122033;
-  --color-section: #14233a;
-  --color-surface: #16243b;
-  --color-surface-2: #1d2d48;
-  --color-line: #2a3a55;
-  --color-ink: #f2ede4;
-  --color-soft: #b9b4a9;
-  --color-muted: #8e8d88;
-  --color-accent: #c8a96b;
-  --color-accent-soft: #dcc394;
-  --color-tech: #a9bedc;
-  --color-tech-soft: #a9bedc;
+  --color-bg: #fcfcfd;
+  --color-bg-2: #f3f5f9;
+  --color-section: #eef1f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #f6f7fb;
+  --color-line: #e4e7ee;
+  --color-ink: #101828;
+  --color-soft: #475467;
+  --color-muted: #667085;
+  --color-accent: #3b4ee8;
+  --color-accent-soft: #6b7bf0;
+  --color-tech: #c2461f;
+  --color-tech-soft: #c2461f;
 
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -30,7 +30,7 @@
     scroll-padding-top: 5rem;
   }
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background: var(--color-bg);
   }
   body {
@@ -78,8 +78,8 @@
 @utility card {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 10px;
-  box-shadow: inset 0 1px 0 rgb(242 237 228 / 0.04), 0 20px 40px -28px rgb(0 0 0 / 0.6);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 16px 40px -24px rgb(16 24 40 / 0.14);
 }
 
 /* Soft directional light used behind key sections */
@@ -132,18 +132,6 @@ html[data-boot="off"] .boot {
   }
 }
 
-/* Hero: reserve room for the stacked 3D composition above the type (mirrors layoutFor in src/scenes/heroLayout.ts). */
-.hero-copy {
-  padding-top: calc(min(45vw, 240px, 34svh) * 1.2 + 92px);
-}
-@media (min-width: 1200px) {
-  .hero-copy {
-    padding-top: 9rem;
-  }
-}
-.hero-stage {
-  -webkit-tap-highlight-color: transparent;
-}
 
 /*
  * Section seam: sections share one canvas. Each section opens with a faint pool of warm light that
@@ -153,27 +141,6 @@ html[data-boot="off"] .boot {
 @utility seam {
   position: relative;
   isolation: isolate;
-  &::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset-inline: 0;
-    top: -12rem;
-    height: 32rem;
-    pointer-events: none;
-    background: radial-gradient(45% 50% at var(--seam-x, 50%) 50%, color-mix(in srgb, var(--color-ink) 2.5%, transparent), transparent 72%);
-  }
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: min(76rem, 92%);
-    height: 1px;
-    translate: -50% 0;
-    pointer-events: none;
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 30%, transparent) var(--seam-x, 50%), transparent);
-  }
 }
 
 /* ---------- Journey timeline (driven by --p and data-on from JourneyTimeline.tsx) ---------- */
@@ -211,5 +178,56 @@ html[data-boot="off"] .boot {
   to {
     transform: scale(2.1);
     opacity: 0;
+  }
+}
+
+/* Soft daylight wash used behind the hero and contact: sky blue and a touch of peach on white. */
+@utility daylight {
+  background:
+    radial-gradient(60% 55% at 18% 8%, rgb(186 205 255 / 0.55), transparent 70%),
+    radial-gradient(45% 45% at 88% 18%, rgb(255 214 196 / 0.55), transparent 70%),
+    radial-gradient(70% 60% at 50% 100%, rgb(214 226 255 / 0.6), transparent 70%),
+    var(--color-bg);
+}
+.float-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+.float-slower {
+  animation: float-y 9s ease-in-out -3s infinite;
+}
+@keyframes float-y {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-slow,
+  .float-slower {
+    animation: none;
+  }
+}
+
+/* Engineering strip: one request packet out to the database and back */
+.packet {
+  animation: packet 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes packet {
+  0%,
+  8% {
+    left: 12.5%;
+  }
+  46%,
+  58% {
+    left: 87.5%;
+  }
+  96%,
+  100% {
+    left: 12.5%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .packet {
+    animation: none;
+    left: 87.5%;
   }
 }

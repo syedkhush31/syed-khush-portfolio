@@ -3,27 +3,26 @@ import { ExternalLink, SectionHead, Tag } from "@/components/ui";
 
 const layers = ["Browser", "React", "Express", "MySQL"];
 
-/** Architecture strip, typeset like a journal figure: a request rail through four layers, a dashed response back. */
+/** Architecture strip: four layers as chips on a rail, with one request packet travelling out to MySQL and back. */
 function ArchStrip() {
   return (
     <figure
-      className="border-y border-line py-5"
+      className="rounded-2xl border border-line bg-bg-2/70 p-3 sm:p-4"
       role="img"
       aria-label="Architecture: Browser to React to Express API to MySQL, and a response back"
     >
-      <ol className="relative grid grid-cols-4">
-        {/* Rail runs node to node: from the first column's start to the last column's start. */}
-        <span aria-hidden className="absolute left-0 top-[3px] h-px w-3/4 bg-tech/60" />
+      <ol className="relative grid grid-cols-4 gap-2">
+        <span aria-hidden className="absolute inset-x-[12.5%] top-1/2 h-px bg-accent/25" />
+        <span aria-hidden className="packet absolute top-1/2 z-20 -ml-1 -mt-1 h-2 w-2 rounded-full bg-accent shadow-[0_0_0_4px_rgba(59,78,232,0.15)]" />
         {layers.map((l, i) => {
           const last = i === layers.length - 1;
           return (
-            <li key={l} className="relative min-w-0 pr-2">
-              <span
-                aria-hidden
-                className={`block h-[7px] w-[7px] border ${last ? "border-accent bg-accent" : "border-tech-soft bg-bg"}`}
-              />
-              <span className="mt-3 block font-mono text-[10.5px] text-muted">{String(i + 1).padStart(2, "0")}</span>
-              <span className={`mt-0.5 block text-[13px] font-medium leading-tight sm:text-[14px] ${last ? "text-accent-soft" : "text-ink"}`}>
+            <li
+              key={l}
+              className={`relative z-10 min-w-0 rounded-xl border px-1 py-2.5 text-center ${last ? "border-accent/30 bg-accent text-bg" : "border-line bg-surface text-ink"}`}
+            >
+              <span className={`block text-[10.5px] font-medium ${last ? "text-bg/80" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
+              <span className="block truncate text-[13px] font-semibold sm:text-[14px]">
                 {l}
                 {l === "Express" && <span className="hidden sm:inline"> API</span>}
               </span>
@@ -31,15 +30,7 @@ function ArchStrip() {
           );
         })}
       </ol>
-      <div aria-hidden className="mt-5 flex items-center gap-3">
-        <span className="flex w-3/4 items-center">
-          <svg viewBox="0 0 8 8" className="h-2 w-2 shrink-0 text-tech-soft">
-            <path d="M6 1 2 4l4 3" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          </svg>
-          <span className="h-0 flex-1 border-t border-dashed border-tech/60" />
-        </span>
-        <span className="font-mono text-[11px] text-tech-soft">response</span>
-      </div>
+      <figcaption className="mt-2.5 text-center text-[12px] text-muted">Request out to MySQL, response back to the browser</figcaption>
     </figure>
   );
 }
@@ -47,7 +38,7 @@ function ArchStrip() {
 export default function Engineering() {
   const items = byCategory("engineering");
   return (
-    <section id="engineering" aria-labelledby="engineering-title" className="seam py-24 [--seam-x:30%] md:py-36">
+    <section id="engineering" aria-labelledby="engineering-title" className="py-24 md:py-36">
       <div className="container-x">
         <SectionHead
           id="engineering"
@@ -63,8 +54,8 @@ export default function Engineering() {
               id={`project-${p.slug}`}
               className="group flex min-w-0 scroll-mt-24 flex-col card p-5 sm:p-6 transition-colors duration-500 hover:border-accent/50 md:p-9"
             >
-              <p className="font-mono text-[12px] text-soft">System {i + 1} of {items.length}</p>
-              <h3 className="mt-3 max-w-[18ch] font-display text-[1.9rem] font-medium leading-[1.05] tracking-tight text-ink md:text-[2.3rem]">
+              <p className="text-[13px] font-medium text-accent">System {i + 1} of {items.length}</p>
+              <h3 className="mt-3 max-w-[18ch] font-display text-[1.9rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink md:text-[2.3rem]">
                 {p.title}
               </h3>
               <div className="mt-7">
@@ -72,7 +63,7 @@ export default function Engineering() {
               </div>
               <ul className="mt-7 space-y-3 text-[15.5px] leading-relaxed text-soft">
                 {p.highlights.map((h) => (
-                  <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-tech-soft/70">
+                  <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.62em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent/60">
                     {h}
                   </li>
                 ))}

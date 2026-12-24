@@ -4,7 +4,7 @@ import JourneyTimeline from "@/components/JourneyTimeline";
 
 export default function Journey() {
   return (
-    <section id="journey" aria-labelledby="journey-title" className="seam py-24 [--seam-x:60%] md:py-36">
+    <section id="journey" aria-labelledby="journey-title" className="bg-bg-2 py-24 md:py-36">
       <div className="container-x">
         <SectionHead id="journey" marker="Journey" title="From the classroom to the data model." />
 

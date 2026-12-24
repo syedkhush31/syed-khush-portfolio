@@ -50,9 +50,9 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
           hidden && !open ? "-translate-y-full" : "translate-y-0"
         }`}
       >
-        <nav aria-label="Primary" className="container-x pt-3">
-          <div className="flex h-14 items-center justify-between gap-6 rounded-[14px] border border-line bg-surface/85 pl-5 pr-2 shadow-[0_10px_30px_-14px_rgba(14,18,24,0.25)] backdrop-blur-md">
-            <a href="#home" className="font-display text-[15px] font-medium tracking-tight text-ink" onClick={() => setOpen(false)}>
+        <nav aria-label="Primary" className="container-x pt-4">
+          <div className="flex h-14 items-center justify-between gap-6 rounded-full border border-white/70 bg-white/70 pl-6 pr-2 shadow-[0_8px_32px_-12px_rgba(16,24,40,0.18)] backdrop-blur-xl">
+            <a href="#home" className="font-display text-[16px] font-extrabold tracking-[-0.02em] text-ink" onClick={() => setOpen(false)}>
               Syed Khush
             </a>
 
@@ -62,8 +62,8 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                   <a
                     href={`#${id}`}
                     aria-current={active === id ? "true" : undefined}
-                    className={`relative block px-3 py-2 text-sm transition-colors ${
-                      active === id ? "text-ink" : "text-soft hover:text-accent"
+                    className={`relative z-0 block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                      active === id ? "text-accent" : "text-soft hover:text-ink"
                     }`}
                   >
                     {label}
@@ -71,7 +71,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                       <motion.span
                         layoutId="nav-active"
                         aria-hidden
-                        className="absolute inset-x-3 -bottom-0.5 h-[2px] bg-accent"
+                        className="absolute inset-0 -z-10 rounded-full bg-accent/10"
                         transition={{ type: "spring", stiffness: 380, damping: 34 }}
                       />
                     )}
@@ -85,7 +85,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                 <a
                   href={profile.cv}
                   download
-                  className="hidden h-10 items-center rounded-[8px] bg-accent px-4 text-sm font-medium text-bg transition-colors hover:bg-ink sm:inline-flex"
+                  className="hidden h-10 items-center rounded-full bg-ink px-5 text-sm font-medium text-bg transition-colors hover:bg-accent sm:inline-flex"
                 >
                   Download CV
                 </a>
@@ -96,7 +96,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="grid h-10 w-10 place-items-center rounded-[8px] text-ink hover:bg-surface-2 lg:hidden"
+                className="grid h-10 w-10 place-items-center rounded-full text-ink hover:bg-surface-2 lg:hidden"
               >
                 <span className="relative block h-3 w-5">
                   <span className={`absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-300 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
@@ -130,7 +130,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                   <a
                     href={`#${id}`}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between py-4 font-display text-[2.4rem] font-medium leading-none tracking-tight ${
+                    className={`flex items-center justify-between py-4 font-display text-[2.4rem] font-extrabold leading-none tracking-[-0.03em] ${
                       active === id ? "text-ink" : "text-soft"
                     }`}
                   >
