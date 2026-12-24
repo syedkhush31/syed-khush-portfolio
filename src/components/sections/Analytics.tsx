@@ -29,7 +29,7 @@ export default function Analytics() {
   const more = byCategory("analytics-more");
 
   return (
-    <section id="analytics" aria-labelledby="analytics-title" className="bg-bg-2 py-24 md:py-36 relative isolate overflow-hidden">
+    <section id="analytics" aria-labelledby="analytics-title" className="wash-1 bg-bg-2 py-24 md:py-36 relative isolate overflow-hidden">
       <ChartBackdrop variant="bars" side="right" />
       <div className="container-x">
         <SectionHead

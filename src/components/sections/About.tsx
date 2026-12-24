@@ -11,7 +11,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="py-24 md:py-36">
+    <section id="about" aria-labelledby="about-title" className="wash-1 py-24 md:py-36">
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

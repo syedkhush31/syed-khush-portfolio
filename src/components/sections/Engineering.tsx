@@ -39,7 +39,7 @@ function ArchStrip() {
 export default function Engineering() {
   const items = byCategory("engineering");
   return (
-    <section id="engineering" aria-labelledby="engineering-title" className="py-24 md:py-36 relative isolate overflow-hidden">
+    <section id="engineering" aria-labelledby="engineering-title" className="wash-3 py-24 md:py-36 relative isolate overflow-hidden">
       <ChartBackdrop variant="bars" side="right" />
       <div className="container-x">
         <SectionHead

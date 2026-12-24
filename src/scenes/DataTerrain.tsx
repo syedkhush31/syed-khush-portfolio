@@ -16,19 +16,21 @@ const MID = new THREE.Color("#b4c0ff");
 const TOP = new THREE.Color("#3b4ee8");
 const CORAL = new THREE.Color("#ff8a65");
 
-function Field({ n, reduced }: { n: number; reduced: boolean }) {
+function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: boolean }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const group = useRef<THREE.Group>(null);
   const { camera, gl } = useThree();
   const pointer = useMemo(() => new THREE.Vector2(0, 0), []);
-  const gap = 0.5;
+  const gap = mobile ? 0.6 : 0.5;
   const half = ((n - 1) * gap) / 2;
 
   const geometry = useMemo(() => {
-    const g = new RoundedBoxGeometry(0.36, 1, 0.36, 2, 0.06);
+    // Phones get wider bars on a coarser grid and fewer bevel segments: same look, far less work per frame.
+    const w = mobile ? 0.44 : 0.36;
+    const g = new RoundedBoxGeometry(w, 1, w, mobile ? 1 : 2, 0.06);
     g.translate(0, 0.5, 0); // grow upward from the floor
     return g;
-  }, []);
+  }, [mobile]);
   const outliers = useMemo(() => {
     const s = new Set<number>();
     for (let i = 0; i < Math.round(n * n * 0.012); i++) s.add(Math.floor(Math.random() * n * n));
@@ -41,22 +43,31 @@ function Field({ n, reduced }: { n: number; reduced: boolean }) {
   const floor = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), []);
   const hit = useMemo(() => new THREE.Vector3(), []);
   const swell = useRef(new THREE.Vector2(0, 0));
+  const target = useMemo(() => new THREE.Vector2(), []);
   const last = useRef({ x: 0, y: 0, t: 0 });
 
   useEffect(() => () => geometry.dispose(), [geometry]);
 
-  // Track the cursor across the whole page, mapped into this canvas's normalised device coordinates.
+  // Track the cursor (or a finger) across the page, mapped into this canvas's normalised device coordinates.
+  // Touch listeners are passive, so a tap or drag on the terrain moves the swell without blocking page scroll.
   useEffect(() => {
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+    const at = (x: number, y: number) => {
       const r = gl.domElement.getBoundingClientRect();
-      pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      pointer.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
     };
+    const move = (e: PointerEvent) => e.pointerType === "mouse" && at(e.clientX, e.clientY);
+    const touch = (e: TouchEvent) => e.touches[0] && at(e.touches[0].clientX, e.touches[0].clientY);
     window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
+    window.addEventListener("touchstart", touch, { passive: true });
+    window.addEventListener("touchmove", touch, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("touchstart", touch);
+      window.removeEventListener("touchmove", touch);
+    };
   }, [gl, pointer]);
 
-  useFrame((state) => {
+  useFrame((state, dt) => {
     const m = mesh.current;
     if (!m) return;
     const t = reduced ? 1.6 : state.clock.elapsedTime;
@@ -74,7 +85,8 @@ function Field({ n, reduced }: { n: number; reduced: boolean }) {
         tz = THREE.MathUtils.clamp(hit.z, -half, half);
       }
     }
-    swell.current.lerp({ x: tx, y: tz } as THREE.Vector2, reduced ? 1 : 0.06);
+    // Frame-rate independent easing, so the swell glides at the same speed on a 60 Hz phone or a 120 Hz screen.
+    swell.current.lerp(target.set(tx, tz), reduced ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * 3.6));
 
     let i = 0;
     for (let a = 0; a < n; a++) {
@@ -125,10 +137,10 @@ export default function DataTerrain({
 }) {
   return (
     <Canvas
-      dpr={[1, mobile ? 1.5 : 2]}
+      dpr={[1, mobile ? 1.25 : 2]}
       frameloop={reduced ? "demand" : active ? "always" : "never"}
       camera={{ position: [0, 9, 11], fov: mobile ? 44 : 30 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: !mobile, alpha: true, powerPreference: "high-performance" }}
       onCreated={({ camera }) => {
         camera.lookAt(0, 0, 0.6);
         requestAnimationFrame(onReady);
@@ -138,7 +150,7 @@ export default function DataTerrain({
       <hemisphereLight args={["#ffffff", "#d3dcf7", 1.25]} />
       <directionalLight position={[5, 9, 4]} intensity={1.6} color="#fff3ea" />
       <directionalLight position={[-6, 4, -3]} intensity={0.55} color="#c9d6ff" />
-      <Field n={mobile ? 20 : 30} reduced={reduced} />
+      <Field n={mobile ? 16 : 30} reduced={reduced} mobile={mobile} />
     </Canvas>
   );
 }

@@ -5,7 +5,7 @@ import JourneyTimeline from "@/components/JourneyTimeline";
 
 export default function Journey() {
   return (
-    <section id="journey" aria-labelledby="journey-title" className="bg-bg-2 py-24 md:py-36 relative isolate overflow-hidden">
+    <section id="journey" aria-labelledby="journey-title" className="wash-3 bg-bg-2 py-24 md:py-36 relative isolate overflow-hidden">
       <ChartBackdrop variant="bars" side="right" />
       <div className="container-x">
         <SectionHead id="journey" marker="Journey" title="From the classroom to the data model." />

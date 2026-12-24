@@ -10,7 +10,7 @@ const practices = [
 
 export default function Mis() {
   return (
-    <section id="mis" aria-labelledby="mis-title" className="py-24 md:py-36 relative isolate overflow-hidden">
+    <section id="mis" aria-labelledby="mis-title" className="wash-2 py-24 md:py-36 relative isolate overflow-hidden">
       <ChartBackdrop variant="line" side="right" />
       <div className="container-x">
         <SectionHead

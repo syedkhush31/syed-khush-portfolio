@@ -66,7 +66,7 @@ function Cluster({ c, hue, className = "", compact = false }: { c: SkillCluster;
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="bg-bg-2 py-24 md:py-36 relative isolate overflow-hidden">
+    <section id="skills" aria-labelledby="skills-title" className="wash-2 bg-bg-2 py-24 md:py-36 relative isolate overflow-hidden">
       <ChartBackdrop variant="line" side="right" />
       <div className="container-x">
         <SectionHead
