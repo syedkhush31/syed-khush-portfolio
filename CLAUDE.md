@@ -136,7 +136,7 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: Obsidian Editorial — graphite surfaces, warm ivory type, muted copper (#C18B62) for emphasis and action, steel blue (#8296A5) sparingly for technical and data detail (tokens in globals.css: accent, accent-soft, tech, tech-soft). The 3D hero keeps its original silver/blue/orange materials.**
+**Theme: Ember & Ink — palette taken from the 3D hero: blue-black ink neutrals, cool silver type, ember orange (#EE8B4F) as the single warm accent, cobalt (#7AA7EC) for technical and data detail (tokens in globals.css: accent, accent-soft, tech, tech-soft). The 3D hero keeps its original silver/blue/orange materials.**
 
 | Token | Value | Tailwind name |
 |---|---|---|

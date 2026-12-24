@@ -13,7 +13,7 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="seam bg-gradient-to-b from-transparent to-bg-2">
       <div aria-hidden className="bg-grid absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(45%_45%_at_15%_15%,color-mix(in_srgb,var(--color-accent-soft)_13%,transparent),transparent_70%),radial-gradient(30%_35%_at_85%_80%,color-mix(in_srgb,var(--color-tech-soft)_7%,transparent),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(45%_45%_at_15%_15%,color-mix(in_srgb,var(--color-accent)_5%,transparent),transparent_70%),radial-gradient(30%_35%_at_85%_80%,color-mix(in_srgb,var(--color-tech)_4%,transparent),transparent_70%)]" />
       <div className="container-x relative pb-8 pt-20 md:pt-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">

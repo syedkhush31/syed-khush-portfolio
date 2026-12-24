@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  /* Obsidian Editorial (DOM only; the 3D hero keeps its own materials, see src/scenes).
-     Hierarchy: graphite dominates, ivory carries type, copper marks emphasis and action,
-     steel blue is reserved for technical detail and data. */
-  --color-bg: #101113;
-  --color-bg-2: #17191c;
-  --color-section: #1c1f23;
-  --color-surface: #202328;
-  --color-surface-2: #272b30;
-  --color-line: #34383d;
-  --color-ink: #f0eee9;
-  --color-soft: #b5b3ad;
-  --color-muted: #858781;
-  --color-accent: #c18b62;
-  --color-accent-soft: #d3a47f;
-  --color-tech: #8296a5;
-  --color-tech-soft: #a7b8c4;
+  /* Ember & Ink: the palette is taken from the 3D hero itself, so page and scene read as one object.
+     Neutrals are a blue-black ink and cool silver (the core's #DCE3EC family); the single warm accent is
+     the scene's ember orange (its #E88745 points); the technical accent is the scene's cobalt (#65A5FF
+     particles), softened for text. DOM only: the scene's materials live in src/scenes. All text pairs >= 4.5:1. */
+  --color-bg: #0b0e13;
+  --color-bg-2: #0f131a;
+  --color-section: #12171f;
+  --color-surface: #151a22;
+  --color-surface-2: #1c222c;
+  --color-line: #29303b;
+  --color-ink: #eceff3;
+  --color-soft: #a8b0bc;
+  --color-muted: #7c8593;
+  --color-accent: #ee8b4f;
+  --color-accent-soft: #f4ad82;
+  --color-tech: #7aa7ec;
+  --color-tech-soft: #afc8f2;
 
   --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -39,7 +40,7 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    @apply bg-tech text-ink;
+    @apply bg-accent text-bg;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);
