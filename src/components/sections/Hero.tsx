@@ -3,7 +3,7 @@ import HeroCanvas from "@/components/HeroCanvas";
 
 export default function Hero({ hasCV }: { hasCV: boolean }) {
   return (
-    <section id="home" aria-label="Introduction" className="hero-stage stage relative isolate m-2 overflow-hidden rounded-[22px] md:m-3">
+    <section id="home" aria-label="Introduction" className="hero-stage relative isolate overflow-hidden">
       {/* Background shown before the canvas fades in, and as the no-WebGL fallback */}
       <div aria-hidden className="glow-ambient absolute inset-0" />
       <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_75%_35%,black,transparent_68%)]" />
@@ -12,10 +12,10 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[55%] bg-gradient-to-r from-bg via-bg/70 to-transparent min-[1200px]:block" />
 
-      <div className="hero-copy container-x pointer-events-none relative flex min-h-[calc(100svh-1rem)] flex-col md:min-h-[calc(100svh-1.5rem)] justify-end pb-10 md:pb-12">
+      <div className="hero-copy container-x pointer-events-none relative flex min-h-svh flex-col justify-end pb-10 md:pb-12">
         <div className="pointer-events-auto max-w-[46rem]">
-          <p className="font-display text-[1.15rem] font-medium tracking-[-0.01em] text-accent md:text-[1.4rem]">{profile.title}</p>
-          <h1 className="mt-4 font-display text-[clamp(4.5rem,20vw,11.5rem)] font-semibold leading-[0.86] tracking-[-0.06em] text-ink">
+          <p className="font-display text-[1.2rem] italic text-accent md:text-2xl">{profile.title}</p>
+          <h1 className="mt-4 font-display text-[clamp(4.5rem,20vw,11.5rem)] font-normal leading-[0.88] tracking-[-0.03em] text-ink">
             Syed
             <br />
             Khush

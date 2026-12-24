@@ -145,14 +145,14 @@ function StaticCore({ layout, className = "" }: { layout: HeroLayout | null; cla
         className="absolute -translate-x-1/2 -translate-y-1/2"
         style={{ left: layout.x, top: layout.y, width: d, height: d }}
       >
-        <g fill="none" stroke="#65a5ff">
+        <g fill="none" stroke="#c8a96b">
           <ellipse rx="115" ry="54" transform="rotate(7)" strokeOpacity="0.16" />
           <ellipse rx="147" ry="52" transform="rotate(-10)" strokeOpacity="0.14" />
           <ellipse rx="178" ry="40" transform="rotate(-18)" strokeOpacity="0.12" />
           <polygon points="0,-58 50,-29 50,29 0,58 -50,29 -50,-29" strokeOpacity="0.7" />
           <path d="M0-58V0M50-29 0 0M50 29 0 0M0 58V0M-50 29 0 0M-50-29 0 0" strokeOpacity="0.3" />
         </g>
-        <circle cx="50" cy="-29" r="3" fill="#e88745" />
+        <circle cx="50" cy="-29" r="3" fill="#f2ede4" />
       </svg>
     </div>
   );

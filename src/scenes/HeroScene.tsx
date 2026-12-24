@@ -38,7 +38,7 @@ export default function HeroScene({
       eventSource={eventSource as RefObject<HTMLElement>}
       eventPrefix="client"
       onCreated={({ gl }) => {
-        gl.setClearColor("#0b0e13"); // page background only; model materials are untouched
+        gl.setClearColor("#0f1a2a"); // matches the page background
         onReady();
       }}
     >
@@ -124,12 +124,12 @@ function Scene({
   return (
     <>
       <ambientLight intensity={0.12} />
-      <directionalLight position={[3, 4, 5]} intensity={0.6} color="#dfe8f5" />
+      <directionalLight position={[3, 4, 5]} intensity={0.6} color="#f6ecd8" />
       <pointLight
         position={[-3, -1, 2.5]}
         intensity={10}
         distance={12}
-        color="#367deb"
+        color="#c8a96b"
       />
       <Environment resolution={mobile ? 64 : 256} frames={1}>
         <Lightformer
@@ -142,7 +142,7 @@ function Scene({
         <Lightformer
           form="rect"
           intensity={3}
-          color="#367deb"
+          color="#c8a96b"
           position={[-5, 0, 1]}
           rotation-y={Math.PI / 2}
           scale={[6, 4, 1]}
@@ -150,7 +150,7 @@ function Scene({
         <Lightformer
           form="rect"
           intensity={2.2}
-          color="#65a5ff"
+          color="#7f93b5"
           position={[5, -1, -1]}
           rotation-y={-Math.PI / 2}
           scale={[4, 6, 1]}
@@ -165,7 +165,7 @@ function Scene({
         <Lightformer
           form="circle"
           intensity={2.2}
-          color="#e88745"
+          color="#f2d9a6"
           position={[2.5, -3, 3]}
           scale={0.7}
         />
@@ -271,7 +271,7 @@ function Core({
         <mesh ref={body}>
           <icosahedronGeometry args={[0.88, 0]} />
           <meshPhysicalMaterial
-            color="#dce3ec"
+            color="#e6d6b4"
             metalness={1}
             roughness={0.28}
             clearcoat={0.6}
@@ -282,7 +282,7 @@ function Core({
         </mesh>
         <lineSegments ref={inner} geometry={innerEdges}>
           <lineBasicMaterial
-            color="#65a5ff"
+            color="#ead8b0"
             transparent
             opacity={0.75}
             toneMapped={false}
@@ -290,12 +290,12 @@ function Core({
         </lineSegments>
         <group ref={outer}>
           <lineSegments geometry={outerEdges}>
-            <lineBasicMaterial color="#367deb" transparent opacity={0.28} />
+            <lineBasicMaterial color="#c8a96b" transparent opacity={0.28} />
           </lineSegments>
           {nodes.map((v, i) => (
             <mesh key={i} position={v}>
               <sphereGeometry args={[0.032, 12, 12]} />
-              <meshBasicMaterial color="#e88745" toneMapped={false} />
+              <meshBasicMaterial color="#f2ede4" toneMapped={false} />
             </mesh>
           ))}
         </group>
@@ -337,7 +337,7 @@ function Particles({ count, reduced }: { count: number; reduced: boolean }) {
       </bufferGeometry>
       <pointsMaterial
         size={0.024}
-        color="#65a5ff"
+        color="#c8a96b"
         transparent
         opacity={0.5}
         sizeAttenuation
@@ -414,7 +414,7 @@ function Orbit({
     return new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(pts),
       new THREE.LineBasicMaterial({
-        color: "#65a5ff",
+        color: "#c8a96b",
         transparent: true,
         opacity: 0.16,
       }),
@@ -453,7 +453,7 @@ function Orbit({
       {!mobile && (
         <mesh ref={signal} position={[radius, 0, 0]}>
           <sphereGeometry args={[0.035, 10, 10]} />
-          <meshBasicMaterial color="#8fbdff" toneMapped={false} />
+          <meshBasicMaterial color="#f2ede4" toneMapped={false} />
         </mesh>
       )}
       <group ref={spin} rotation-y={phase}>
@@ -573,20 +573,20 @@ const contrast = (a: string, b: string) => {
 
 // Slightly different slate-blue plate per technology, all opaque.
 const PLATES = [
-  "#22324c",
-  "#1f3150",
-  "#243552",
-  "#20304a",
-  "#263854",
-  "#1e2f4b",
-  "#23344f",
-  "#25395a",
-  "#213450",
-  "#22334e",
-  "#1f324d",
-  "#243653",
-  "#20314c",
-  "#233551",
+  "#18253b",
+  "#16233a",
+  "#1a283f",
+  "#172439",
+  "#1b2a42",
+  "#152237",
+  "#19263d",
+  "#1c2b44",
+  "#18263e",
+  "#19273d",
+  "#17253c",
+  "#1a2840",
+  "#17243a",
+  "#19273f",
 ];
 const S = 256;
 const MARK = S * 0.56; // every mark fits the same box, so all plates carry equal visual weight
@@ -608,7 +608,7 @@ function makeTexture(t: Tech, invalidate: () => void) {
   x.beginPath();
   x.arc(S / 2, S / 2, S / 2 - 5, 0, Math.PI * 2);
   x.lineWidth = 6;
-  x.strokeStyle = "#3f679f";
+  x.strokeStyle = "#a88a52";
   x.stroke();
 
   const tex = new THREE.CanvasTexture(c);
@@ -622,7 +622,7 @@ function makeTexture(t: Tech, invalidate: () => void) {
     x.save();
     x.translate(S / 2 - 12 * s, S / 2 - 12 * s);
     x.scale(s, s);
-    x.fillStyle = contrast(hex, plate) >= 3 ? hex : "#f1f5fa";
+    x.fillStyle = contrast(hex, plate) >= 3 ? hex : "#f2ede4";
     x.fill(new Path2D(path));
     x.restore();
   } else {

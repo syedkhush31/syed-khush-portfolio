@@ -51,10 +51,10 @@ export default function Analytics() {
                 <span>Project {i + 1} of {featured.length}</span>
                 <span>{p.dataset}</span>
               </div>
-              <span aria-hidden className="mt-6 font-display text-[clamp(4.5rem,9vw,8rem)] font-bold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1.5px_var(--color-accent)]">
+              <span aria-hidden className="mt-6 font-display text-[clamp(4.5rem,9vw,8rem)] font-normal italic leading-[0.8] tracking-[-0.03em] text-accent">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-6 font-display text-[clamp(1.7rem,2.6vw,2.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">{p.title}</h3>
+              <h3 className="mt-6 font-display text-[clamp(1.7rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.015em] text-ink">{p.title}</h3>
               <p className="mt-4 text-[15px] leading-relaxed text-soft">{p.summary}</p>
               <div className="mt-6 flex flex-wrap gap-1.5 lg:mt-auto lg:pt-8">
                 {p.stack.map((s) => (
@@ -65,7 +65,7 @@ export default function Analytics() {
 
             <div className="flex flex-col border-t border-line pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               <p className="font-mono text-[12px] text-tech-soft">Key finding</p>
-              <p className="mt-4 font-display text-[clamp(1.6rem,2.8vw,2.6rem)] font-medium leading-[1.06] tracking-[-0.03em] text-ink">{p.headline}</p>
+              <p className="mt-4 font-display text-[clamp(1.6rem,2.8vw,2.6rem)] font-normal leading-[1.1] tracking-[-0.01em] text-ink">{p.headline}</p>
               <ul className="mt-8 space-y-3 text-[15px] leading-relaxed text-soft">
                 {(p.findings ?? [])
                   .filter((f) => !p.headline?.startsWith(f.replace(/\.$/, "")))

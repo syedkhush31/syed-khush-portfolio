@@ -1,48 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Porcelain & Ink: a calm light page in cool porcelain and graphite ink, with one cobalt accent for
-     action and a burnt-ember secondary for data highlights. The 3D hero and the contact block sit on a dark
-     "stage" (see .stage below) so the globe keeps its glow. All text pairs >= 4.5:1. */
-  --color-bg: #f3f4f6;
-  --color-bg-2: #eceef1;
-  --color-section: #e7eaee;
-  --color-surface: #ffffff;
-  --color-surface-2: #f6f7f9;
-  --color-line: #dde1e7;
-  --color-ink: #0e1218;
-  --color-soft: #4a5262;
-  --color-muted: #677081;
-  --color-accent: #2b48d8;
-  --color-accent-soft: #4a64e6;
-  --color-tech: #b8501d;
-  --color-tech-soft: #b8501d;
+  /* Midnight & Champagne: deep navy, ivory type and one soft champagne gold for action and emphasis;
+     a pale steel blue carries technical and data detail. The 3D hero uses the same ivory and gold.
+     All text pairs >= 4.5:1. */
+  --color-bg: #0f1a2a;
+  --color-bg-2: #122033;
+  --color-section: #14233a;
+  --color-surface: #16243b;
+  --color-surface-2: #1d2d48;
+  --color-line: #2a3a55;
+  --color-ink: #f2ede4;
+  --color-soft: #b9b4a9;
+  --color-muted: #8e8d88;
+  --color-accent: #c8a96b;
+  --color-accent-soft: #dcc394;
+  --color-tech: #a9bedc;
+  --color-tech-soft: #a9bedc;
 
-  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Dark stage: the same tokens re-pointed to ink-dark values, so any component inside reads as night. */
-.stage {
-  --color-bg: #0b0e13;
-  --color-bg-2: #0f131a;
-  --color-section: #12171f;
-  --color-surface: #151a22;
-  --color-surface-2: #1c222c;
-  --color-line: #29303b;
-  --color-ink: #eceff3;
-  --color-soft: #a8b0bc;
-  --color-muted: #7c8593;
-  --color-accent: #9db2ff;
-  --color-accent-soft: #c3cfff;
-  --color-tech: #ee8b4f;
-  --color-tech-soft: #f4ad82;
-  color-scheme: dark;
-  background: var(--color-bg);
-  color: var(--color-ink);
 }
 
 @layer base {
@@ -50,7 +30,7 @@
     scroll-padding-top: 5rem;
   }
   html {
-    color-scheme: light;
+    color-scheme: dark;
     background: var(--color-bg);
   }
   body {
@@ -98,8 +78,8 @@
 @utility card {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgb(14 18 24 / 0.04), 0 12px 32px -18px rgb(14 18 24 / 0.12);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgb(242 237 228 / 0.04), 0 20px 40px -28px rgb(0 0 0 / 0.6);
 }
 
 /* Soft directional light used behind key sections */
