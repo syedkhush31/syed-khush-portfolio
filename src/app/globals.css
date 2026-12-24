@@ -177,19 +177,19 @@ html:not([data-boot="off"]):has(.boot) {
 /* Transparent colour washes laid over a section's base colour, so long white stretches carry a little tint. */
 @utility wash-1 {
   background-image:
-    radial-gradient(60% 45% at 95% 8%, rgb(165 186 255 / 0.42), transparent 70%),
-    radial-gradient(55% 40% at 0% 92%, rgb(255 196 172 / 0.36), transparent 70%);
+    radial-gradient(60% 45% at 95% 8%, rgb(165 186 255 / 0.59), transparent 70%),
+    radial-gradient(55% 40% at 0% 92%, rgb(255 196 172 / 0.50), transparent 70%);
 }
 @utility wash-2 {
   background-image:
-    radial-gradient(55% 42% at 4% 6%, rgb(196 181 253 / 0.38), transparent 70%),
-    radial-gradient(60% 45% at 98% 85%, rgb(160 226 208 / 0.38), transparent 70%);
+    radial-gradient(55% 42% at 4% 6%, rgb(196 181 253 / 0.53), transparent 70%),
+    radial-gradient(60% 45% at 98% 85%, rgb(160 226 208 / 0.53), transparent 70%);
 }
 @utility wash-3 {
   background-image:
-    radial-gradient(60% 40% at 55% 0%, rgb(255 205 184 / 0.36), transparent 70%),
-    radial-gradient(55% 45% at 100% 100%, rgb(165 186 255 / 0.4), transparent 70%),
-    radial-gradient(45% 40% at 0% 55%, rgb(196 181 253 / 0.3), transparent 70%);
+    radial-gradient(60% 40% at 55% 0%, rgb(255 205 184 / 0.50), transparent 70%),
+    radial-gradient(55% 45% at 100% 100%, rgb(165 186 255 / 0.56), transparent 70%),
+    radial-gradient(45% 40% at 0% 55%, rgb(196 181 253 / 0.42), transparent 70%);
 }
 /* Soft daylight wash used behind the hero and contact: sky blue and a touch of peach on white. */
 @utility daylight {
