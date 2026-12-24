@@ -16,10 +16,14 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
  */
 
 const N = 16;
-const LOW = new THREE.Color("#a7b3ff");
-const HIGH = new THREE.Color("#3b4ee8");
-const PERI = new THREE.Color("#8a99f7");
-const CORAL = new THREE.Color("#ff8a65");
+// Colour ramp, cool to warm: teal, sky, ultramarine, violet, coral.
+const RAMP = ["#12b5a5", "#2f8cf0", "#3b4ee8", "#7a4fe0", "#ff7a59"].map((h) => new THREE.Color(h));
+/** A colour along the ramp, t from 0 (teal) to 1 (coral). */
+const ramp = (t: number, out: THREE.Color) => {
+  const x = THREE.MathUtils.clamp(t, 0, 1) * (RAMP.length - 1);
+  const i = Math.min(Math.floor(x), RAMP.length - 2);
+  return out.copy(RAMP[i]).lerp(RAMP[i + 1], x - i);
+};
 const smooth = (x: number) => {
   const t = THREE.MathUtils.clamp(x, 0, 1);
   return t * t * (3 - 2 * t);
@@ -54,19 +58,19 @@ function buildForms(): Form[] {
 
   // 0 · raw data: blocks of mixed sizes, scattered and tilted.
   make((i, o) => {
-    const sz = 0.32 + rnd() * 0.32;
+    const sz = 0.45 + rnd() * 0.4;
     o.p.set((rnd() * 2 - 1) * 3.6, BASE + 0.4 + rnd() * 2.4, (rnd() * 2 - 1) * 1.2);
     o.q.setFromEuler(e.set(rnd() * Math.PI, rnd() * Math.PI, rnd() * Math.PI));
     o.s.set(sz, sz, sz);
-    o.c.copy(rnd() < 0.15 ? CORAL : LOW).lerp(PERI, rnd() * 0.5);
+    ramp(rnd(), o.c);
   });
 
   // 1 · bar chart: a rising trend with some wobble; the last bar is the coral peak.
   make((i, o) => {
     const h = 0.5 + (i / (N - 1)) * 2.6 + Math.sin(i * 1.7) * 0.3;
     o.p.set(-3.75 + i * 0.5, BASE + h / 2, 0);
-    o.s.set(0.36, h, 0.42);
-    o.c.copy(i === N - 1 ? CORAL : LOW.clone().lerp(HIGH, i / (N - 2)));
+    o.s.set(0.44, h, 0.62);
+    ramp(i / (N - 1), o.c);
   });
 
   // 2 · trend: the blocks lie end to end along a rising, rippled curve, making a thick 3D line.
@@ -78,18 +82,18 @@ function buildForms(): Form[] {
     const yb = curve(b);
     o.p.set((a + b) / 2, (ya + yb) / 2, 0);
     o.q.setFromEuler(e.set(0, 0, Math.atan2(yb - ya, b - a)));
-    o.s.set(Math.hypot(b - a, yb - ya) + 0.05, 0.2, 0.55);
-    o.c.copy(i === N - 1 ? CORAL : HIGH);
+    o.s.set(Math.hypot(b - a, yb - ya) + 0.05, 0.32, 0.8);
+    ramp(i / (N - 1), o.c);
   });
 
   // 3 · share: a segmented donut, standing up, in three runs of colour.
   make((i, o) => {
-    const R = 1.75;
+    const R = 1.85;
     const th = Math.PI / 2 - ((i + 0.5) / N) * Math.PI * 2;
     o.p.set(R * Math.cos(th), R * Math.sin(th) + 0.45, 0);
     o.q.setFromEuler(e.set(0, 0, th - Math.PI / 2));
-    o.s.set(((2 * Math.PI * R) / N) * 0.9, 0.62, 0.62);
-    o.c.copy(i < 7 ? HIGH : i < 12 ? PERI : CORAL);
+    o.s.set(((2 * Math.PI * R) / N) * 0.92, 0.9, 0.85);
+    ramp(i < 5 ? 0 : i < 9 ? 0.25 : i < 13 ? 0.75 : 1, o.c); // four slices
   });
   return forms;
 }
@@ -120,7 +124,7 @@ function Morph({ reduced, mobile }: { reduced: boolean; mobile: boolean }) {
   useEffect(() => {
     const aspect = size.width / size.height;
     const vis = 2 * 11 * Math.tan(THREE.MathUtils.degToRad(17)) * aspect;
-    const f = Math.max(1, (aspect < 1 ? 8.4 : 9.4) / vis); // portrait phones frame tighter
+    const f = Math.max(1, (aspect < 1 ? 8.6 : 9.0) / vis); // portrait phones frame tighter
     camera.position.set(0, 1.6 * f, 11 * f);
     camera.lookAt(0, 0.6, 0);
     invalidate();
