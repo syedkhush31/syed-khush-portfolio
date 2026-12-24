@@ -4,7 +4,8 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 // three.js loads only in the browser, after the hero text has painted.
-const SortChart = dynamic(() => import("@/scenes/SortChart"), { ssr: false });
+const DataMorph = dynamic(() => import("@/scenes/DataMorph"), { ssr: false });
+const SHAPES = ["Raw data", "Bar chart", "Trend", "Share"]; // same order as the scene's forms
 
 function hasWebGL() {
   try {
@@ -16,7 +17,7 @@ function hasWebGL() {
 }
 
 /**
- * Shows a static chart first, then mounts the 3D chart once the intro has finished and the visitor interacts
+ * Shows a static chart first, then mounts the 3D data cloud once the intro has finished and the visitor interacts
  * (pointer, touch, wheel, scroll, key) or the page has been idle for a moment. Starting WebGL earlier only competes
  * with the intro animation and the page's own start-up work. Pauses the render loop off-screen.
  */
@@ -24,6 +25,7 @@ export default function HeroCanvas() {
   const [env, setEnv] = useState<{ mobile: boolean; reduced: boolean } | null>(null);
   const [active, setActive] = useState(true);
   const [ready, setReady] = useState(false);
+  const [shape, setShape] = useState(0);
 
   useEffect(() => {
     const section = document.getElementById("home");
@@ -70,11 +72,45 @@ export default function HeroCanvas() {
   }, []);
 
   return (
-    <div aria-hidden className="absolute inset-0">
-      <StaticBars className={`transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`} />
-      {env && (
-        <div className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}>
-          <SortChart mobile={env.mobile} reduced={env.reduced} active={active} onReady={() => setReady(true)} />
+    <div className="absolute inset-0">
+      <div aria-hidden className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_84%,transparent)]">
+        <StaticBars className={`transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`} />
+        {env && (
+          <div className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}>
+            <DataMorph
+              mobile={env.mobile}
+              reduced={env.reduced}
+              active={active}
+              shape={shape}
+              onShape={setShape}
+              onReady={() => setReady(true)}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Pick a form; only shown once the 3D scene is running, so the buttons always do something. */}
+      {ready && (
+        <div
+          role="group"
+          aria-label="Data view"
+          className="absolute inset-x-0 bottom-1 z-10 flex justify-center gap-1.5 px-4 md:bottom-3"
+        >
+          {SHAPES.map((label, i) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={shape === i}
+              onClick={() => setShape(i)}
+              className={`h-9 rounded-full border px-3.5 text-[13px] font-medium transition-colors duration-300 sm:px-4 ${
+                shape === i
+                  ? "border-accent bg-accent text-bg"
+                  : "border-line bg-white/85 text-soft backdrop-blur hover:border-accent/40 hover:text-accent"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       )}
     </div>
