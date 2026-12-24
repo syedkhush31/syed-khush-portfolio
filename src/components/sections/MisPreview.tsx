@@ -27,7 +27,7 @@ export default function MisPreview() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-display text-lg font-medium text-ink">Operations report</p>
-          <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11.5px] text-soft">
+          <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[12px] text-soft">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
             Sample data
           </p>
@@ -61,14 +61,14 @@ export default function MisPreview() {
           ["Stock accuracy", `${d.accuracy}%`],
         ].map(([k, v]) => (
           <div key={k} className="bg-surface p-3 md:p-4">
-            <dt className="font-mono text-[11px] leading-tight text-soft">{k}</dt>
+            <dt className="font-mono text-[12px] leading-tight text-soft">{k}</dt>
             <dd className="mt-2 font-display text-xl font-medium tabular-nums text-ink md:text-2xl">{v}</dd>
           </div>
         ))}
       </dl>
 
       <div className="mt-6">
-        <div className="flex justify-between font-mono text-[11.5px] text-soft">
+        <div className="flex justify-between font-mono text-[12px] text-soft">
           <span>Actual vs target</span>
           <span>
             {d.orders.toLocaleString("en-US")} / {d.target.toLocaleString("en-US")}
@@ -99,7 +99,7 @@ export default function MisPreview() {
         <div className="flex items-center justify-between gap-3">
           <p className="font-display font-medium text-ink">Reconciliation check</p>
           <span
-            className={`rounded-[6px] px-2 py-1 font-mono text-[11px] ${within ? "bg-accent/10 text-accent" : "bg-accent/15 text-accent-soft"}`}
+            className={`rounded-[6px] px-2 py-1 font-mono text-[12px] ${within ? "bg-accent/10 text-accent" : "bg-accent/15 text-accent-soft"}`}
           >
             {within ? "Within tolerance" : "Investigate"}
           </span>

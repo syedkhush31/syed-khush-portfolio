@@ -26,10 +26,10 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
           </p>
           <a
             href={`mailto:${profile.email}`}
-            className="group mt-10 inline-flex max-w-full items-center gap-3 rounded-full bg-ink py-3 pl-6 pr-3 font-display text-[clamp(1rem,2.6vw,1.6rem)] font-bold tracking-[-0.02em] text-bg shadow-[0_18px_40px_-18px_rgba(16,24,40,0.6)] transition-colors duration-300 hover:bg-accent"
+            className="group mt-10 inline-flex max-w-full items-center gap-2.5 rounded-full bg-ink py-2.5 pl-5 pr-2.5 font-display text-[clamp(0.9rem,4.2vw,1.6rem)] sm:gap-3 sm:py-3 sm:pl-6 sm:pr-3 font-bold tracking-[-0.02em] text-bg shadow-[0_18px_40px_-18px_rgba(16,24,40,0.6)] transition-colors duration-300 hover:bg-accent"
           >
             <span className="truncate">{profile.email}</span>
-            <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5 md:h-12 md:w-12">
+            <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 sm:h-10 sm:w-10 transition-transform duration-300 group-hover:translate-x-0.5 md:h-12 md:w-12">
               <svg viewBox="0 0 12 12" className="h-3.5 w-3.5">
                 <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" />
               </svg>

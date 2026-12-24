@@ -49,7 +49,7 @@ function Cluster({ c, hue, className = "", compact = false }: { c: SkillCluster;
                     <a
                       key={p.slug}
                       href={`#project-${p.slug}`}
-                      className={`rounded-full px-2.5 py-1 font-medium transition-colors duration-300 ${h.chip}`}
+                      className={`inline-flex min-h-8 items-center rounded-full px-3 py-1 font-medium transition-colors duration-300 ${h.chip}`}
                     >
                       {p.title.replace(/ (Analysis|Dashboard|with Analytics)$/, "")}
                     </a>

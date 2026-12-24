@@ -43,7 +43,7 @@ export function ExternalLink({ href, children, className = "" }: { href: string;
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-2 font-medium text-ink underline decoration-soft/40 decoration-1 underline-offset-[6px] transition-colors hover:text-accent hover:decoration-accent ${className}`}
+      className={`group -my-2 inline-flex items-center gap-2 py-2.5 font-medium text-ink underline decoration-soft/40 decoration-1 underline-offset-[6px] transition-colors hover:text-accent hover:decoration-accent ${className}`}
     >
       {children}
       <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">

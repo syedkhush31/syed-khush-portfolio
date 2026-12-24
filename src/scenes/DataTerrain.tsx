@@ -76,13 +76,17 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
     };
     let tx = 0;
     let ty = 0;
+    let sx = 0;
+    let sy = 0;
+    let axis: "" | "x" | "y" = ""; // a gesture is locked to one direction once it has moved 12px
     const move = (e: PointerEvent) => e.pointerType === "mouse" && at(e.clientX, e.clientY);
     const down = (e: PointerEvent) => e.pointerType === "mouse" && inside(e.clientX, e.clientY) && ripple(e.clientX, e.clientY);
     const start = (e: TouchEvent) => {
       const t = e.touches[0];
       if (!t || !inside(t.clientX, t.clientY)) return;
-      tx = t.clientX;
-      ty = t.clientY;
+      tx = sx = t.clientX;
+      ty = sy = t.clientY;
+      axis = "";
       at(tx, ty);
       ripple(tx, ty);
     };
@@ -90,11 +94,11 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
       const t = e.touches[0];
       if (!t) return;
       const dx = t.clientX - tx;
-      const dy = t.clientY - ty;
       tx = t.clientX;
       ty = t.clientY;
-      if (Math.abs(dx) > Math.abs(dy)) spin.current.v += dx * 0.0035;
-      at(tx, ty);
+      if (!axis && Math.hypot(tx - sx, ty - sy) > 12) axis = Math.abs(tx - sx) > Math.abs(ty - sy) * 1.3 ? "x" : "y";
+      // Only a deliberate sideways swipe spins the field; while the page scrolls, the terrain stays put.
+      if (axis === "x") spin.current.v = THREE.MathUtils.clamp(spin.current.v + dx * 0.006, -1.6, 1.6);
     };
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerdown", down, { passive: true });
@@ -114,9 +118,10 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
     const t = reduced ? 1.6 : state.clock.elapsedTime;
     now.current = state.clock.elapsedTime;
     const step = Math.min(dt, 0.1);
-    spin.current.off += spin.current.v;
-    spin.current.v *= Math.exp(-step * 3.2);
-    const rings = ripples.current.filter((r) => now.current - r.t < 2.6);
+    // v is radians per second, so the spin feels the same at any frame rate, and it coasts to a stop.
+    spin.current.off += spin.current.v * step;
+    spin.current.v *= Math.exp(-step * 2.2);
+    const rings = ripples.current.filter((r) => now.current - r.t < 3);
     ripples.current = rings;
 
     // Pointer on the floor plane; if it has not moved for a while, the swell wanders by itself.
@@ -133,7 +138,7 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
       }
     }
     // Frame-rate independent easing, so the swell glides at the same speed on a 60 Hz phone or a 120 Hz screen.
-    swell.current.lerp(target.set(tx, tz), reduced ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * 3.6));
+    swell.current.lerp(target.set(tx, tz), reduced ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * (mobile ? 2 : 3.6)));
 
     let i = 0;
     for (let a = 0; a < n; a++) {
@@ -146,7 +151,7 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
         let ring = 0;
         for (const r of rings) {
           const age = now.current - r.t;
-          const dr = Math.sqrt((x - r.x) ** 2 + (z - r.z) ** 2) - age * 3.2;
+          const dr = Math.sqrt((x - r.x) ** 2 + (z - r.z) ** 2) - age * 2.4;
           ring += Math.exp(-age * 1.3) * Math.exp(-(dr * dr) / 0.3);
         }
         const h = 0.12 + wave * 0.85 + bump * 1.8 + ring * 1.5;

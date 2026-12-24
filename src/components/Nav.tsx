@@ -39,8 +39,15 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // The menu is phone/tablet only: if the screen widens to desktop (e.g. an iPad rotates), close it.
+    const wide = matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
   }, [open]);
 
   return (
@@ -52,7 +59,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
       >
         <nav aria-label="Primary" className="container-x pt-4">
           <div className="flex h-14 items-center justify-between gap-6 rounded-full border border-white/70 bg-white/70 pl-6 pr-2 shadow-[0_8px_32px_-12px_rgba(16,24,40,0.18)] backdrop-blur-xl">
-            <a href="#home" className="font-display text-[16px] font-extrabold tracking-[-0.02em] text-ink" onClick={() => setOpen(false)}>
+            <a href="#home" className="-my-2 py-2.5 font-display text-[16px] font-extrabold tracking-[-0.02em] text-ink" onClick={() => setOpen(false)}>
               Syed Khush
             </a>
 
