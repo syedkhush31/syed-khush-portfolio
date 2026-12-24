@@ -7,7 +7,7 @@ const layers = ["Browser", "React", "Express", "MySQL"];
 /** Architecture strip: four layers as chips on a rail, with one request packet travelling out to MySQL and back. */
 function ArchStrip() {
   return (
-    <figure
+    <div
       className="rounded-2xl border border-line bg-bg-2/70 p-2 min-[380px]:p-3 sm:p-4"
       role="img"
       aria-label="Architecture: Browser to React to Express API to MySQL, and a response back"
@@ -22,7 +22,7 @@ function ArchStrip() {
               key={l}
               className={`relative z-10 min-w-0 rounded-xl border px-0.5 py-2.5 text-center ${last ? "border-accent/30 bg-accent text-bg" : "border-line bg-surface text-ink"}`}
             >
-              <span aria-hidden className={`block text-[11px] font-medium ${last ? "text-bg/80" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
+              <span aria-hidden className={`block text-[11px] font-medium ${last ? "text-bg" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
               <span className="block truncate text-[11.5px] font-semibold tracking-[-0.01em] min-[380px]:text-[13px] sm:text-[14px]">
                 {l}
                 {l === "Express" && <span className="hidden sm:inline lg:hidden xl:inline"> API</span>}
@@ -31,8 +31,8 @@ function ArchStrip() {
           );
         })}
       </ol>
-      <figcaption className="mt-2.5 text-center text-[12px] text-muted">Request out to MySQL, response back to the browser</figcaption>
-    </figure>
+      <p aria-hidden className="mt-2.5 text-center text-[12px] text-muted">Request out to MySQL, response back to the browser</p>
+    </div>
   );
 }
 

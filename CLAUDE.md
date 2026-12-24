@@ -161,7 +161,7 @@ Rules:
 - Blue for interactive elements and data; primary buttons are bright blue with dark text (white on #367DEB fails contrast). Orange only for small highlights, active indicators and key data points.
 - No pure black, purple gradients, excessive neon or glassmorphism, overly rounded generic cards.
 - The 3D hero uses metallic silver with blue and small burnt-orange elements against the dark navy environment.
-- Fonts: **Plus Jakarta Sans** extrabold (display headings), **Geist Sans** (body), **Geist Mono** (terminal text).
+- Fonts: **Plus Jakarta Sans** for everything (extrabold display headings, regular body; one 27KB variable font), the system monospace font (small figures; no web-font download).
 - Large editorial type, generous negative space, fine borders, controlled shadows, restrained glass.
 - Avoid: purple gradients, heavy glassmorphism, pill buttons everywhere, neon overload, emoji, fake stats, fake testimonials, fake logos, generic AI copy.
 

@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import Nav from "@/components/Nav";
 import BootIntro, { BOOT_GATE } from "@/components/BootIntro";
 import { hasCV } from "@/lib/cv";
@@ -27,7 +25,7 @@ export const viewport: Viewport = { themeColor: "#FCFCFD" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${jakarta.variable}`} suppressHydrationWarning>
       <head>
         {/* Decide before first paint whether the boot intro shows, so returning visitors never see a flash. */}
         <script dangerouslySetInnerHTML={{ __html: BOOT_GATE }} />

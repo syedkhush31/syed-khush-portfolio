@@ -43,6 +43,11 @@ export default function BootIntro() {
     };
   }, []);
 
+  // Tell the page the intro is over (HeroCanvas waits for this before starting WebGL).
+  useEffect(() => {
+    if (gone) window.dispatchEvent(new Event("boot:done"));
+  }, [gone]);
+
   if (gone) return null;
 
   return (

@@ -176,7 +176,8 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
   return (
     <group ref={group} rotation={[0, -0.78, 0]}>
       <instancedMesh ref={mesh} args={[geometry, undefined, n * n]} frustumCulled={false}>
-        <meshStandardMaterial roughness={0.42} metalness={0.05} />
+        {/* Lambert: per-vertex light, far cheaper to compile and draw than PBR, and matte bars don't need PBR. */}
+        <meshLambertMaterial />
       </instancedMesh>
     </group>
   );

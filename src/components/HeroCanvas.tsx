@@ -15,7 +15,11 @@ function hasWebGL() {
   }
 }
 
-/** Mounts the 3D data terrain when the browser is idle, pauses it off-screen, and shows a static chart until it is ready. */
+/**
+ * Shows a static chart first, then mounts the 3D terrain once the intro has finished and the visitor interacts
+ * (pointer, touch, wheel, scroll, key) or the page has been idle for a moment. Starting WebGL earlier only competes
+ * with the intro animation and the page's own start-up work. Pauses the render loop off-screen.
+ */
 export default function HeroCanvas() {
   const [env, setEnv] = useState<{ mobile: boolean; reduced: boolean } | null>(null);
   const [active, setActive] = useState(true);
@@ -24,20 +28,43 @@ export default function HeroCanvas() {
   useEffect(() => {
     const section = document.getElementById("home");
     if (!section) return;
-    if (!hasWebGL()) return;
 
-    const start = () =>
+    const events = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+    let started = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let idle = 0;
+    const start = () => {
+      if (started) return;
+      started = true;
+      cleanup();
+      if (!hasWebGL()) return;
       setEnv({
         mobile: matchMedia("(max-width: 767px)").matches,
         reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
       });
-    const idle = "requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 300);
+    };
+    const cleanup = () => {
+      events.forEach((e) => window.removeEventListener(e, start));
+      window.removeEventListener("boot:done", arm);
+      clearTimeout(timer);
+      if (idle && "cancelIdleCallback" in window) cancelIdleCallback(idle);
+    };
+    // After the intro: start on the first interaction, or once the page has sat idle for a few seconds.
+    const arm = () => {
+      events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+      timer = setTimeout(() => {
+        idle = "requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2000 }) : (setTimeout(start, 0), 0);
+      }, 3500);
+    };
+    if (document.querySelector(".boot") && document.documentElement.dataset.boot !== "off") window.addEventListener("boot:done", arm, { once: true });
+    else arm();
+
     const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "100px" });
     io.observe(section);
 
     return () => {
-      if ("cancelIdleCallback" in window) cancelIdleCallback(idle as number);
-      else clearTimeout(idle as ReturnType<typeof setTimeout>);
+      started = true;
+      cleanup();
       io.disconnect();
     };
   }, []);
