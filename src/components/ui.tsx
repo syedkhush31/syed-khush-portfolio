@@ -21,7 +21,7 @@ export function SectionHead({
       <div className="md:col-span-9">
         <h2
           id={`${id}-title`}
-          className="max-w-[20ch] font-display text-[clamp(2.4rem,5.8vw,5.25rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink"
+          className="max-w-[22ch] text-balance font-display text-[clamp(2.4rem,5.8vw,5.25rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-ink"
         >
           {title}
         </h2>

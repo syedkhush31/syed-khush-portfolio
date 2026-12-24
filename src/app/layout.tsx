@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Nav from "@/components/Nav";
 import BootIntro, { BOOT_GATE } from "@/components/BootIntro";
 import { hasCV } from "@/lib/cv";
+import SmoothScroll from "@/components/SmoothScroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
-
-// Expressive grotesque for display type (variable optical size); Geist stays for body, UI and technical labels.
-const bricolage = localFont({
-  src: "../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2",
-  weight: "200 800",
-  variable: "--font-bricolage",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Syed Khush | Full-Stack Developer & Data Analyst",
@@ -21,16 +14,17 @@ export const metadata: Metadata = {
     "Computer Science Engineering graduate in Riyadh, Saudi Arabia, showcasing data analytics, business intelligence and software engineering projects.",
 };
 
-export const viewport: Viewport = { themeColor: "#0B0E13" };
+export const viewport: Viewport = { themeColor: "#F3F4F6" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${bricolage.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Decide before first paint whether the boot intro shows, so returning visitors never see a flash. */}
         <script dangerouslySetInnerHTML={{ __html: BOOT_GATE }} />
       </head>
       <body>
+        <SmoothScroll />
         <BootIntro />
         <a
           href="#main"

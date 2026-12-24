@@ -1,6 +1,5 @@
 import { byCategory } from "@/data/projects";
 import { ExternalLink, SectionHead, Tag } from "@/components/ui";
-import ProjectReel from "@/components/ProjectReel";
 
 const stages = [
   { name: "Extract", tool: "SQL" },
@@ -39,13 +38,13 @@ export default function Analytics() {
 
       </div>
 
-      <ProjectReel count={featured.length}>
+      <div className="container-x mt-16 grid gap-6 md:mt-24">
         {featured.map((p, i) => (
           <article
             key={p.slug}
             id={`project-${p.slug}`}
             data-panel
-            className="grid scroll-mt-24 gap-8 rounded-[10px] border border-line bg-surface p-6 transition-colors duration-500 hover:border-accent/60 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-12 group-data-[reel=on]/reel:w-[min(80vw,1080px)] group-data-[reel=on]/reel:shrink-0"
+            className="grid scroll-mt-24 gap-8 card p-6 transition-colors duration-500 hover:border-accent/50 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-12"
           >
             <div className="flex flex-col lg:col-span-5">
               <div className="flex items-baseline justify-between gap-4 font-mono text-[12px] text-soft">
@@ -81,7 +80,7 @@ export default function Analytics() {
                 href={p.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex h-11 w-fit items-center gap-2 rounded-[5px] bg-accent px-5 text-[14px] font-medium text-bg transition-colors hover:bg-ink lg:mt-auto"
+                className="mt-8 inline-flex h-11 w-fit items-center gap-2 rounded-[8px] bg-accent px-5 text-[14px] font-medium text-bg transition-colors hover:bg-ink lg:mt-auto"
               >
                 View on GitHub <span aria-hidden>↗</span>
                 <span className="sr-only">(opens in a new tab)</span>
@@ -89,7 +88,7 @@ export default function Analytics() {
             </div>
           </article>
         ))}
-      </ProjectReel>
+      </div>
 
       <div className="container-x">
         <div className="mt-20 md:mt-28">

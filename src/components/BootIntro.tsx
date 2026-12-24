@@ -50,7 +50,7 @@ export default function BootIntro() {
   if (gone) return null;
 
   return (
-    <div className="boot fixed inset-0 z-[100] flex items-center justify-center bg-bg">
+    <div className="boot stage fixed inset-0 z-[100] flex items-center justify-center bg-bg">
       <div className="w-[min(30rem,84vw)]" aria-hidden="true">
         <div className="space-y-1.5 font-mono text-[12px] text-soft">
           {lines.map((l, i) => (

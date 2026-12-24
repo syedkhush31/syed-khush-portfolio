@@ -1,10 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  /* Ember & Ink: the palette is taken from the 3D hero itself, so page and scene read as one object.
-     Neutrals are a blue-black ink and cool silver (the core's #DCE3EC family); the single warm accent is
-     the scene's ember orange (its #E88745 points); the technical accent is the scene's cobalt (#65A5FF
-     particles), softened for text. DOM only: the scene's materials live in src/scenes. All text pairs >= 4.5:1. */
+  /* Porcelain & Ink: a calm light page in cool porcelain and graphite ink, with one cobalt accent for
+     action and a burnt-ember secondary for data highlights. The 3D hero and the contact block sit on a dark
+     "stage" (see .stage below) so the globe keeps its glow. All text pairs >= 4.5:1. */
+  --color-bg: #f3f4f6;
+  --color-bg-2: #eceef1;
+  --color-section: #e7eaee;
+  --color-surface: #ffffff;
+  --color-surface-2: #f6f7f9;
+  --color-line: #dde1e7;
+  --color-ink: #0e1218;
+  --color-soft: #4a5262;
+  --color-muted: #677081;
+  --color-accent: #2b48d8;
+  --color-accent-soft: #4a64e6;
+  --color-tech: #b8501d;
+  --color-tech-soft: #b8501d;
+
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark stage: the same tokens re-pointed to ink-dark values, so any component inside reads as night. */
+.stage {
   --color-bg: #0b0e13;
   --color-bg-2: #0f131a;
   --color-section: #12171f;
@@ -14,25 +36,21 @@
   --color-ink: #eceff3;
   --color-soft: #a8b0bc;
   --color-muted: #7c8593;
-  --color-accent: #ee8b4f;
-  --color-accent-soft: #f4ad82;
-  --color-tech: #7aa7ec;
-  --color-tech-soft: #afc8f2;
-
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --color-accent: #9db2ff;
+  --color-accent-soft: #c3cfff;
+  --color-tech: #ee8b4f;
+  --color-tech-soft: #f4ad82;
+  color-scheme: dark;
+  background: var(--color-bg);
+  color: var(--color-ink);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background: var(--color-bg);
   }
   body {
@@ -80,8 +98,8 @@
 @utility card {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 6px;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(14 18 24 / 0.04), 0 12px 32px -18px rgb(14 18 24 / 0.12);
 }
 
 /* Soft directional light used behind key sections */
@@ -213,61 +231,5 @@ html[data-boot="off"] .boot {
   to {
     transform: scale(2.1);
     opacity: 0;
-  }
-}
-
-/* ---------- Toolchain marquee ---------- */
-.ticker {
-  animation: ticker 48s linear infinite;
-}
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* ---------- Contact eclipse: an ember corona around a dark disc ---------- */
-.eclipse {
-  position: absolute;
-  aspect-ratio: 1;
-  pointer-events: none;
-}
-.eclipse::before,
-.eclipse::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-}
-.eclipse::before {
-  inset: 0;
-  background: conic-gradient(
-    from 200deg,
-    transparent 0deg,
-    var(--color-accent) 70deg,
-    var(--color-accent-soft) 95deg,
-    transparent 160deg,
-    color-mix(in srgb, var(--color-tech) 70%, transparent) 250deg,
-    transparent 300deg
-  );
-  filter: blur(46px);
-  opacity: 0.5;
-  animation: eclipse-spin 40s linear infinite;
-}
-.eclipse::after {
-  inset: 7%;
-  background: radial-gradient(circle at 50% 50%, var(--color-bg) 62%, color-mix(in srgb, var(--color-bg) 85%, var(--color-accent)) 100%);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-accent-soft) 35%, transparent),
-    0 0 40px color-mix(in srgb, var(--color-accent) 25%, transparent);
-}
-@keyframes eclipse-spin {
-  to {
-    transform: rotate(1turn);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ticker,
-  .eclipse::before {
-    animation: none;
   }
 }

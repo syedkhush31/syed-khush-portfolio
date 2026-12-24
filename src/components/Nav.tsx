@@ -51,7 +51,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
         }`}
       >
         <nav aria-label="Primary" className="container-x pt-3">
-          <div className="flex h-14 items-center justify-between gap-6 rounded-[6px] border border-line bg-bg-2/80 pl-5 pr-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_18px_40px_-22px_rgba(0,0,0,0.8)] backdrop-blur-md">
+          <div className="flex h-14 items-center justify-between gap-6 rounded-[14px] border border-line bg-surface/85 pl-5 pr-2 shadow-[0_10px_30px_-14px_rgba(14,18,24,0.25)] backdrop-blur-md">
             <a href="#home" className="font-display text-[15px] font-medium tracking-tight text-ink" onClick={() => setOpen(false)}>
               Syed Khush
             </a>
@@ -71,7 +71,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                       <motion.span
                         layoutId="nav-active"
                         aria-hidden
-                        className="absolute inset-x-3 -bottom-0.5 h-[2px] bg-tech-soft"
+                        className="absolute inset-x-3 -bottom-0.5 h-[2px] bg-accent"
                         transition={{ type: "spring", stiffness: 380, damping: 34 }}
                       />
                     )}
@@ -85,7 +85,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                 <a
                   href={profile.cv}
                   download
-                  className="hidden h-10 items-center rounded-[5px] bg-accent px-4 text-sm font-medium text-bg transition-colors hover:bg-ink sm:inline-flex"
+                  className="hidden h-10 items-center rounded-[8px] bg-accent px-4 text-sm font-medium text-bg transition-colors hover:bg-ink sm:inline-flex"
                 >
                   Download CV
                 </a>
@@ -96,7 +96,7 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="grid h-10 w-10 place-items-center rounded-[5px] text-ink hover:bg-surface-2 lg:hidden"
+                className="grid h-10 w-10 place-items-center rounded-[8px] text-ink hover:bg-surface-2 lg:hidden"
               >
                 <span className="relative block h-3 w-5">
                   <span className={`absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-300 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
@@ -135,18 +135,18 @@ export default function Nav({ hasCV }: { hasCV: boolean }) {
                     }`}
                   >
                     {label}
-                    {active === id && <span aria-hidden className="h-2 w-2 bg-tech-soft" />}
+                    {active === id && <span aria-hidden className="h-2 w-2 bg-accent" />}
                   </a>
                 </motion.li>
               ))}
             </ul>
             <div className="container-x mt-8 flex flex-wrap gap-3 pb-10">
               {hasCV && (
-                <a href={profile.cv} download className="inline-flex h-12 items-center rounded-[5px] bg-accent px-5 font-medium text-bg">
+                <a href={profile.cv} download className="inline-flex h-12 items-center rounded-[8px] bg-accent px-5 font-medium text-bg">
                   Download CV
                 </a>
               )}
-              <a href={`mailto:${profile.email}`} className="inline-flex h-12 items-center rounded-[5px] border border-line px-5 font-medium text-ink">
+              <a href={`mailto:${profile.email}`} className="inline-flex h-12 items-center rounded-[8px] border border-line px-5 font-medium text-ink">
                 Email me
               </a>
             </div>

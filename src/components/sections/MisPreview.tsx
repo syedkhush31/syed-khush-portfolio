@@ -28,11 +28,11 @@ export default function MisPreview() {
         <div>
           <p className="font-display text-lg font-medium text-ink">Operations report</p>
           <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11.5px] text-soft">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-tech-soft" />
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
             Sample data
           </p>
         </div>
-        <div role="group" aria-label="Reporting period" className="relative flex rounded-[5px] bg-bg p-1">
+        <div role="group" aria-label="Reporting period" className="relative flex rounded-[8px] bg-bg p-1">
           {periods.map((p) => (
             <button
               key={p}
@@ -76,7 +76,7 @@ export default function MisPreview() {
         </div>
         <div className="relative mt-2 h-3 rounded-full bg-surface-2">
           <motion.div
-            className={`h-full rounded-full ${vsTarget >= 100 ? "bg-tech-soft" : "bg-tech"}`}
+            className={`h-full rounded-full ${vsTarget >= 100 ? "bg-accent" : "bg-accent/70"}`}
             animate={{ width: `${Math.min(vsTarget, 100)}%` }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           />
@@ -88,7 +88,7 @@ export default function MisPreview() {
         {d.series.map((v, i) => (
           <motion.div
             key={i}
-            className={`flex-1 rounded-t-[4px] ${i === d.series.length - 1 ? "bg-tech-soft" : "bg-tech/35"}`}
+            className={`flex-1 rounded-t-[4px] ${i === d.series.length - 1 ? "bg-accent" : "bg-accent/20"}`}
             animate={{ height: `${(v / max) * 100}%` }}
             transition={{ duration: 0.5, delay: i * 0.03, ease: [0.16, 1, 0.3, 1] }}
           />
@@ -99,7 +99,7 @@ export default function MisPreview() {
         <div className="flex items-center justify-between gap-3">
           <p className="font-display font-medium text-ink">Reconciliation check</p>
           <span
-            className={`rounded-[6px] px-2 py-1 font-mono text-[11px] ${within ? "bg-tech-soft/12 text-tech-soft" : "bg-accent/15 text-accent-soft"}`}
+            className={`rounded-[6px] px-2 py-1 font-mono text-[11px] ${within ? "bg-accent/10 text-accent" : "bg-accent/15 text-accent-soft"}`}
           >
             {within ? "Within tolerance" : "Investigate"}
           </span>

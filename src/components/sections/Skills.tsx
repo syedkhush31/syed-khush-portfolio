@@ -24,7 +24,7 @@ function Cluster({ c, className = "", compact = false }: { c: SkillCluster; clas
             <li
               key={s.id}
               id={`skill-${s.id}`}
-              className={`-mx-3 scroll-mt-28 rounded-[5px] border-t border-line px-3 transition-colors duration-700 first:border-t-0 target:bg-surface-2/70 ${compact ? "py-3.5" : "py-5"}`}
+              className={`-mx-3 scroll-mt-28 rounded-[8px] border-t border-line px-3 transition-colors duration-700 first:border-t-0 target:bg-surface-2/70 ${compact ? "py-3.5" : "py-5"}`}
             >
               <p className={`font-display font-medium tracking-tight text-ink ${compact ? "text-[1.05rem]" : "text-xl"}`}>{s.name}</p>
               {!compact && <p className="mt-1 text-[15px] text-soft">{s.summary}</p>}

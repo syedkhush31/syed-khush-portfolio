@@ -136,7 +136,7 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: Ember & Ink — palette taken from the 3D hero: blue-black ink neutrals, cool silver type, ember orange (#EE8B4F) as the single warm accent, cobalt (#7AA7EC) for technical and data detail (tokens in globals.css: accent, accent-soft, tech, tech-soft). The 3D hero keeps its original silver/blue/orange materials.**
+**Theme: Porcelain & Ink — a calm light page (porcelain #F3F4F6, white cards, graphite ink #0E1218), one cobalt accent (#2B48D8) for action, burnt ember (#B8501D) only for small data highlights. The 3D hero and the contact block sit on dark rounded "stage" panels (`.stage` in globals.css re-points the tokens to dark values) so the globe keeps its glow. Motion kept minimal: Lenis smooth scroll, the 3D hero, the timeline draw.**
 
 | Token | Value | Tailwind name |
 |---|---|---|
@@ -161,7 +161,7 @@ Rules:
 - Blue for interactive elements and data; primary buttons are bright blue with dark text (white on #367DEB fails contrast). Orange only for small highlights, active indicators and key data points.
 - No pure black, purple gradients, excessive neon or glassmorphism, overly rounded generic cards.
 - The 3D hero uses metallic silver with blue and small burnt-orange elements against the dark navy environment.
-- Fonts: **Bricolage Grotesque** (display headings), **Geist Sans** (body), **Geist Mono** (labels, terminal text, numbers).
+- Fonts: **Geist Sans** semibold, tight tracking (display headings), **Geist Sans** (body), **Geist Mono** (labels, terminal text, numbers).
 - Large editorial type, generous negative space, fine borders, controlled shadows, restrained glass.
 - Avoid: purple gradients, heavy glassmorphism, pill buttons everywhere, neon overload, emoji, fake stats, fake testimonials, fake logos, generic AI copy.
 
