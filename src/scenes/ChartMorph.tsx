@@ -11,19 +11,17 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
  * Hero scene: sixteen glossy blocks that rebuild themselves into one chart after another: scattered raw data,
  * a bar chart, a thick 3D trend line and a segmented donut, on a loop. Studio lighting comes from a generated
  * room environment (no downloads), and a soft contact shadow grounds it on the page; the canvas is transparent so
- * it sits straight on the site. The cursor tilts it; a click or tap on it moves to the next chart.
+ * it sits straight on the site. The cursor tilts it; tapping a block spins it; the charts change on their own loop.
  * Shapes are decorative, not data.
  */
 
 const N = 16;
-// Colour ramp, cool to warm: teal, sky, ultramarine, violet, coral.
-const RAMP = ["#12b5a5", "#2f8cf0", "#3b4ee8", "#7a4fe0", "#ff7a59"].map((h) => new THREE.Color(h));
-/** A colour along the ramp, t from 0 (teal) to 1 (coral). */
-const ramp = (t: number, out: THREE.Color) => {
-  const x = THREE.MathUtils.clamp(t, 0, 1) * (RAMP.length - 1);
-  const i = Math.min(Math.floor(x), RAMP.length - 2);
-  return out.copy(RAMP[i]).lerp(RAMP[i + 1], x - i);
-};
+// The site's periwinkle, ultramarine and coral, a shade deeper so the blocks hold their own on white.
+const LOW = new THREE.Color("#7d8cf2");
+const PERI = new THREE.Color("#5f70e6");
+const HIGH = new THREE.Color("#2a3ac4");
+const CORAL = new THREE.Color("#ee6a40");
+const UP = new THREE.Vector3(0, 1, 0);
 const smooth = (x: number) => {
   const t = THREE.MathUtils.clamp(x, 0, 1);
   return t * t * (3 - 2 * t);
@@ -62,7 +60,7 @@ function buildForms(): Form[] {
     o.p.set((rnd() * 2 - 1) * 3.6, BASE + 0.4 + rnd() * 2.4, (rnd() * 2 - 1) * 1.2);
     o.q.setFromEuler(e.set(rnd() * Math.PI, rnd() * Math.PI, rnd() * Math.PI));
     o.s.set(sz, sz, sz);
-    ramp(rnd(), o.c);
+    o.c.copy(rnd() < 0.15 ? CORAL : LOW).lerp(PERI, rnd() * 0.5);
   });
 
   // 1 · bar chart: a rising trend with some wobble; the last bar is the coral peak.
@@ -70,7 +68,7 @@ function buildForms(): Form[] {
     const h = 0.5 + (i / (N - 1)) * 2.6 + Math.sin(i * 1.7) * 0.3;
     o.p.set(-3.75 + i * 0.5, BASE + h / 2, 0);
     o.s.set(0.44, h, 0.62);
-    ramp(i / (N - 1), o.c);
+    o.c.copy(i === N - 1 ? CORAL : LOW.clone().lerp(HIGH, i / (N - 2)));
   });
 
   // 2 · trend: the blocks lie end to end along a rising, rippled curve, making a thick 3D line.
@@ -83,7 +81,7 @@ function buildForms(): Form[] {
     o.p.set((a + b) / 2, (ya + yb) / 2, 0);
     o.q.setFromEuler(e.set(0, 0, Math.atan2(yb - ya, b - a)));
     o.s.set(Math.hypot(b - a, yb - ya) + 0.05, 0.32, 0.8);
-    ramp(i / (N - 1), o.c);
+    o.c.copy(i === N - 1 ? CORAL : HIGH);
   });
 
   // 3 · share: a segmented donut, standing up, in three runs of colour.
@@ -93,7 +91,7 @@ function buildForms(): Form[] {
     o.p.set(R * Math.cos(th), R * Math.sin(th) + 0.45, 0);
     o.q.setFromEuler(e.set(0, 0, th - Math.PI / 2));
     o.s.set(((2 * Math.PI * R) / N) * 0.92, 0.9, 0.85);
-    ramp(i < 5 ? 0 : i < 9 ? 0.25 : i < 13 ? 0.75 : 1, o.c); // four slices
+    o.c.copy(i < 7 ? HIGH : i < 12 ? PERI : CORAL);
   });
   return forms;
 }
@@ -134,20 +132,11 @@ function Morph({ reduced, mobile }: { reduced: boolean; mobile: boolean }) {
   const pointer = useRef({ x: 0, y: 0, live: 0 });
   const tilt = useRef({ x: 0, y: 0 });
 
+  // Each block's spin, 0 to 1; 1 means at rest.
+  const spin = useRef(new Float32Array(N).fill(1));
+
   useEffect(() => {
     const el = gl.domElement;
-    const go = () => {
-      const s = state.current;
-      s.from = s.to;
-      s.to = (s.to + 1) % forms.length;
-      s.p = reduced ? 1 : 0;
-      s.next = Infinity;
-      invalidate();
-    };
-    let sx = 0;
-    let sy = 0;
-    let moved = false;
-    let onCanvas = false;
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const r = el.getBoundingClientRect();
@@ -157,36 +146,12 @@ function Morph({ reduced, mobile }: { reduced: boolean; mobile: boolean }) {
         live: performance.now(),
       };
     };
-    // Only a press on the canvas itself counts, not on text laid over it.
-    const down = (e: PointerEvent) => e.pointerType === "mouse" && e.target === el && go();
-    const start = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (!t) return;
-      sx = t.clientX;
-      sy = t.clientY;
-      moved = false;
-      onCanvas = e.target === el;
-    };
-    const drag = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (t && Math.hypot(t.clientX - sx, t.clientY - sy) > 10) moved = true;
-    };
-    const end = () => {
-      if (onCanvas && !moved) go(); // a tap, not a scroll
-    };
     window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("pointerdown", down, { passive: true });
-    window.addEventListener("touchstart", start, { passive: true });
-    window.addEventListener("touchmove", drag, { passive: true });
-    window.addEventListener("touchend", end, { passive: true });
     return () => {
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", down);
-      window.removeEventListener("touchstart", start);
-      window.removeEventListener("touchmove", drag);
-      window.removeEventListener("touchend", end);
+      document.body.style.cursor = "";
     };
-  }, [gl, forms, reduced, invalidate]);
+  }, [gl]);
 
 
   useFrame((st, dt) => {
@@ -208,6 +173,7 @@ function Morph({ reduced, mobile }: { reduced: boolean; mobile: boolean }) {
       }
     }
 
+    let spinning = false;
     const A = forms[s.from];
     const B = forms[s.to];
     for (let i = 0; i < N; i++) {
@@ -219,11 +185,21 @@ function Morph({ reduced, mobile }: { reduced: boolean; mobile: boolean }) {
       dummy.position.z += Math.sin(k * Math.PI) * 0.5;
       dummy.quaternion.copy(q.copy(A.q[i]).slerp(B.q[i], k));
       dummy.scale.lerpVectors(A.s[i], B.s[i], k);
+      const sp = spin.current[i];
+      if (sp < 1) {
+        // A tapped block hops and makes one full turn, easing out.
+        spin.current[i] = Math.min(1, sp + step / 0.9);
+        dummy.quaternion.premultiply(q.setFromAxisAngle(UP, (1 - (1 - sp) ** 3) * Math.PI * 2));
+        dummy.position.y += Math.sin(sp * Math.PI) * 0.35;
+        spinning = true;
+      }
       dummy.updateMatrix();
       m.setMatrixAt(i, dummy.matrix);
       m.setColorAt(i, c.copy(A.c[i]).lerp(B.c[i], k));
     }
+    if (spinning && reduced) invalidate(); // on-demand rendering still plays a tapped spin
     m.instanceMatrix.needsUpdate = true;
+    m.computeBoundingSphere(); // keep tap hit-testing in step with the moving blocks
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
 
     // Slow turn, and a gentle lean toward the cursor while it is near.
@@ -238,7 +214,19 @@ function Morph({ reduced, mobile }: { reduced: boolean; mobile: boolean }) {
   return (
     <>
       <group ref={root}>
-        <instancedMesh ref={mesh} args={[geometry, undefined, N]} frustumCulled={false}>
+        <instancedMesh
+          ref={mesh}
+          args={[geometry, undefined, N]}
+          frustumCulled={false}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (e.instanceId === undefined) return;
+            spin.current[e.instanceId] = 0;
+            invalidate();
+          }}
+          onPointerOver={() => (document.body.style.cursor = "pointer")}
+          onPointerOut={() => (document.body.style.cursor = "")}
+        >
           {mobile ? (
             <meshStandardMaterial roughness={0.3} metalness={0.05} envMapIntensity={1.1} />
           ) : (
