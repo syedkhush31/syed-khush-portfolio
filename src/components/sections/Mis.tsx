@@ -1,3 +1,4 @@
+import ChartBackdrop from "@/components/ChartBackdrop";
 import { SectionHead } from "@/components/ui";
 import MisPreview from "./MisPreview";
 
@@ -9,7 +10,8 @@ const practices = [
 
 export default function Mis() {
   return (
-    <section id="mis" aria-labelledby="mis-title" className="py-24 md:py-36">
+    <section id="mis" aria-labelledby="mis-title" className="py-24 md:py-36 relative isolate overflow-hidden">
+      <ChartBackdrop variant="line" side="right" />
       <div className="container-x">
         <SectionHead
           id="mis"

@@ -1,16 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { MilestoneKind, timeline as Timeline } from "@/data/site";
 
 /*
- * A signal travelling a network: as the visitor scrolls, the rail is assembled segment by segment, a glowing
- * signal with a short trail leads it, data pulses stream along the finished part, and each milestone node
- * locks on (ring draws, one soft ping, connector extends, card unfolds) and stays lit.
- * Horizontal from lg, vertical below. GSAP only writes `--p` and `data-on`; CSS does the drawing.
- * No pinning: the page scrolls normally.
+ * The journey as a rising bar chart: each milestone is a bar a step taller than the last.
+ * Columns from lg, horizontal bars below. When the chart scrolls into view the bars grow in turn (CSS only;
+ * this component just sets data-on once).
  */
 
 const ICONS: Record<MilestoneKind, string> = {
@@ -22,177 +18,67 @@ const ICONS: Record<MilestoneKind, string> = {
   programme: "M4 2.5h8v11l-4-2.5-4 2.5zM6 6h4M6 8.5h4",
 };
 
-const LG = "(min-width: 1024px)";
-
 export default function JourneyTimeline({ items }: { items: typeof Timeline }) {
-  const root = useRef<HTMLOListElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ol = root.current;
-    if (!ol) return;
-    const lis = [...ol.querySelectorAll<HTMLLIElement>("[data-milestone]")];
-    let at: number[] = [];
-
-    // Rail runs from the first node's centre to the last; `at` is each node's position along it, 0–1.
-    const measure = () => {
-      const wide = matchMedia(LG).matches;
-      const box = ol.getBoundingClientRect();
-      const c = lis.map((li) => {
-        const r = li.querySelector<HTMLElement>("[data-node]")!.getBoundingClientRect();
-        return wide ? r.left + r.width / 2 - box.left : r.top + r.height / 2 - box.top;
-      });
-      const total = wide ? box.width : box.height;
-      ol.style.setProperty("--a", `${c[0]}px`);
-      ol.style.setProperty("--b", `${total - c[c.length - 1]}px`);
-      const span = c[c.length - 1] - c[0] || 1;
-      at = c.map((v) => (v - c[0]) / span);
-    };
-    const light = (p: number) => lis.forEach((li, i) => (li.dataset.on = String(p >= at[i] - 0.002)));
-
-    measure();
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      ol.style.setProperty("--p", "1");
-      light(1);
-      const onResize = () => measure();
-      window.addEventListener("resize", onResize);
-      return () => window.removeEventListener("resize", onResize);
-    }
-
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
-    mm.add({ wide: LG, narrow: "(max-width: 1023.98px)" }, (ctx) => {
-      const wide = !!ctx.conditions?.wide;
-      measure();
-      light(0);
-      const state = { p: 0 };
-      const tween = gsap.to(state, {
-        p: 1,
-        ease: "none",
-        onUpdate: () => {
-          ol.style.setProperty("--p", state.p.toFixed(4));
-          light(state.p);
-        },
-        scrollTrigger: {
-          trigger: ol,
-          // Finish while the whole timeline is still on screen: the horizontal rail completes once it is
-          // in the upper-middle of the viewport, the vertical one once its last card is fully visible.
-          start: wide ? "top 88%" : "top 80%",
-          end: wide ? "top 45%" : "bottom 82%",
-          scrub: 0.5,
-          onRefresh: measure,
-        },
-      });
-      return () => tween.kill();
-    });
-    return () => mm.revert();
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        el.dataset.on = "true";
+        io.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
+  const n = items.length;
   return (
-    <ol
-      ref={root}
-      style={{ ["--p" as string]: 0, ["--a" as string]: "22px", ["--b" as string]: "22px" }}
-      className="relative mt-14 grid gap-5 pl-12 md:mt-20 lg:grid-cols-6 lg:gap-4 lg:pl-0 lg:pt-[76px]"
-    >
-      {/* Horizontal rail (lg+) */}
-      <div aria-hidden className="pointer-events-none absolute left-[var(--a)] right-[var(--b)] top-[22px] hidden h-px lg:block">
-        {/* measurement ticks: time as a scale, faded at both ends */}
-        <span className="absolute inset-x-0 top-[7px] h-[5px] bg-[repeating-linear-gradient(90deg,var(--color-line)_0_1px,transparent_1px_18px)] [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]" />
-        <span className="absolute inset-0 bg-line" />
-        <span className="absolute -inset-y-px inset-x-0 [clip-path:inset(0_calc((1-var(--p))*100%)_0_0)]">
-          <span className="absolute inset-0 bg-gradient-to-r from-accent/50 to-accent shadow-[0_0_10px] shadow-accent/30" />
-          <span className="jt-flow-h absolute inset-0 opacity-70 motion-reduce:hidden" />
-        </span>
-        <span className="absolute left-[calc(var(--p)*100%)] top-1/2 -translate-y-1/2">
-          <span className="absolute right-0 top-1/2 h-px w-16 -translate-y-1/2 bg-gradient-to-r from-transparent to-accent/90 motion-reduce:hidden" />
-          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-3 ring-accent/20 shadow-[0_0_14px_3px] shadow-accent/55" />
-        </span>
-      </div>
-
-      {/* Vertical rail (below lg) */}
-      <div aria-hidden className="pointer-events-none absolute bottom-[var(--b)] left-[15px] top-[var(--a)] w-px lg:hidden">
-        <span className="absolute inset-y-0 left-[6px] w-[5px] bg-[repeating-linear-gradient(180deg,var(--color-line)_0_1px,transparent_1px_18px)] [mask-image:linear-gradient(180deg,transparent,black_8%,black_92%,transparent)]" />
-        <span className="absolute inset-0 bg-line" />
-        <span className="absolute -inset-x-px inset-y-0 [clip-path:inset(0_0_calc((1-var(--p))*100%)_0)]">
-          <span className="absolute inset-0 bg-gradient-to-b from-accent/50 to-accent shadow-[0_0_10px] shadow-accent/30" />
-          <span className="jt-flow-v absolute inset-0 opacity-70 motion-reduce:hidden" />
-        </span>
-        <span className="absolute left-1/2 top-[calc(var(--p)*100%)]">
-          <span className="absolute bottom-0 left-1/2 h-16 w-px -translate-x-1/2 bg-gradient-to-b from-transparent to-accent/90 motion-reduce:hidden" />
-          <span className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-3 ring-accent/20 shadow-[0_0_14px_3px] shadow-accent/55" />
-        </span>
-      </div>
-
-      {items.map((t, i) => {
-        const accent = t.highlight ? "signal" : "gold";
-        return (
-          <li key={t.title} data-milestone data-on="false" className="group/m relative lg:text-left">
-            {/* Node: ring draws closed, icon lights, one soft ping */}
-            <span
-              data-node
-              aria-hidden
-              className={`jt-ping absolute -left-12 top-[10px] grid h-[30px] w-[30px] place-items-center rounded-full bg-bg text-muted transition-colors duration-500 lg:-top-[69px] lg:left-1/2 lg:-translate-x-1/2 ${
-                accent === "signal" ? "group-data-[on=true]/m:text-tech-soft" : "group-data-[on=true]/m:text-accent-soft"
-              }`}
-            >
-              <svg viewBox="0 0 30 30" className="absolute inset-0 -rotate-90">
-                <circle cx="15" cy="15" r="14.5" fill="none" stroke="var(--color-line)" />
-                <circle
-                  cx="15"
-                  cy="15"
-                  r="14.5"
-                  fill="none"
-                  stroke="currentColor"
-                  pathLength={1}
-                  className="[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-700 ease-out-expo group-data-[on=true]/m:[stroke-dashoffset:0]"
-                />
-              </svg>
-              <svg viewBox="0 0 16 16" className="relative h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
-                <path d={ICONS[t.kind]} />
-              </svg>
-            </span>
-
-            {/* Connector from node to card */}
-            <span
-              aria-hidden
-              className={`absolute -left-[18px] top-[25px] h-px w-[18px] origin-left scale-x-0 transition-transform delay-200 duration-500 ease-out-expo group-data-[on=true]/m:scale-x-100 lg:-top-[39px] lg:left-1/2 lg:h-[39px] lg:w-px lg:origin-top lg:scale-x-100 lg:scale-y-0 lg:group-data-[on=true]/m:scale-y-100 ${
-                accent === "signal" ? "bg-tech/60" : "bg-accent-soft/50"
-              }`}
-            />
-
-            {/* Card unfolds from its top edge; text follows in sequence */}
-            <div
-              className={`relative h-full overflow-hidden rounded-[8px] border border-line bg-surface/70 p-5 opacity-30 transition-[opacity,clip-path,border-color] duration-700 ease-out-expo [clip-path:inset(0_0_55%_0_round_10px)] group-data-[on=true]/m:opacity-100 group-data-[on=true]/m:[clip-path:inset(0_0_0_0_round_10px)] lg:p-4 ${
-                accent === "signal" ? "group-data-[on=true]/m:border-tech/35" : "group-data-[on=true]/m:border-accent-soft/30"
-              }`}
-            >
-              <span
-                aria-hidden
-                className={`absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform delay-300 duration-700 ease-out-expo group-data-[on=true]/m:scale-x-100 ${
-                  accent === "signal" ? "bg-gradient-to-r from-tech to-transparent" : "bg-gradient-to-r from-accent-soft to-transparent"
-                }`}
-              />
-              <div className="flex items-start justify-between gap-3">
-                <p
-                  className={`font-display text-[1rem] font-medium leading-tight tracking-tight text-soft transition-colors delay-150 duration-500 lg:text-[0.95rem] ${
-                    accent === "signal" ? "group-data-[on=true]/m:text-tech-soft" : "group-data-[on=true]/m:text-accent-soft"
-                  }`}
-                >
-                  {t.date}
+    <div ref={root} data-on="false" className="group relative mt-14 md:mt-20">
+      {/* faint chart gridlines behind the columns */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-24 hidden bg-[repeating-linear-gradient(0deg,var(--color-line)_0_1px,transparent_1px_64px)] opacity-70 lg:block"
+      />
+      <ol className="relative grid gap-7 lg:grid-cols-6 lg:items-end lg:gap-4">
+        {items.map((t, i) => {
+          const hot = i === n - 1; // the latest step is the one in coral; the rest deepen in blue as they rise
+          return (
+            <li key={t.title} className="flex flex-col">
+              <div
+                className="translate-y-2 opacity-0 transition-[opacity,transform] duration-700 ease-out group-data-[on=true]:translate-y-0 group-data-[on=true]:opacity-100 motion-reduce:transition-none"
+                style={{ transitionDelay: `${250 + i * 130}ms` }}
+              >
+                <p className={`text-[13px] font-semibold ${hot ? "text-tech" : "text-accent"}`}>{t.date}</p>
+                <p className="mt-1 font-display text-[1.15rem] font-bold leading-tight tracking-[-0.02em] text-ink lg:text-[1.02rem] xl:text-[1.12rem]">
+                  {t.title}
                 </p>
-                <span aria-hidden className="font-mono text-[10.5px] tabular-nums text-muted">
-                  {String(i + 1).padStart(2, "0")}
+                <p className="mt-1 text-[13.5px] leading-snug text-soft lg:text-[13px]">{t.place}</p>
+              </div>
+              <div
+                aria-hidden
+                style={{ ["--c" as string]: `rgb(59 78 232 / ${(0.3 + (0.5 * i) / (n - 1)).toFixed(2)})`, ["--h" as string]: `${110 + (i * 230) / (n - 1)}px`, ["--w" as string]: `${38 + (i * 62) / (n - 1)}%`, transitionDelay: `${i * 130}ms` }}
+                className={`relative mt-3 h-3 w-[var(--w)] origin-left scale-x-0 rounded-full transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[on=true]:scale-x-100 motion-reduce:transition-none lg:mt-4 lg:h-[var(--h)] lg:w-full lg:origin-bottom lg:scale-x-100 lg:scale-y-0 lg:rounded-b-none lg:rounded-t-2xl lg:group-data-[on=true]:scale-y-100 ${
+                  hot ? "bg-gradient-to-r from-[#ffd9cc] to-[#ff8a65] lg:bg-gradient-to-t" : "bg-[linear-gradient(to_right,#e6e9ff,var(--c))] lg:bg-[linear-gradient(to_top,#e6e9ff,var(--c))]"
+                }`}
+              >
+                <span className="absolute inset-x-0 bottom-3 hidden place-items-center lg:grid">
+                  <span className={`grid h-9 w-9 place-items-center rounded-full bg-white/90 shadow-sm ${hot ? "text-tech" : "text-accent"}`}>
+                    <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={ICONS[t.kind]} />
+                    </svg>
+                  </span>
                 </span>
               </div>
-              <p className="mt-2 translate-y-1.5 font-display text-[1.2rem] font-medium leading-[1.15] tracking-tight text-ink opacity-0 transition-[opacity,transform] delay-200 duration-700 ease-out-expo group-data-[on=true]/m:translate-y-0 group-data-[on=true]/m:opacity-100 lg:text-[1.05rem] xl:text-[1.15rem]">
-                {t.title}
-              </p>
-              <p className="mt-1.5 translate-y-1.5 text-[14px] text-soft opacity-0 transition-[opacity,transform] delay-300 duration-700 ease-out-expo group-data-[on=true]/m:translate-y-0 group-data-[on=true]/m:opacity-100 lg:text-[13px]">
-                {t.place}
-              </p>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+            </li>
+          );
+        })}
+      </ol>
+      <div aria-hidden className="hidden h-px bg-ink/20 lg:block" />
+    </div>
   );
 }

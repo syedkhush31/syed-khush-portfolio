@@ -13,8 +13,8 @@ export default function Contact({ hasCV }: { hasCV: boolean }) {
     <section id="contact" aria-labelledby="contact-title" className="daylight relative overflow-hidden">
       <div className="container-x pb-8 pt-24 md:pt-36">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="inline-flex h-8 items-center gap-2 rounded-full border border-accent/20 bg-white/70 px-3.5 text-[13px] font-medium text-accent">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <p className="flex items-center justify-center gap-3 text-[14px] font-semibold text-accent">
+            <span aria-hidden className="h-[3px] w-8 rounded-full bg-gradient-to-r from-accent to-[#ff8a65]" />
             Contact
           </p>
           <h2 id="contact-title" className="mt-6 text-balance font-display text-[clamp(2.6rem,7vw,6rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-ink">

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Section heading: a small accent pill naming the section, then a large display headline and an optional intro. */
+/** Section heading: a short gradient rule naming the section, then a large display headline and an optional intro. */
 export function SectionHead({
   id,
   marker,
@@ -14,8 +14,8 @@ export function SectionHead({
 }) {
   return (
     <header className="max-w-4xl">
-      <p className="inline-flex h-8 items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.06] px-3.5 text-[13px] font-medium text-accent">
-        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+      <p className="flex items-center gap-3 text-[14px] font-semibold text-accent">
+        <span aria-hidden className="h-[3px] w-8 rounded-full bg-gradient-to-r from-accent to-[#ff8a65]" />
         {marker}
       </p>
       <h2

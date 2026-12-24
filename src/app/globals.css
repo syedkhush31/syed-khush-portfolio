@@ -93,45 +93,57 @@
 html[data-boot="off"] .boot {
   display: none;
 }
-.boot {
-  animation: boot-out 0.4s cubic-bezier(0.65, 0, 0.35, 1) 1.35s forwards;
-}
-.boot-line {
-  width: 0;
+html:not([data-boot="off"]):has(.boot) {
   overflow: hidden;
-  white-space: nowrap;
-  animation: boot-type 0.26s steps(var(--n)) var(--d) forwards;
 }
-.boot-name {
+.boot {
+  animation: boot-out 0.8s cubic-bezier(0.77, 0, 0.18, 1) 2.05s forwards;
+}
+.boot-col {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  animation: boot-grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d) forwards;
+}
+.boot-ch {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: boot-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--d) forwards;
+}
+.boot-meta {
   opacity: 0;
-  animation: boot-in 0.3s ease-out 0.85s forwards;
+  animation: boot-fade 0.4s ease 0.25s forwards;
 }
-.boot-bar {
+.boot-fill {
   transform: scaleX(0);
-  animation: boot-bar 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  transform-origin: left;
+  animation: boot-fill 1.8s cubic-bezier(0.45, 0, 0.55, 1) forwards;
 }
-@keyframes boot-type {
+@keyframes boot-grow {
   to {
-    width: calc(var(--n) * 1ch);
+    transform: scaleY(1);
   }
 }
-@keyframes boot-in {
+@keyframes boot-rise {
+  to {
+    transform: none;
+  }
+}
+@keyframes boot-fade {
   to {
     opacity: 1;
   }
 }
-@keyframes boot-bar {
+@keyframes boot-fill {
   to {
     transform: scaleX(1);
   }
 }
 @keyframes boot-out {
   to {
-    opacity: 0;
+    clip-path: inset(0 0 100% 0);
     visibility: hidden;
   }
 }
-
 
 /*
  * Section seam: sections share one canvas. Each section opens with a faint pool of warm light that
@@ -141,44 +153,6 @@ html[data-boot="off"] .boot {
 @utility seam {
   position: relative;
   isolation: isolate;
-}
-
-/* ---------- Journey timeline (driven by --p and data-on from JourneyTimeline.tsx) ---------- */
-.jt-flow-h {
-  background: repeating-linear-gradient(90deg, transparent 0 34px, color-mix(in srgb, var(--color-ink) 85%, transparent) 34px 40px, transparent 40px 72px);
-  animation: jt-flow-h 2.4s linear infinite;
-}
-.jt-flow-v {
-  background: repeating-linear-gradient(180deg, transparent 0 34px, color-mix(in srgb, var(--color-ink) 85%, transparent) 34px 40px, transparent 40px 72px);
-  animation: jt-flow-v 2.4s linear infinite;
-}
-@keyframes jt-flow-h {
-  to {
-    background-position: 72px 0;
-  }
-}
-@keyframes jt-flow-v {
-  to {
-    background-position: 0 72px;
-  }
-}
-[data-on="true"] > .jt-ping::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: 9999px;
-  border: 1px solid currentColor;
-  animation: jt-ping 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-@keyframes jt-ping {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(2.1);
-    opacity: 0;
-  }
 }
 
 /* Soft daylight wash used behind the hero and contact: sky blue and a touch of peach on white. */

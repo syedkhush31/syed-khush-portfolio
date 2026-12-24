@@ -1,3 +1,4 @@
+import ChartBackdrop from "@/components/ChartBackdrop";
 import { byCategory } from "@/data/projects";
 import { ExternalLink, SectionHead, Tag } from "@/components/ui";
 
@@ -38,7 +39,8 @@ function ArchStrip() {
 export default function Engineering() {
   const items = byCategory("engineering");
   return (
-    <section id="engineering" aria-labelledby="engineering-title" className="py-24 md:py-36">
+    <section id="engineering" aria-labelledby="engineering-title" className="py-24 md:py-36 relative isolate overflow-hidden">
+      <ChartBackdrop variant="bars" side="right" />
       <div className="container-x">
         <SectionHead
           id="engineering"

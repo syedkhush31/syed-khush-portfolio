@@ -8,7 +8,6 @@ export default function About() {
     ["CGPA", education.cgpa],
     ["Based in", "Riyadh"],
     ["Availability", "Immediately"],
-    ["Languages", languages.map((l) => l.name).join(", ")],
   ];
 
   return (
@@ -20,12 +19,22 @@ export default function About() {
               <SectionHead id="about" marker="About" title="Engineering perspective. Analytical mindset." />
               <dl className="mt-10 grid grid-cols-2 gap-3">
                 {facts.map(([k, v]) => (
-                  <div key={k} className={`rounded-2xl border border-line bg-bg-2 p-4 ${k === "Languages" ? "col-span-2" : ""}`}>
+                  <div key={k} className={`rounded-2xl border border-line bg-bg-2 p-4 ${k === "Degree" ? "col-span-2" : ""}`}>
                     <dt className="text-[12.5px] font-medium text-muted">{k}</dt>
                     <dd className={`mt-1 font-display font-bold tracking-[-0.02em] text-ink ${k === "CGPA" ? "text-2xl text-accent" : "text-[15.5px]"}`}>{v}</dd>
                   </div>
                 ))}
               </dl>
+              <div className="mt-3 rounded-2xl border border-line bg-bg-2 p-4">
+                <p className="text-[12.5px] font-medium text-muted">Languages</p>
+                <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                  {languages.map((l) => (
+                    <li key={l.name} className="rounded-full bg-surface px-3 py-1 text-[13.5px] font-medium text-ink shadow-[0_1px_2px_rgba(16,24,40,0.06)]">
+                      {l.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
 

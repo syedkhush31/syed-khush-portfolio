@@ -1,3 +1,4 @@
+import ChartBackdrop from "@/components/ChartBackdrop";
 import { byCategory } from "@/data/projects";
 import { ExternalLink, SectionHead, Tag } from "@/components/ui";
 
@@ -16,12 +17,20 @@ const stat: Record<string, { value: string; label: string }> = {
   "ecommerce-delivery": { value: "8.1%", label: "of orders arrived late" },
 };
 
+// One soft tint per project so the three cards read as a set without looking identical.
+const tint = [
+  { box: "bg-gradient-to-br from-[#eef1ff] to-[#f6f7fb]", text: "text-accent" },
+  { box: "bg-gradient-to-br from-[#fff1ec] to-[#fbf7f5]", text: "text-tech" },
+  { box: "bg-gradient-to-br from-[#e7f6f2] to-[#f5faf9]", text: "text-[#0b7a6d]" },
+];
+
 export default function Analytics() {
   const featured = byCategory("analytics-featured");
   const more = byCategory("analytics-more");
 
   return (
-    <section id="analytics" aria-labelledby="analytics-title" className="bg-bg-2 py-24 md:py-36">
+    <section id="analytics" aria-labelledby="analytics-title" className="bg-bg-2 py-24 md:py-36 relative isolate overflow-hidden">
+      <ChartBackdrop variant="bars" side="right" />
       <div className="container-x">
         <SectionHead
           id="analytics"
@@ -42,17 +51,14 @@ export default function Analytics() {
           ))}
         </ol>
 
-        <div className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-12">
+        <div className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((p, i) => {
-            const big = i === 0;
             const st = stat[p.slug];
             return (
               <article
                 key={p.slug}
                 id={`project-${p.slug}`}
-                className={`card group flex scroll-mt-28 flex-col p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_28px_60px_-30px_rgba(16,24,40,0.3)] sm:p-8 ${
-                  big ? "lg:col-span-7 lg:row-span-2 lg:p-10" : "lg:col-span-5"
-                }`}
+                className={`card group flex scroll-mt-28 flex-col p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_28px_60px_-30px_rgba(16,24,40,0.3)] sm:p-7 ${i === 2 ? "md:col-span-2 lg:col-span-1" : ""}`}
               >
                 <div className="flex items-center justify-between gap-4 text-[13px] font-medium">
                   <span className="text-accent">Project {String(i + 1).padStart(2, "0")}</span>
@@ -60,27 +66,18 @@ export default function Analytics() {
                 </div>
 
                 {st && (
-                  <div className={`mt-6 rounded-2xl bg-gradient-to-br from-[#eef1ff] to-[#f6f7fb] ${big ? "p-7 md:p-9" : "p-5"}`}>
-                    <p className={`font-display font-extrabold leading-none tracking-[-0.05em] text-accent ${big ? "text-[clamp(4rem,9vw,7.5rem)]" : "text-[3.4rem]"}`}>
+                  <div className={`mt-5 rounded-2xl p-5 ${tint[i % tint.length].box}`}>
+                    <p className={`font-display text-[3.6rem] font-extrabold leading-none tracking-[-0.05em] ${tint[i % tint.length].text}`}>
                       {st.value}
                     </p>
                     <p className="mt-2 max-w-[34ch] text-[14.5px] text-soft">{st.label}</p>
                   </div>
                 )}
 
-                <h3 className={`mt-7 font-display font-extrabold leading-[1.08] tracking-[-0.03em] text-ink ${big ? "text-[clamp(1.7rem,2.6vw,2.4rem)]" : "text-[1.5rem]"}`}>
+                <h3 className="mt-6 font-display text-[1.45rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink">
                   {p.title}
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-soft">{p.summary}</p>
-                {big && (
-                  <ul className="mt-6 space-y-2.5 text-[15px] leading-relaxed text-soft">
-                    {(p.findings ?? []).slice(0, 3).map((h) => (
-                      <li key={h} className="relative pl-5 before:absolute before:left-0 before:top-[0.62em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-tech">
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                )}
 
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
                   <div className="flex flex-wrap gap-1.5">
