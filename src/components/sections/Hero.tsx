@@ -68,6 +68,9 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
         </figure>
       </div>
 
+      <p className="relative z-10 -mt-6 mb-8 hidden text-center text-[12.5px] font-medium text-muted [@media(pointer:coarse)]:block">
+        Tap the chart for a ripple, swipe sideways to spin it
+      </p>
       <div className="container-x relative z-10 pb-16 md:pb-24">
         <p className="text-center text-[13px] font-medium text-muted">Tools I work with every day</p>
         <ul className="mx-auto mt-5 flex max-w-5xl flex-wrap justify-center gap-2.5">

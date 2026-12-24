@@ -7,7 +7,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 
 /*
  * Hero scene: a living bar chart. A square field of soft, rounded bars rises and falls in slow waves, and a
- * swell follows the pointer (or wanders on its own when there is none). Bars are coloured by height, from mist
+ * swell follows the pointer (or wanders on its own when there is none). A tap or click sends a ripple ring
+ * out from that spot, and a sideways swipe spins the field (vertical swipes still scroll the page). Bars are coloured by height, from mist
  * white through periwinkle to ultramarine, with a few coral "outliers". One InstancedMesh, so it is one draw call.
  */
 
@@ -44,6 +45,9 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
   const hit = useMemo(() => new THREE.Vector3(), []);
   const swell = useRef(new THREE.Vector2(0, 0));
   const target = useMemo(() => new THREE.Vector2(), []);
+  const ripples = useRef<{ x: number; z: number; t: number }[]>([]);
+  const spin = useRef({ v: 0, off: 0 });
+  const now = useRef(0);
   const last = useRef({ x: 0, y: 0, t: 0 });
 
   useEffect(() => () => geometry.dispose(), [geometry]);
@@ -51,26 +55,69 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
   // Track the cursor (or a finger) across the page, mapped into this canvas's normalised device coordinates.
   // Touch listeners are passive, so a tap or drag on the terrain moves the swell without blocking page scroll.
   useEffect(() => {
+    const ndc = new THREE.Vector2();
+    const p = new THREE.Vector3();
+    const inside = (x: number, y: number) => {
+      const r = gl.domElement.getBoundingClientRect();
+      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    };
     const at = (x: number, y: number) => {
       const r = gl.domElement.getBoundingClientRect();
       pointer.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
     };
+    // Ripple from the floor point under (x, y); at most four rings at once.
+    const ripple = (x: number, y: number) => {
+      const r = gl.domElement.getBoundingClientRect();
+      ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      if (!ray.ray.intersectPlane(floor, p) || !group.current) return;
+      group.current.worldToLocal(p);
+      ripples.current = [...ripples.current.slice(-3), { x: p.x, z: p.z, t: now.current }];
+    };
+    let tx = 0;
+    let ty = 0;
     const move = (e: PointerEvent) => e.pointerType === "mouse" && at(e.clientX, e.clientY);
-    const touch = (e: TouchEvent) => e.touches[0] && at(e.touches[0].clientX, e.touches[0].clientY);
+    const down = (e: PointerEvent) => e.pointerType === "mouse" && inside(e.clientX, e.clientY) && ripple(e.clientX, e.clientY);
+    const start = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t || !inside(t.clientX, t.clientY)) return;
+      tx = t.clientX;
+      ty = t.clientY;
+      at(tx, ty);
+      ripple(tx, ty);
+    };
+    const drag = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      const dx = t.clientX - tx;
+      const dy = t.clientY - ty;
+      tx = t.clientX;
+      ty = t.clientY;
+      if (Math.abs(dx) > Math.abs(dy)) spin.current.v += dx * 0.0035;
+      at(tx, ty);
+    };
     window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("touchstart", touch, { passive: true });
-    window.addEventListener("touchmove", touch, { passive: true });
+    window.addEventListener("pointerdown", down, { passive: true });
+    window.addEventListener("touchstart", start, { passive: true });
+    window.addEventListener("touchmove", drag, { passive: true });
     return () => {
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("touchstart", touch);
-      window.removeEventListener("touchmove", touch);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("touchstart", start);
+      window.removeEventListener("touchmove", drag);
     };
-  }, [gl, pointer]);
+  }, [gl, pointer, camera, ray, floor]);
 
   useFrame((state, dt) => {
     const m = mesh.current;
     if (!m) return;
     const t = reduced ? 1.6 : state.clock.elapsedTime;
+    now.current = state.clock.elapsedTime;
+    const step = Math.min(dt, 0.1);
+    spin.current.off += spin.current.v;
+    spin.current.v *= Math.exp(-step * 3.2);
+    const rings = ripples.current.filter((r) => now.current - r.t < 2.6);
+    ripples.current = rings;
 
     // Pointer on the floor plane; if it has not moved for a while, the swell wanders by itself.
     const moved = pointer.x !== last.current.x || pointer.y !== last.current.y;
@@ -96,7 +143,13 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
         const wave = (Math.sin(x * 0.55 + t * 0.7) * Math.cos(z * 0.45 - t * 0.5) + 1) * 0.5;
         const d2 = (x - swell.current.x) ** 2 + (z - swell.current.y) ** 2;
         const bump = Math.exp(-d2 / 2.0);
-        const h = 0.12 + wave * 0.85 + bump * 1.8;
+        let ring = 0;
+        for (const r of rings) {
+          const age = now.current - r.t;
+          const dr = Math.sqrt((x - r.x) ** 2 + (z - r.z) ** 2) - age * 3.2;
+          ring += Math.exp(-age * 1.3) * Math.exp(-(dr * dr) / 0.3);
+        }
+        const h = 0.12 + wave * 0.85 + bump * 1.8 + ring * 1.5;
         dummy.position.set(x, 0, z);
         dummy.scale.set(1, h, 1);
         dummy.updateMatrix();
@@ -112,7 +165,7 @@ function Field({ n, reduced, mobile }: { n: number; reduced: boolean; mobile: bo
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
 
-    if (group.current && !reduced) group.current.rotation.y = -0.78 + Math.sin(t * 0.08) * 0.12 + pointer.x * 0.05;
+    if (group.current && !reduced) group.current.rotation.y = -0.78 + Math.sin(t * 0.08) * 0.12 + pointer.x * 0.05 + spin.current.off;
   });
 
   return (
@@ -138,6 +191,7 @@ export default function DataTerrain({
   return (
     <Canvas
       dpr={[1, mobile ? 1.25 : 2]}
+      style={{ touchAction: "pan-y" }}
       frameloop={reduced ? "demand" : active ? "always" : "never"}
       camera={{ position: [0, 9, 11], fov: mobile ? 44 : 30 }}
       gl={{ antialias: !mobile, alpha: true, powerPreference: "high-performance" }}
