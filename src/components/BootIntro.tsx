@@ -48,7 +48,18 @@ export default function BootIntro() {
   return (
     <div data-lenis-prevent className="boot daylight fixed inset-0 z-[100] flex items-center justify-center">
       <div className="w-[min(36rem,86vw)]" aria-hidden="true">
-        <div className="flex h-24 items-end gap-[5px] md:h-32">
+        <div className="relative flex h-24 items-end gap-[5px] md:h-32">
+          {/* Trend line traced across the bar tops as they grow */}
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="boot-trend absolute inset-0 z-10 h-full w-full overflow-visible" fill="none">
+            <polyline
+              points={BARS.map((h, i) => `${((i + 0.5) / BARS.length) * 100},${100 - h - 6}`).join(" ")}
+              stroke="#e8663d"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
           {BARS.map((h, i) => (
             <span
               key={i}
@@ -69,8 +80,15 @@ export default function BootIntro() {
 
         <div className="boot-meta mt-6 flex items-center justify-between gap-4 text-[14px]">
           <span className="font-medium text-soft">{STAGES[stage]}</span>
-          <span className="font-mono tabular-nums text-ink">
-            <span ref={countRef}>000</span>%
+          <span className="flex items-center gap-2.5 font-mono tabular-nums text-ink">
+            {/* Donut fills in step with the counter */}
+            <svg viewBox="0 0 24 24" className="h-6 w-6 -rotate-90" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity=".12" strokeWidth="4" />
+              <circle className="boot-donut" cx="12" cy="12" r="9" stroke="#3b4ee8" strokeWidth="4" pathLength={1} />
+            </svg>
+            <span>
+              <span ref={countRef}>000</span>%
+            </span>
           </span>
         </div>
         <div className="boot-meta mt-2.5 h-[3px] overflow-hidden rounded-full bg-ink/10">
