@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 // three.js loads only in the browser, after the hero text has painted.
-const DataTerrain = dynamic(() => import("@/scenes/DataTerrain"), { ssr: false });
+const DashboardScene = dynamic(() => import("@/scenes/DashboardScene"), { ssr: false });
 
 function hasWebGL() {
   try {
@@ -16,7 +16,7 @@ function hasWebGL() {
 }
 
 /**
- * Shows a static chart first, then mounts the 3D terrain once the intro has finished and the visitor interacts
+ * Shows a static chart first, then mounts the 3D dashboard once the intro has finished and the visitor interacts
  * (pointer, touch, wheel, scroll, key) or the page has been idle for a moment. Starting WebGL earlier only competes
  * with the intro animation and the page's own start-up work. Pauses the render loop off-screen.
  */
@@ -74,7 +74,7 @@ export default function HeroCanvas() {
       <StaticBars className={`transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`} />
       {env && (
         <div className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}>
-          <DataTerrain mobile={env.mobile} reduced={env.reduced} active={active} onReady={() => setReady(true)} />
+          <DashboardScene mobile={env.mobile} reduced={env.reduced} active={active} onReady={() => setReady(true)} />
         </div>
       )}
     </div>
