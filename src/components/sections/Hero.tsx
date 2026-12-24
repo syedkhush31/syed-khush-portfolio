@@ -14,8 +14,8 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
 
       <div className="hero-copy container-x pointer-events-none relative flex min-h-svh flex-col justify-end pb-10 md:pb-12">
         <div className="pointer-events-auto max-w-[46rem]">
-          <p className="font-display text-[1.2rem] italic text-accent md:text-2xl">{profile.title}</p>
-          <h1 className="mt-4 font-display text-[clamp(4.25rem,19vw,10.5rem)] font-medium leading-[0.88] tracking-[-0.025em] text-ink">
+          <p className="font-display text-[1.15rem] font-medium tracking-[-0.01em] text-accent md:text-[1.4rem]">{profile.title}</p>
+          <h1 className="mt-4 font-display text-[clamp(4.5rem,20vw,11.5rem)] font-bold leading-[0.84] tracking-[-0.055em] [font-variation-settings:'opsz'_96] text-ink">
             Syed
             <br />
             Khush

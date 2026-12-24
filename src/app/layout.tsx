@@ -7,14 +7,11 @@ import BootIntro, { BOOT_GATE } from "@/components/BootIntro";
 import { hasCV } from "@/lib/cv";
 import "./globals.css";
 
-// Editorial serif for headings; Geist stays for body, UI and technical labels.
-const newsreader = localFont({
-  src: [
-    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2", weight: "400" },
-    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2", weight: "500" },
-    { path: "../../node_modules/@fontsource/newsreader/files/newsreader-latin-400-italic.woff2", weight: "400", style: "italic" },
-  ],
-  variable: "--font-newsreader",
+// Expressive grotesque for display type (variable optical size); Geist stays for body, UI and technical labels.
+const bricolage = localFont({
+  src: "../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2",
+  weight: "200 800",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -28,7 +25,7 @@ export const viewport: Viewport = { themeColor: "#0B0E13" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
         {/* Decide before first paint whether the boot intro shows, so returning visitors never see a flash. */}
         <script dangerouslySetInnerHTML={{ __html: BOOT_GATE }} />
