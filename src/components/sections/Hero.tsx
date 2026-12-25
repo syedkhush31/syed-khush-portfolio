@@ -49,8 +49,8 @@ export default function Hero({ hasCV }: { hasCV: boolean }) {
         </div>
       </div>
 
-      {/* A 3D laptop showing the featured project dashboards */}
-      <div className="relative -mt-10 h-[min(62svh,620px)] min-h-[340px] md:-mt-16">
+      {/* Riyadh as a 3D city of data bars, full width and fading into the page */}
+      <div className="relative -mt-4 h-[54svh] min-h-[380px] md:-mt-8 md:h-[min(66svh,720px)]">
         <HeroCanvas />
 
         <figure className="float-slow absolute left-[6%] top-[34%] hidden w-60 rounded-2xl border border-white bg-white/80 p-4 text-left shadow-[0_18px_40px_-18px_rgba(16,24,40,0.25)] backdrop-blur-md xl:block 2xl:left-[12%]">

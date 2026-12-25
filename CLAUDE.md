@@ -136,7 +136,7 @@ Rules:
 
 ## 4. DESIGN SYSTEM
 
-**Theme: Daylight Studio — bright white page with soft sky and peach daylight washes, graphite type (#101828), one ultramarine accent (#3B4EE8), coral (#C2461F / #FF8A65) for small highlights. The hero is a realistic silver 3D laptop (built in code) whose screen cycles through dashboards for the three featured projects, showing their real findings; the cursor tilts it. Motion kept minimal: Lenis smooth scroll, the chart, one travelling request packet, the timeline draw.**
+**Theme: Daylight Studio — bright white page with soft sky and peach daylight washes, graphite type (#101828), one ultramarine accent (#3B4EE8), coral (#C2461F / #FF8A65) for small highlights. The hero is Riyadh as a full-width 3D city of data bars (built in code) with the Kingdom Centre, Al Faisaliah and the PIF Tower, fading into the page; buildings rise under the cursor and a tap sends a ring through the city. Motion kept minimal: Lenis smooth scroll, the chart, one travelling request packet, the timeline draw.**
 
 | Token | Value | Tailwind name |
 |---|---|---|

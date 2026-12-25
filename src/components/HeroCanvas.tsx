@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 // three.js loads only in the browser, after the hero text has painted.
-const LaptopScene = dynamic(() => import("@/scenes/LaptopScene"), { ssr: false });
+const RiyadhScene = dynamic(() => import("@/scenes/RiyadhScene"), { ssr: false });
 
 function hasWebGL() {
   try {
@@ -16,7 +16,7 @@ function hasWebGL() {
 }
 
 /**
- * Shows a static chart first, then mounts the 3D laptop once the intro has finished and the visitor interacts
+ * Shows a static chart first, then mounts the 3D city once the intro has finished and the visitor interacts
  * (pointer, touch, wheel, scroll, key) or the page has been idle for a moment. Starting WebGL earlier only competes
  * with the intro animation and the page's own start-up work. Pauses the render loop off-screen.
  */
@@ -71,15 +71,12 @@ export default function HeroCanvas() {
 
   return (
     <div aria-hidden className="absolute inset-0">
-      <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_14%,black_84%,transparent)]">
-        <StaticBars className={`transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`} />
-        {env && (
-          <div className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}>
-            <LaptopScene mobile={env.mobile} reduced={env.reduced} active={active} onReady={() => setReady(true)} />
-          </div>
-        )}
-      </div>
-
+      <StaticBars className={`transition-opacity duration-700 [mask-image:linear-gradient(to_bottom,black_70%,transparent)] ${ready ? "opacity-0" : "opacity-100"}`} />
+      {env && (
+        <div className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}>
+          <RiyadhScene mobile={env.mobile} reduced={env.reduced} active={active} onReady={() => setReady(true)} />
+        </div>
+      )}
     </div>
   );
 }
